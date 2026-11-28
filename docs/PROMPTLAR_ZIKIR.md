@@ -1,6 +1,7 @@
 # Kalpler Ancak Allah'ı Anmakla Huzur Bulur · Prompt Rehberi
 
 - **Seslendirme:** `public/media/audio/zikir_vo.mp3` (36,4 sn, hazır)
+- **Metin:** Seslendirme ve metin kesindir, değiştirilmez. Ekrandaki yazılar birebir bu metinden alınır.
 - **Görsel dil:** Referans videodaki gibi 3D animasyon (Pixar/Disney benzeri) stilize karakterler, dikey 9:16 kadraj.
 - **Toplam süre:** ~39 sn (36,4 sn seslendirme ve 2,5 sn kapanış kartı)
 
@@ -92,7 +93,7 @@ closes, the lamp on the shelf dims slightly
 ```
 
 ### S3 · 6:60–9:45 · `zikir03_kuran.mp4`
-**VO:** "Sonra Kur'an ile arasına mesafe girer."
+**VO:** "Sonra Kur’an ile arasına mesafe girer."
 
 **Görsel:**
 ```
@@ -195,7 +196,7 @@ dawn sky behind the minarets
 ```
 
 ### S10 · 25:90–30:70 · `zikir10_ayet.mp4`
-**VO:** "Bilesiniz ki kalpler ancak Allah'ı anmakla huzur bulur."
+**VO:** “Bilesiniz ki kalpler ancak Allah’ı anmakla huzur bulur.”
 
 **Görsel:**
 ```
@@ -235,7 +236,7 @@ calm and inviting, [STİL]
 **Ekran yazısı:** *Rabbine yakınlaşmak için bugün ne yaptın?*
 
 ### S13 · 36:40–39:00 · Kapanış kartı (Remotion)
-Siyah zemin, altın tozlar ve küçük bir kandil ikonu. Üzerine kanal adı veya logo, isterseniz *"Kalbini ihmal etme."* gibi bir slogan.
+Siyah zemin, altın tozlar ve küçük bir kandil ikonu. Yalnızca kanal adı veya logo eklenir; seslendirme metni dışında yeni bir yazı eklenmez.
 
 ---
 
