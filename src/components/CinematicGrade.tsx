@@ -5,9 +5,10 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
  * Sinema görünümü katmanı: soğuk renk düzeltmesi, vinyet, film greni,
  * kenarlarda hafif ışık düşüşü ve açılışta karartmadan açılma.
  */
-export const CinematicGrade: React.FC<{ grain?: number; fadeInFrames?: number }> = ({
+export const CinematicGrade: React.FC<{ grain?: number; fadeInFrames?: number; tint?: string }> = ({
   grain = 0.09,
   fadeInFrames = 36,
+  tint = "linear-gradient(180deg, rgba(20,45,90,0.10), rgba(5,12,30,0.18))",
 }) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, fadeInFrames], [1, 0], {
@@ -17,8 +18,8 @@ export const CinematicGrade: React.FC<{ grain?: number; fadeInFrames?: number }>
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {/* Soğuk mavi renk tonu (teal/blue grade) */}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,45,90,0.10), rgba(5,12,30,0.18))", mixBlendMode: "soft-light" }} />
+      {/* Renk tonu (varsayılan: soğuk mavi teal/blue grade) */}
+      <AbsoluteFill style={{ background: tint, mixBlendMode: "soft-light" }} />
       {/* Vinyet */}
       <AbsoluteFill
         style={{

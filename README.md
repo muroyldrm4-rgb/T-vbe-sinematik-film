@@ -28,6 +28,22 @@ Remotion + TypeScript ile hazırlanan dikey (9:16) sinematik video projesi.
 
 Ayrıntılar: [`public/media/README.md`](public/media/README.md). Durumu görmek için: `npm run check-media`.
 
+## Zikir videosu — "Kalpler ancak Allah'ı anmakla huzur bulur"
+
+İkinci video: ~39 sn, 9:16. Kompozisyonlar: `Zikir` (eksik klipler için sahne etiketli önizleme) ve `Zikir-Temiz`.
+
+- **Konsept:** Kişi iki yanı fenerli bir yolda yürür. Her bölümde (sabah zikirleri, Kur’an, nafile, dua, gece secdeleri…) bir fener çifti söner; ayette fenerler sırayla yeniden yanar.
+- **Seslendirme:** `public/media/audio/zikir_vo.mp3` (hazır). Ekran yazıları seslendirme metninin birebir aynısıdır.
+- **Zamanlama:** `src/config/zikir.ts` (sahneler, yazılar, `FENER_CIFTLERI` sönme/yanma anları)
+- **Geçici görüntü:** `src/scenes/zikir/YolSahnesi.tsx` (prosedürel fenerli yol). Klip geldiğinde sahnenin üstüne kendiliğinden yerleşir.
+- **Klip promptları ve üretim yöntemi:** [`docs/PROMPTLAR_ZIKIR.md`](docs/PROMPTLAR_ZIKIR.md)
+- **Önizleme:** `onizleme/zikir_onizleme.mp4`
+
+```bash
+npm run render:zikir         # out/zikir_onizleme.mp4 (etiketli)
+npm run render:zikir-temiz   # out/zikir_temiz.mp4 (final)
+```
+
 ## Kurulum ve kullanım
 
 ```bash

@@ -30,5 +30,112 @@
       "teknik": "WAV 48 kHz stereo, en az 8 sn",
       "gecici": "Yok — müzik kullanılmıyor"
     }
+  },
+  "zikir": {
+    "s01": {
+      "path": "media/video/zikir01_giris.mp4",
+      "ready": false,
+      "aciklama": "S1 · Fenerli yolda sırtı dönük yürüyen kişi; bütün fenerler yanıyor",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s02": {
+      "path": "media/video/zikir02_sabah_zikri.mp4",
+      "ready": false,
+      "aciklama": "S2 · En yakın fener çifti söner (sabah zikirleri)",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s03": {
+      "path": "media/video/zikir03_kuran.mp4",
+      "ready": false,
+      "aciklama": "S3 · 2. fener çifti söner (Kur’an)",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s04": {
+      "path": "media/video/zikir04_nafile.mp4",
+      "ready": false,
+      "aciklama": "S4 · 3. fener çifti söner (nafile namazlar)",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s05": {
+      "path": "media/video/zikir05_dua.mp4",
+      "ready": false,
+      "aciklama": "S5 · 4. fener çifti söner (dualar)",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s06": {
+      "path": "media/video/zikir06_gece.mp4",
+      "ready": false,
+      "aciklama": "S6 · 5. fener çifti söner (gece secdeleri)",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s07": {
+      "path": "media/video/zikir07_karanlik.mp4",
+      "ready": false,
+      "aciklama": "S7 · Kalan fenerler birer birer söner; yol karanlık",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s08": {
+      "path": "media/video/zikir08_huzur.mp4",
+      "ready": false,
+      "aciklama": "S8 · Karanlıkta yürüyor; yol dışında soğuk, titrek neon ışıklar",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s09": {
+      "path": "media/video/zikir09_oysa.mp4",
+      "ready": false,
+      "aciklama": "S9 · Duruyor, başını kaldırıyor; ufuk ağarıyor",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s10": {
+      "path": "media/video/zikir10_ayet.mp4",
+      "ready": false,
+      "aciklama": "S10 · Fenerler yakından uzağa sırayla yeniden yanar; gökyüzü altın",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s11": {
+      "path": "media/video/zikir11_dur.mp4",
+      "ready": false,
+      "aciklama": "S11 · Aydınlık yolda duruyor",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "s12": {
+      "path": "media/video/zikir12_soru.mp4",
+      "ready": false,
+      "aciklama": "S12 · Kamera yükselir; güneşe uzanan aydınlık yol",
+      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "gecici": "Prosedürel fenerli yol sahnesi (src/scenes/zikir/YolSahnesi.tsx)"
+    },
+    "seslendirme": {
+      "path": "media/audio/zikir_vo.mp3",
+      "ready": true,
+      "aciklama": "Seslendirme (kesin metin) — 36,4 sn",
+      "teknik": "MP3 44.1 kHz mono",
+      "gecici": "—"
+    },
+    "muzik": {
+      "path": "media/audio/zikir_muzik.wav",
+      "ready": false,
+      "aciklama": "Müzik: ney + sıcak pad, ortada seyrekleşir, sonda yükselir (prompt: docs/PROMPTLAR_ZIKIR.md)",
+      "teknik": "WAV/MP3 48 kHz stereo, en az 39,4 sn",
+      "gecici": "Yok — müzik kullanılmıyor"
+    },
+    "logo": {
+      "path": "media/zikir_logo.png",
+      "ready": false,
+      "aciklama": "İsteğe bağlı: kapanış kartında gösterilecek logo (şeffaf PNG)",
+      "teknik": "PNG, şeffaf arka plan, en az 600 px genişlik",
+      "gecici": "Yanan fener ikonu (ve varsa kanalAdi prop’u)"
+    }
   }
 }

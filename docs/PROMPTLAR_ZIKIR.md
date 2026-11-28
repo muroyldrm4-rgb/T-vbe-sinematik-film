@@ -2,268 +2,148 @@
 
 - **Seslendirme:** `public/media/audio/zikir_vo.mp3` (36,4 sn, hazır)
 - **Metin:** Seslendirme ve metin kesindir, değiştirilmez. Ekrandaki yazılar birebir bu metinden alınır.
-- **Görsel dil:** Referans videodaki gibi 3D animasyon (Pixar/Disney benzeri) stilize karakterler, dikey 9:16 kadraj.
-- **Toplam süre:** ~39 sn (36,4 sn seslendirme ve 2,5 sn kapanış kartı)
+- **Görsel dil:** Referans videodaki gibi 3D animasyon (Pixar/Disney benzeri), dikey 9:16 kadraj.
+- **Toplam süre:** ~39,4 sn (36,4 sn seslendirme ve 3 sn kapanış kartı)
+- **Remotion:** `Zikir` (etiketli önizleme) ve `Zikir-Temiz` kompozisyonları. Klipler gelene kadar prosedürel yol sahnesi görünür.
 
-**İş akışı:**
-1. Sahne görseli üretilir (Midjourney / Flux / ChatGPT görsel).
-2. Görsel image-to-video ile hareketlendirilir (Kling / Runway / Veo / Hailuo, 5 sn).
-3. Klip, aşağıdaki süreye kesilir.
-4. Yazılar, ayet ve ses Remotion'da eklenir.
+## Konsept: "Sönen fenerler"
 
-> Yapay zekâya yazı, ayet veya Arapça hat çizdirmeyin. Tüm metinler kurguda gerçek fontla eklenecek.
+Bir kişi, iki yanında fenerler dizili bir yolda sırtı kameraya dönük yürüyor. **Her bölümde bir fener çifti söner.**
+
+1. Sabah zikirleri, Kur'an, nafile namazlar, dualar ve gece secdeleri bölümlerinin her birinde, en yakındaki fener çifti söner.
+2. "Birer birer hayatından çıkar" denirken kalan fenerler de söner ve yol karanlıkta kalır.
+3. "Huzuru başka yerlerde arar" bölümünde yolun dışında soğuk, titrek, neon ışıklar belirir.
+4. "Oysa Rabbimiz buyuruyor" denince kişi durur ve ufuk ağarmaya başlar.
+5. Ayette fenerler yakından uzağa doğru **sırayla yeniden yanar**, gökyüzü altın rengine döner.
+6. Son soruda kişi aydınlık yolda durur, kamera hafifçe yükselir.
+
+**Yolda 7 fener çifti var** (0 = kişiye en yakın). Zamanlamalar `src/config/zikir.ts` → `FENER_CIFTLERI` içinde:
+
+| Çift | Söner | Bölüm | Yeniden yanar |
+|---|---|---|---|
+| 1 | 5,0 sn | Sabah zikirleri | 26,4 sn |
+| 2 | 7,6 sn | Kur'an | 26,9 sn |
+| 3 | 10,2 sn | Nafile namazlar | 27,4 sn |
+| 4 | 11,9 sn | Dualar | 27,9 sn |
+| 5 | 13,6 sn | Gece secdeleri | 28,4 sn |
+| 6 | 16,3 sn | Birer birer… | 28,9 sn |
+| 7 | 17,9 sn | …hayatından çıkar | 29,4 sn |
 
 ---
 
-## Görsel fikir: "Sönen kandiller"
+## Önerilen üretim yöntemi: tek ana görsel + düzenleme
 
-Karakterin odasında, kalbinin simgesi olan **küçük, sıcak ışıklı bir kandil (yağ lambası)** var.
-- Her ibadet hayatından çıktıkça **kandilin ışığı biraz daha azalır** ve renkler soğur.
-- Ayet geldiğinde kandil yeniden parlar, oda altın ışıkla dolar.
+Tutarlılık için her sahneyi sıfırdan üretmeyin; yol, fenerler ve kişi her sahnede aynı kalmalı.
 
-Bu motif, referans videodaki harita ve çizgi animasyonu gibi videoya **görsel bir omurga** verir.
+1. **Ana görseli** üretin: bütün fenerler yanıyor (aşağıdaki A promptu).
+2. Bu görseli bir düzenleme aracında (Midjourney Editor / Vary Region, Photoshop Generative Fill, ChatGPT görsel düzenleme, Flux Kontext) adım adım değiştirin. Her adımda **bir fener çifti daha sönük** olsun. Sonuçta 8 kare elde edersiniz: 7 yanık → 0 yanık.
+3. Kling veya Runway'de **ilk kare / son kare (start & end frame)** özelliğini kullanın. Ardışık iki görseli verince fenerin sönüşünü animasyonla üretir.
+4. Ayet sahnesi için aynı işlemi tersine yapın: karanlık görselden aydınlık görsele.
 
-**Renk yolculuğu:** sıcak altın → gri-mavi, solgun → soğuk neon (telefon, AVM) → yeniden altın.
-
----
-
-## 1. Sabit stil bloğu (her görsel promptunun sonuna)
+### Sabit stil bloğu
 
 ```
-3D animated film still, Pixar / Disney style stylized characters, soft subsurface skin,
-expressive eyes, cinematic lighting, shallow depth of field, volumetric light,
-rich film color grade, highly detailed environment, vertical 9:16 composition,
-no text, no letters, no watermark
+3D animated film still, Pixar / Disney style, stylized, cinematic lighting,
+volumetric light, atmospheric haze, rich film color grade, highly detailed,
+vertical 9:16 composition, no text, no letters, no watermark
 ```
-Midjourney parametreleri: `--ar 9:16 --style raw --v 7`. Tüm sahnelerde karakter referansını `--cref <url> --cw 100` ile verin.
+Midjourney parametreleri: `--ar 9:16 --style raw --v 7`
 
 **Negatif prompt:**
 ```
-text, letters, arabic calligraphy, watermark, logo, extra fingers, deformed hands,
-distorted face, photorealistic, live action, blurry, low quality
+text, letters, watermark, logo, face visible, extra limbs, deformed, photorealistic,
+live action, blurry, modern street lamps, cars
 ```
 
-## 2. Karakter kartı (önce bu üretilecek)
+### A · Ana görsel (bütün fenerler yanıyor)
 
 ```
-Character turnaround sheet of a 30-year-old Turkish man, short neat dark hair, short
-trimmed beard, kind brown eyes, wearing a beige knit sweater and dark trousers,
-front view, side view, back view, neutral grey background, 3D animated film character
-design, Pixar style, soft studio lighting --ar 16:9
+A lone man seen from behind walking slowly on a long straight stone path at night,
+the path stretches to the horizon, on both sides of the path a row of seven pairs of
+traditional Ottoman style lanterns on dark iron posts, all lanterns glowing warm golden,
+pools of warm light on the stones, dark hills on the horizon, deep blue starry night sky,
+the man wears a simple beige coat and dark trousers, calm and peaceful mood, symmetrical
+one-point perspective, [STİL]
 ```
 
-**Kandil (sabit obje):**
+### B · Karanlık yol (bütün fenerler sönük)
+
 ```
-A small traditional brass oil lamp (kandil) with a warm glowing flame, ornate Ottoman
-details, on a wooden shelf, 3D animated film prop, Pixar style --ar 1:1
+Same scene, all lanterns extinguished, cold dark path, the man walking alone in darkness,
+only faint blue moonlight, thin smoke rising from the nearest lanterns, lonely and heavy
+mood, [STİL]
 ```
 
----
+### C · Sahte ışıklar
 
-## 3. Sahneler (zamanlamalar seslendirmeden ölçüldü)
-
-### S1 · 0:00–4:20 · `zikir01_giris.mp4`
-**VO:** "Bir insanın manevi dünyası, bir anda karanlığa gömülmez…"
-
-**Görsel:**
 ```
-Wide shot of a cozy, warmly lit living room at golden hour, the man sitting peacefully
-by the window, a small brass oil lamp glowing brightly on the shelf beside him, prayer
-beads and a Quran with a velvet cover on the shelf, warm golden atmosphere, [STİL]
-```
-**Hareket:**
-```
-Very slow dolly-in, the flame of the oil lamp gently flickering, sunlight slowly
-fading outside the window, calm and quiet
+Same dark path with extinguished lanterns, in the fields far off to both sides of the
+path cold flickering neon lights in cyan and magenta, like distant distractions, the man
+walking and glancing toward them, cold and empty mood, [STİL]
 ```
 
-### S2 · 4:20–6:60 · `zikir02_sabah_zikri.mp4`
-**VO:** "Önce sabah zikirleri terk edilir."
+### D · Şafak ve yeniden yanan fenerler
 
-**Görsel:**
 ```
-Early morning, the man rushing out of the apartment door holding his phone and car keys,
-in the foreground a wooden prayer bead (tasbih) left behind on the table in soft
-morning light, slightly out of focus man in background, [STİL]
-```
-**Hareket:**
-```
-Focus pulls from the man leaving to the forgotten prayer beads on the table, the door
-closes, the lamp on the shelf dims slightly
+Same path at dawn, the man has stopped and is looking up at the horizon, the sky turning
+soft gold and peach behind the hills, the lanterns relighting one after another from the
+nearest to the farthest, warm golden light returning to the path, floating golden dust
+particles, hopeful and serene mood, [STİL]
 ```
 
-### S3 · 6:60–9:45 · `zikir03_kuran.mp4`
-**VO:** "Sonra Kur’an ile arasına mesafe girer."
+### E · Son kare (kamera yükselir)
 
-**Görsel:**
 ```
-A closed Quran with a velvet cover on a high shelf, a thin layer of dust on it, the man
-walking past it in the background looking at his phone without noticing, cooler
-greyish light, [STİL]
+Same scene, slightly higher camera angle, the man standing still in the middle of the
+fully lit path, all lanterns glowing, the path shining all the way to the golden sunrise
+horizon, peaceful and inviting, [STİL]
 ```
-**Hareket:**
-```
-Dust particles slowly floating in a faint light beam over the closed book, the man
-walks past out of frame, slow push-in on the book, the lamp dims further
-```
-
-### S4 · 9:45–11:20 · `zikir04_nafile.mp4`
-**VO:** "Nafile namazlar azalır."
-
-**Görsel:**
-```
-A prayer rug neatly folded and pushed into the corner of a room, half covered by a
-jacket and a laptop bag, muted desaturated colors, [STİL]
-```
-**Hareket:**
-```
-Slow lateral slide across the corner, the light from the window fades to grey
-```
-
-### S5 · 11:20–12:65 · `zikir05_dua.mp4`
-**VO:** "Dualar kısalır."
-
-**Görsel:**
-```
-Close-up of the man's hands raised briefly in supplication at a table after a meal,
-his phone buzzing next to him, he looks distracted, [STİL]
-```
-**Hareket:**
-```
-He quickly wipes his hands over his face and immediately reaches for the buzzing phone,
-quick and hurried gesture
-```
-
-### S6 · 12:65–14:90 · `zikir06_gece.mp4`
-**VO:** "Gece secdeleri unutulur."
-
-**Görsel:**
-```
-Night, dark bedroom, the man asleep with a phone glowing on the nightstand, an empty
-prayer rug lying in the moonlight by the window, cold blue tones, [STİL]
-```
-**Hareket:**
-```
-An alarm lights up the phone screen, his hand silences it without waking, camera slowly
-moves toward the empty prayer rug in the moonlight
-```
-
-### S7 · 14:90–19:35 · `zikir07_kandil_soner.mp4`
-**VO:** "Kalbi besleyen her şey, birer birer hayatından çıkar."
-
-**Görsel:**
-```
-Close-up of the small brass oil lamp on the shelf, its flame weak and nearly out,
-beside it the dusty Quran and the prayer beads, the room behind in cold dim grey-blue
-light, melancholic, [STİL]
-```
-**Hareket:**
-```
-The flame flickers weaker and weaker and finally goes out, a thin wisp of smoke rises,
-the room goes darker, very slow and quiet
-```
-
-### S8 · 19:35–23:85 · `zikir08_huzur_arayisi.mp4`
-**VO:** "Ve insan, bütün bunlara rağmen huzuru başka yerlerde arar."
-
-Kısa bir montaj olarak düşünün: 2 ayrı klip, her biri ~2,2 sn.
-
-**Görsel A:**
-```
-The man alone in a bright crowded shopping mall at night, surrounded by neon shop
-lights and people, holding shopping bags, his face empty and tired, [STİL]
-```
-**Görsel B:**
-```
-The man lying on a sofa in a dark room, face lit by the cold glow of his phone,
-endlessly scrolling, headphones on, lonely expression, [STİL]
-```
-**Hareket:** `Slow push-in on his empty face, everything around him busy and blurred`
-
-### S9 · 23:85–25:90 · `zikir09_oysa.mp4`
-**VO:** "Oysa Rabbimiz buyuruyor:"
-
-**Görsel:**
-```
-The man stops in the middle of a quiet street at dawn, looking up, in the distance a
-mosque silhouette with minarets against a pale blue and gold sky, first rays of light,
-[STİL]
-```
-**Hareket:**
-```
-He slowly takes off his headphones and looks up, camera slowly cranes up revealing the
-dawn sky behind the minarets
-```
-
-### S10 · 25:90–30:70 · `zikir10_ayet.mp4`
-**VO:** “Bilesiniz ki kalpler ancak Allah’ı anmakla huzur bulur.”
-
-**Görsel:**
-```
-Back in his room at sunrise, the man sitting on the prayer rug holding the prayer beads,
-eyes closed, peaceful soft smile, the brass oil lamp on the shelf glowing brightly
-again, warm golden sunlight flooding the room, floating golden dust particles,
-serene and spiritual atmosphere, [STİL]
-```
-**Hareket:**
-```
-The oil lamp flame reignites and grows bright, warm golden light spreads across the room
-and over the man, slow gentle push-in, prayer beads moving slowly through his fingers
-```
-**Ekran yazısı:** Ayet metni büyük ve altın renkte, altında *Ra'd Suresi, 28*. İsterseniz Arapça aslı (أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ) Remotion'da hat fontuyla eklenir.
-
-### S11 · 30:70–33:00 · `zikir11_dur.mp4`
-**VO:** "Dur ve kendine sor…"
-
-**Görsel:**
-```
-Extreme close-up of the man's eyes, reflection of the warm lamp flame in his pupils,
-thoughtful and emotional expression, dark soft background, [STİL]
-```
-**Hareket:** `Nearly still shot, slow blink, flame reflection flickering in his eyes`
-
-### S12 · 33:00–36:40 · `zikir12_soru.mp4`
-**VO:** "Rabbine yakınlaşmak için bugün ne yaptın?"
-
-**Görsel:**
-```
-Top-down view of a wooden table with a Quran with velvet cover, prayer beads and the
-glowing brass oil lamp, warm golden light, empty space in the upper half for text,
-calm and inviting, [STİL]
-```
-**Hareket:** `Slow rotating top-down camera, gentle flame flicker, dust glowing in light`
-
-**Ekran yazısı:** *Rabbine yakınlaşmak için bugün ne yaptın?*
-
-### S13 · 36:40–39:00 · Kapanış kartı (Remotion)
-Siyah zemin, altın tozlar ve küçük bir kandil ikonu. Yalnızca kanal adı veya logo eklenir; seslendirme metni dışında yeni bir yazı eklenmez.
 
 ---
 
-## 4. Müzik ve ses
+## Sahneler ve hareket promptları
+
+Her sahnede ilk ve son kareyi, yukarıdaki ana görselin ilgili düzenlenmiş halinden verin.
+
+| Sahne | Süre | Dosya | Başlangıç → Bitiş karesi | Hareket promptu |
+|---|---|---|---|---|
+| S01 | 0–4,35 | `zikir01_giris.mp4` | A → A | `slow dolly forward behind the walking man, lantern flames gently flickering` |
+| S02 | 4,35–6,75 | `zikir02_sabah_zikri.mp4` | 7 yanık → 6 yanık | `the man keeps walking, the nearest pair of lanterns flickers and goes out, thin smoke` |
+| S03 | 6,75–9,6 | `zikir03_kuran.mp4` | 6 → 5 | aynı (sönen çift: 2.) |
+| S04 | 9,6–11,4 | `zikir04_nafile.mp4` | 5 → 4 | aynı (3. çift) |
+| S05 | 11,4–12,85 | `zikir05_dua.mp4` | 4 → 3 | aynı (4. çift) |
+| S06 | 12,85–15,0 | `zikir06_gece.mp4` | 3 → 2 | aynı (5. çift) |
+| S07 | 15,0–19,6 | `zikir07_karanlik.mp4` | 2 → B | `the last lanterns go out one by one, darkness falls over the path, slow` |
+| S08 | 19,6–24,0 | `zikir08_huzur.mp4` | B → C | `cold neon lights flicker in the distance, the man walks on in the dark, glancing at them` |
+| S09 | 24,0–26,1 | `zikir09_oysa.mp4` | C → D (fenerler sönük) | `the man stops and slowly lifts his head toward the horizon, the sky begins to brighten` |
+| S10 | 26,1–31,1 | `zikir10_ayet.mp4` | B (şafak) → D | `the lanterns relight one after another from near to far, warm golden light flows down the path` |
+| S11 | 31,1–33,1 | `zikir11_dur.mp4` | D → D | `the man stands still, gentle breeze, flames flickering, very calm` |
+| S12 | 33,1–36,4 | `zikir12_soru.mp4` | D → E | `slow crane up revealing the fully lit path to the sunrise` |
+
+
+Kapanış kartı (36,4–39,4) Remotion'da üretilir. Siyah zemin, altın tozlar ve yanan bir fener ikonu var. Logo `public/media/zikir_logo.png` olarak konursa fenerin yerine logo görünür; ya da kompozisyonun `kanalAdi` ayarına kanal adı yazılabilir.
+
+---
+
+## Müzik ve efektler
 
 **Müzik (Suno / Udio, seslendirmenin altında alçak seviyede):**
 ```
 Emotional cinematic ambient, instrumental, soft ney flute and warm pad, starts warm,
 becomes sparse and cold in the middle, rises gently with warm strings at the end,
-no vocals, 39 seconds, 65 bpm
+no vocals, 40 seconds, 65 bpm
 ```
 Çalgısız tercih ederseniz: *"soft vocal humming only, no instruments, no lyrics"*.
+Dosyayı `public/media/audio/zikir_muzik.wav` olarak koyun; Remotion kendiliğinden ekler.
 
-**Efektler:**
+**Efekt önerileri:**
+- Her fener sönüşünde yumuşak bir "fff" ve hafif bir düşük ton
+- S08'de uzak, elektrikli bir uğultu
+- S10'da her fener yanarken küçük, sıcak bir çınlama ve "swell"
 
-| Sahne | Ses |
-|---|---|
-| S2 | Kapı kapanması |
-| S5 | Telefon titreşimi |
-| S6 | Alarm |
-| S7 | Alev sönmesi "fff" |
-| S8 | AVM uğultusu |
-| S10 | Kandilin yanması ve sıcak bir "swell" |
+## Kurgu ipuçları
 
-## 5. Kurgu ve tutarlılık ipuçları
-
-- Sahne geçişlerini seslendirmedeki duraklamalara oturtun. S2–S6 arası hızlı kesmeler (1,5–2,5 sn) bilinçli bir tercih; düşüşün hızını hissettirir.
-- Kandil **her sahnede aynı obje** olmalı. Görsel referansını tutun, gerekirse kompozitle ekleyin.
+- Fener sönüşleri seslendirmeyle senkron. Sahne süresi değişirse `FENER_CIFTLERI` zamanlarını da güncelleyin.
 - Hareket promptlarında *"slow"* ve *"subtle"* kalsın; 3D stilde hızlı hareket titreme yapar.
-- Çıktıları 1080x1920'ye ölçekleyip `public/media/video/` klasörüne koyun.
+- Kişinin yüzü hiç görünmüyor; bu sayede sahneler arası karakter tutarlılığı sorunu büyük ölçüde ortadan kalkıyor.
+- Çıktıları 1080x1920'ye ölçekleyip `public/media/video/` klasörüne yukarıdaki adlarla koyun, sonra `npm run check-media` çalıştırın.

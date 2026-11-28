@@ -21,3 +21,6 @@ export const ACILIS_MEDIA = manifest.acilis as {
 /** Hazır olmayan (eksik) medya dosyalarının listesi. */
 export const missingMedia = (media: SceneMedia): MediaEntry[] =>
   Object.values(media).filter((m) => !m.ready);
+
+/** Zikir videosu medyası: sahne klipleri (s01…s12), seslendirme, müzik, logo. */
+export const ZIKIR_MEDIA = manifest.zikir as Record<string, MediaEntry>;
