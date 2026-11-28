@@ -17,27 +17,32 @@ export const ZIKIR_TOTAL = ZIKIR_VO_DURATION + ZIKIR_END_CARD; // 39.4 sn
  */
 export type ZikirScene = {
   id: string;
+  /**
+   * "klip": Pollo AI'dan gelen 5 sn'lik video; sahne süresine göre gerekirse yavaşlatılır.
+   * "gorsel": video kredisi harcamadan, iki görsel (mediaKey → mediaKey2) üzerinde kamera hareketi.
+   */
+  kind: "klip" | "gorsel";
   /** Manifest anahtarı (src/config/media-manifest.json → zikir.<key>) */
   mediaKey: string;
+  /** Yalnızca "gorsel": geçiş yapılacak ikinci görsel. */
+  mediaKey2?: string;
   from: number;
   to: number;
   /** Önizlemede gösterilen kısa sahne tarifi. */
   note: string;
 };
 
+/** Pollo AI klip uzunluğu (sn). Toplam 6 klip × 5 sn = 30 sn. */
+export const KLIP_SANIYE = 5;
+
 export const ZIKIR_SCENES: ZikirScene[] = [
-  { id: "S01", mediaKey: "s01", from: 0, to: 4.35, note: "Genç, fenerli eski sokakta yürüyor · bütün fenerler yanıyor" },
-  { id: "S02", mediaKey: "s02", from: 4.35, to: 6.75, note: "Yürürken en yakın fener çifti söner (sabah zikirleri)" },
-  { id: "S03", mediaKey: "s03", from: 6.75, to: 9.6, note: "2. fener çifti söner (Kur’an)" },
-  { id: "S04", mediaKey: "s04", from: 9.6, to: 11.4, note: "3. fener çifti söner (nafile namazlar)" },
-  { id: "S05", mediaKey: "s05", from: 11.4, to: 12.85, note: "4. fener çifti söner (dualar)" },
-  { id: "S06", mediaKey: "s06", from: 12.85, to: 15.0, note: "5. fener çifti söner (gece secdeleri)" },
-  { id: "S07", mediaKey: "s07", from: 15.0, to: 19.6, note: "KARANLIK YOL · son fenerler söner, sis, sonu görünmeyen sokak" },
-  { id: "S08", mediaKey: "s08", from: 19.6, to: 24.0, note: "Karanlıkta yürüyor · duvarlarda soğuk, titrek neon tabelalar" },
-  { id: "S09", mediaKey: "s09", from: 24.0, to: 26.1, note: "Duruyor, başını kaldırıyor · ufuk ağarıyor" },
-  { id: "S10", mediaKey: "s10", from: 26.1, to: 31.1, note: "FERAHLIK · fenerler yanar, güneş doğar, kuşlar, kamera açılır" },
-  { id: "S11", mediaKey: "s11", from: 31.1, to: 33.1, note: "Aydınlık sokakta duruyor · derin nefes, hafif gülümseme" },
-  { id: "S12", mediaKey: "s12", from: 33.1, to: ZIKIR_VO_DURATION, note: "Kamera yükselir · güneşe açılan aydınlık sokak" },
+  { id: "K1", kind: "klip", mediaKey: "k1", from: 0, to: 4.35, note: "Genç fenerli sokakta yürüyor · bütün fenerler yanıyor" },
+  { id: "K2", kind: "klip", mediaKey: "k2", from: 4.35, to: 9.6, note: "Sabah zikirleri + Kur’an · 2 fener çifti söner" },
+  { id: "K3", kind: "klip", mediaKey: "k3", from: 9.6, to: 15.0, note: "Nafile + dua + gece secdeleri · 3 fener çifti söner" },
+  { id: "K4", kind: "klip", mediaKey: "k4", from: 15.0, to: 19.6, note: "KARANLIK YOL · son fenerler söner, sis, sonu görünmeyen sokak" },
+  { id: "K5", kind: "klip", mediaKey: "k5", from: 19.6, to: 26.1, note: "Neon ışıklar söner · duruyor, başını kaldırıyor, şafak" },
+  { id: "K6", kind: "klip", mediaKey: "k6", from: 26.1, to: 31.1, note: "FERAHLIK · fenerler yanar, güneş doğar, kuşlar, kamera açılır" },
+  { id: "G1", kind: "gorsel", mediaKey: "gE", mediaKey2: "gF", from: 31.1, to: ZIKIR_VO_DURATION, note: "Görsel E → F · aydınlık sokak, kamera yükselir" },
 ];
 
 /** Fener çiftleri (0 = kişiye en yakın). Sönme ve yeniden yanma anları (sn). */

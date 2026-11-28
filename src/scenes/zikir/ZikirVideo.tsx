@@ -1,11 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CinematicGrade } from "../../components/CinematicGrade";
 import { GoldDust } from "../../components/GoldDust";
 import { ZikirText } from "../../components/ZikirText";
 import { ZIKIR_MEDIA } from "../../config/media";
 import { sec } from "../../config/video";
-import { ZIKIR_CROSSFADE, ZIKIR_LINES, ZIKIR_SCENES, ZIKIR_TOTAL, ZIKIR_VO_DURATION, type ZikirScene } from "../../config/zikir";
+import { KLIP_SANIYE, ZIKIR_CROSSFADE, ZIKIR_LINES, ZIKIR_SCENES, ZIKIR_TOTAL, ZIKIR_VO_DURATION, type ZikirScene } from "../../config/zikir";
 import { loadSerifFonts } from "../../fonts";
 import { KapanisKarti } from "./KapanisKarti";
 import { SceneLabel } from "./SceneLabel";
@@ -21,8 +21,9 @@ export type ZikirVideoProps = {
 };
 
 /**
- * Sahne katmanı: gerçek klip varsa onu gösterir (girişte yumuşak geçiş).
- * Klip yoksa alttaki prosedürel sokak sahnesi (SokakSahnesi) görünür kalır.
+ * Sahne katmanı: gerçek klip/görsel varsa onu gösterir (girişte yumuşak geçiş).
+ * Yoksa alttaki prosedürel sokak sahnesi (SokakSahnesi) görünür kalır.
+ * Klip sahneden kısaysa (5 sn < sahne) sahneyi dolduracak kadar yavaşlatılır.
  */
 const SceneLayer: React.FC<{ scene: ZikirScene; first: boolean; showPlaceholderInfo: boolean }> = ({
   scene,
@@ -30,20 +31,57 @@ const SceneLayer: React.FC<{ scene: ZikirScene; first: boolean; showPlaceholderI
   showPlaceholderInfo,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const media = ZIKIR_MEDIA[scene.mediaKey];
+  const media2 = scene.mediaKey2 ? ZIKIR_MEDIA[scene.mediaKey2] : undefined;
   const opacity = first ? 1 : interpolate(frame, [0, ZIKIR_CROSSFADE], [0, 1], { extrapolateRight: "clamp" });
-  const zoom = interpolate(frame, [0, durationInFrames], [1.0, 1.05]);
+  const playbackRate = Math.min(1, KLIP_SANIYE / (durationInFrames / fps));
+  const missing = [media, media2].filter((m) => m && !m.ready);
 
   return (
     <AbsoluteFill>
-      {media?.ready ? (
-        <AbsoluteFill style={{ opacity, transform: `scale(${zoom})` }}>
-          <OffthreadVideo src={staticFile(media.path)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {scene.kind === "klip" && media?.ready ? (
+        <AbsoluteFill style={{ opacity }}>
+          <OffthreadVideo
+            src={staticFile(media.path)}
+            muted
+            playbackRate={playbackRate}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          />
         </AbsoluteFill>
       ) : null}
-      {scene.id === "S10" || scene.id === "S12" ? <GoldDust opacity={0.5} /> : null}
-      {showPlaceholderInfo && media && !media.ready && (first || frame >= ZIKIR_CROSSFADE) && frame < durationInFrames - ZIKIR_CROSSFADE ? <SceneLabel scene={scene} path={media.path} /> : null}
+      {scene.kind === "gorsel" && media?.ready ? (
+        <AbsoluteFill style={{ opacity }}>
+          <StillMove first={media.path} second={media2?.ready ? media2.path : undefined} />
+        </AbsoluteFill>
+      ) : null}
+      {scene.id === "K6" || scene.id === "G1" ? <GoldDust opacity={0.5} /> : null}
+      {showPlaceholderInfo && missing.length > 0 && (first || frame >= ZIKIR_CROSSFADE) && frame < durationInFrames - ZIKIR_CROSSFADE ? (
+        <SceneLabel scene={scene} path={missing.map((m) => m!.path).join(" + ")} />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** İki görsel arasında kamera hareketi: önce yavaş yaklaşma, sonra ikinci görsele geçip geri çekilme. */
+const StillMove: React.FC<{ first: string; second?: string }> = ({ first, second }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const half = Math.round(durationInFrames * 0.45);
+  const z1 = interpolate(frame, [0, durationInFrames], [1.0, 1.08]);
+  const mix = second ? interpolate(frame, [half, half + 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const z2 = interpolate(frame, [half, durationInFrames], [1.12, 1.0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cover = { width: "100%", height: "100%", objectFit: "cover" } as const;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${z1})` }}>
+        <Img src={staticFile(first)} style={cover} />
+      </AbsoluteFill>
+      {second ? (
+        <AbsoluteFill style={{ opacity: mix, transform: `scale(${z2})` }}>
+          <Img src={staticFile(second)} style={cover} />
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

@@ -1,5 +1,9 @@
 # Kalpler Ancak Allah'ı Anmakla Huzur Bulur · Prompt Rehberi
 
+> **Güncel üretim planı:** Pollo AI'nin 30 sn sınırı nedeniyle video **6 klip × 5 sn** ve **2 görsel** ile üretiliyor.
+> Kopyala-yapıştır promptlar ve geçerli dosya adları [`POLLO_AI_PROMPTLAR.md`](POLLO_AI_PROMPTLAR.md) dosyasında.
+> Bu dosya konsept, karakter ve müzik için başvuru belgesi. Aşağıdaki 12 sahnelik tablo eski planı gösteriyor; dosya adları için kullanmayın.
+
 - **Seslendirme:** `public/media/audio/zikir_vo.mp3` (36,4 sn, hazır)
 - **Metin:** Seslendirme ve metin kesindir, değiştirilmez. Ekrandaki yazılar birebir bu metinden alınır.
 - **Görsel dil:** Örnek videodaki gibi 3D animasyon (Pixar/Disney benzeri), dikey 9:16 kadraj.

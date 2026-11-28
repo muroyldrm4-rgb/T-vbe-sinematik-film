@@ -32,88 +32,60 @@
     }
   },
   "zikir": {
-    "s01": {
-      "path": "media/video/zikir01_giris.mp4",
+    "k1": {
+      "path": "media/video/zikir_k1_giris.mp4",
       "ready": false,
-      "aciklama": "S1 · Genç, gece fenerli eski şehir sokağında sırtı dönük yürüyor; bütün fenerler yanıyor",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K1 · Genç fenerli sokakta yürüyor; bütün fenerler yanıyor (A → A)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s02": {
-      "path": "media/video/zikir02_sabah_zikri.mp4",
+    "k2": {
+      "path": "media/video/zikir_k2_sabah_kuran.mp4",
       "ready": false,
-      "aciklama": "S2 · Yürürken en yakın fener çifti söner (sabah zikirleri)",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K2 · Yürürken 2 fener çifti söner: sabah zikirleri + Kur’an (A → A2)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s03": {
-      "path": "media/video/zikir03_kuran.mp4",
+    "k3": {
+      "path": "media/video/zikir_k3_nafile_dua_gece.mp4",
       "ready": false,
-      "aciklama": "S3 · 2. fener çifti söner (Kur’an)",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K3 · Yürürken 3 fener çifti söner: nafile, dua, gece secdeleri (A2 → A5)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s04": {
-      "path": "media/video/zikir04_nafile.mp4",
+    "k4": {
+      "path": "media/video/zikir_k4_karanlik.mp4",
       "ready": false,
-      "aciklama": "S4 · 3. fener çifti söner (nafile namazlar)",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K4 · KARANLIK YOL: son fenerler söner, sis, sonu görünmeyen sokak (A5 → B)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s05": {
-      "path": "media/video/zikir05_dua.mp4",
+    "k5": {
+      "path": "media/video/zikir_k5_neon_safak.mp4",
       "ready": false,
-      "aciklama": "S5 · 4. fener çifti söner (dualar)",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K5 · Neon ışıklar titreyip söner; durur, başını kaldırır, şafak (C → D)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s06": {
-      "path": "media/video/zikir06_gece.mp4",
+    "k6": {
+      "path": "media/video/zikir_k6_ferahlik.mp4",
       "ready": false,
-      "aciklama": "S6 · 5. fener çifti söner (gece secdeleri)",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "K6 · FERAHLIK: fenerler yanar, güneş doğar, kuşlar, kamera açılır (D → E)",
+      "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s07": {
-      "path": "media/video/zikir07_karanlik.mp4",
+    "gE": {
+      "path": "media/images/zikir_E.png",
       "ready": false,
-      "aciklama": "S7 · KARANLIK YOL: son fenerler söner; sis, soğuk ay ışığı, sonu görünmeyen sokak",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "Görsel E · Ferahlık: aydınlık sokak, genç gözleri kapalı derin nefes alıyor",
+      "teknik": "PNG/JPG · 9:16 (en az 1080x1920); prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
-    "s08": {
-      "path": "media/video/zikir08_huzur.mp4",
+    "gF": {
+      "path": "media/images/zikir_F.png",
       "ready": false,
-      "aciklama": "S8 · Karanlıkta yürüyor; duvarlarda soğuk, titrek neon tabelalar",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
-      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
-    },
-    "s09": {
-      "path": "media/video/zikir09_oysa.mp4",
-      "ready": false,
-      "aciklama": "S9 · Duruyor, başını kaldırıyor; ufuk ağarıyor",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
-      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
-    },
-    "s10": {
-      "path": "media/video/zikir10_ayet.mp4",
-      "ready": false,
-      "aciklama": "S10 · FERAHLIK: fenerler yeniden yanar, güneş doğar, kuşlar havalanır, kamera geri çekilip yükselir",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
-      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
-    },
-    "s11": {
-      "path": "media/video/zikir11_dur.mp4",
-      "ready": false,
-      "aciklama": "S11 · Aydınlık sokakta duruyor; derin nefes, hafif gülümseme",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
-      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
-    },
-    "s12": {
-      "path": "media/video/zikir12_soru.mp4",
-      "ready": false,
-      "aciklama": "S12 · Kamera yükselir; güneşe açılan aydınlık sokak",
-      "teknik": "1080x1920 (9:16), 24/30 fps, sahne süresinden uzun (5 sn önerilir), sessiz; prompt: docs/PROMPTLAR_ZIKIR.md",
+      "aciklama": "Görsel F · Yüksek açı: güneşe açılan aydınlık sokak",
+      "teknik": "PNG/JPG · 9:16 (en az 1080x1920); prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
     "seslendirme": {
