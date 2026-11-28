@@ -106,7 +106,7 @@ Same sunlit street seen from a higher camera angle, looking down the street towa
 | K4 | A5 → B | 15,0–19,6 sn | normal hız |
 | K5 | C → D | 19,6–26,1 sn | %77 (ağır çekim) |
 | K6 | D → E | 26,1–31,1 sn | normal hız |
-| E + F görselleri | — | 31,1–36,4 sn | kurguda kamera hareketi |
+| E görseli | — | 31,1–36,4 sn | kurguda kamera hareketi (F atlandı) |
 
 Dosyaları bana bu adlarla gönderin; projeye bu adlarla yerleşecekler.
 
@@ -131,19 +131,19 @@ The boy keeps walking slowly away from the camera, his steps getting slower and 
 ### KLİP 4 · `zikir_k4_karanlik.mp4` · KARANLIK YOL
 **İlk kare:** A5 · **Son kare:** B
 ```
-The boy keeps walking very slowly with his head down and shoulders dropped. Ahead of him the last two pairs of street lanterns go out one by one, darkness and thick fog swallow the street, the end of the street disappears into black. Cold pale blue moonlight on the wet cobblestones. The camera follows slowly from behind and drifts lower. Heavy, lonely, oppressive atmosphere. Pixar style 3D animation, slow smooth motion.
+The boy keeps walking slowly away from the camera with his shoulders dropping. The last lanterns at the far end of the street go out one by one, thick fog rolls in and swallows the street, the mosque fades into the mist. The boy slows down, stops, and slowly turns around toward the camera, lost, his head down. Cold pale blue moonlight on the wet cobblestones. Heavy, lonely, oppressive atmosphere. Pixar style 3D animation, slow smooth motion.
 ```
 
 ### KLİP 5 · `zikir_k5_neon_safak.mp4` · Neon → duruş → şafak
 **İlk kare:** C · **Son kare:** D
 ```
-The boy walks slowly through the dark foggy street while cold neon signs flicker on the walls in cyan and magenta, he glances at them with a tired, empty look. Then the neon lights flicker and fade away one by one. He slows down, stops in the middle of the street and slowly lifts his head toward the sky. The first pale light of dawn appears above the minaret and the fog begins to thin. Slow, quiet, hopeful turn. Pixar style 3D animation, slow smooth motion.
+The boy stands in the foggy street facing the camera while cold neon signs in cyan and magenta flicker on the walls, he glances at them with a tired, empty look. Then the neon lights flicker and fade away one by one. The first pale light of dawn appears above the minaret behind him, the fog thins, and he slowly lifts his head toward the sky with a quiet hopeful expression. Pixar style 3D animation, slow smooth motion.
 ```
 
 ### KLİP 6 · `zikir_k6_ferahlik.mp4` · FERAHLIK
 **İlk kare:** D · **Son kare:** E
 ```
-The street lanterns relight one after another from near to far, warm golden light flows down the street. The sun rises behind the minaret and bright sunlight pours over the boy, the fog clears completely, birds take off into the wide bright sky. The boy closes his eyes and takes a deep breath, his chest rising, a soft relieved smile on his face. The camera slowly pulls back and rises, the narrow street opens up into a wide bright view. Uplifting, spacious, peaceful. Pixar style 3D animation, slow smooth motion.
+The street lanterns relight one after another from near to far, warm golden light flows down the street. The sun rises behind the minaret, bright golden sunlight fills the street, the fog clears completely, birds fly up into the sky. The boy closes his eyes and takes a deep breath, his chest rising, a soft relieved smile spreads across his face. Uplifting, spacious, peaceful. Pixar style 3D animation, slow smooth motion.
 ```
 
 ---
