@@ -37,6 +37,7 @@ Ayrıntılar: [`public/media/README.md`](public/media/README.md). Durumu görmek
 - **Zamanlama:** `src/config/zikir.ts` (sahneler, yazılar, `FENER_CIFTLERI` sönme/yanma anları)
 - **Geçici görüntü:** `src/scenes/zikir/SokakSahnesi.tsx` (prosedürel fenerli sokak; karakterin yeri işaretli). Yürüyen karakter yapay zekâ kliplerinden gelir; klip geldiğinde sahnenin üstüne kendiliğinden yerleşir.
 - **Klip promptları ve üretim yöntemi:** [`docs/PROMPTLAR_ZIKIR.md`](docs/PROMPTLAR_ZIKIR.md)
+- **Pollo AI için kopyala-yapıştır promptlar (adım adım):** [`docs/POLLO_AI_PROMPTLAR.md`](docs/POLLO_AI_PROMPTLAR.md)
 - **Önizleme:** `onizleme/zikir_onizleme.mp4`
 
 ```bash
