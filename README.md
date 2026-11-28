@@ -32,10 +32,10 @@ Ayrıntılar: [`public/media/README.md`](public/media/README.md). Durumu görmek
 
 İkinci video: ~39 sn, 9:16. Kompozisyonlar: `Zikir` (eksik klipler için sahne etiketli önizleme) ve `Zikir-Temiz`.
 
-- **Konsept:** Kişi iki yanı fenerli bir yolda yürür. Her bölümde (sabah zikirleri, Kur’an, nafile, dua, gece secdeleri…) bir fener çifti söner; ayette fenerler sırayla yeniden yanar.
+- **Konsept:** Genç, gece iki yanı fenerli eski bir şehir sokağında yürür. Her bölümde (sabah zikirleri, Kur’an, nafile, dua, gece secdeleri…) bir fener çifti söner; "Kalbi besleyen her şey…" bölümünde karanlık yol, ayette ferahlık (fenerler yanar, güneş doğar, kamera açılır).
 - **Seslendirme:** `public/media/audio/zikir_vo.mp3` (hazır). Ekran yazıları seslendirme metninin birebir aynısıdır.
 - **Zamanlama:** `src/config/zikir.ts` (sahneler, yazılar, `FENER_CIFTLERI` sönme/yanma anları)
-- **Geçici görüntü:** `src/scenes/zikir/YolSahnesi.tsx` (prosedürel fenerli yol). Klip geldiğinde sahnenin üstüne kendiliğinden yerleşir.
+- **Geçici görüntü:** `src/scenes/zikir/SokakSahnesi.tsx` (prosedürel fenerli sokak; karakterin yeri işaretli). Yürüyen karakter yapay zekâ kliplerinden gelir; klip geldiğinde sahnenin üstüne kendiliğinden yerleşir.
 - **Klip promptları ve üretim yöntemi:** [`docs/PROMPTLAR_ZIKIR.md`](docs/PROMPTLAR_ZIKIR.md)
 - **Önizleme:** `onizleme/zikir_onizleme.mp4`
 

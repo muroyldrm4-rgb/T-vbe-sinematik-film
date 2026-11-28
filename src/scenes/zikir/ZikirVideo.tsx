@@ -9,7 +9,7 @@ import { ZIKIR_CROSSFADE, ZIKIR_LINES, ZIKIR_SCENES, ZIKIR_TOTAL, ZIKIR_VO_DURAT
 import { loadSerifFonts } from "../../fonts";
 import { KapanisKarti } from "./KapanisKarti";
 import { SceneLabel } from "./SceneLabel";
-import { YolSahnesi } from "./YolSahnesi";
+import { SokakSahnesi } from "./SokakSahnesi";
 
 loadSerifFonts();
 
@@ -22,7 +22,7 @@ export type ZikirVideoProps = {
 
 /**
  * Sahne katmanı: gerçek klip varsa onu gösterir (girişte yumuşak geçiş).
- * Klip yoksa alttaki prosedürel yol sahnesi (YolSahnesi) görünür kalır.
+ * Klip yoksa alttaki prosedürel sokak sahnesi (SokakSahnesi) görünür kalır.
  */
 const SceneLayer: React.FC<{ scene: ZikirScene; first: boolean; showPlaceholderInfo: boolean }> = ({
   scene,
@@ -74,8 +74,8 @@ export const ZikirVideo: React.FC<ZikirVideoProps> = ({ showPlaceholderInfo, kan
   const logo = ZIKIR_MEDIA.logo;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Sequence name="Yol (geçici görüntü)" durationInFrames={sec(ZIKIR_VO_DURATION) + ZIKIR_CROSSFADE}>
-        <YolSahnesi />
+      <Sequence name="Sokak (geçici görüntü)" durationInFrames={sec(ZIKIR_VO_DURATION) + ZIKIR_CROSSFADE}>
+        <SokakSahnesi showCharacterMarker={showPlaceholderInfo} />
       </Sequence>
       {ZIKIR_SCENES.map((scene, i) => {
         const start = i === 0 ? 0 : sec(scene.from) - ZIKIR_CROSSFADE;
