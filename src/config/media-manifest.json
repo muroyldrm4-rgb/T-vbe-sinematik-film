@@ -55,7 +55,7 @@
     },
     "k4": {
       "path": "media/video/zikir_k4_karanlik.mp4",
-      "ready": false,
+      "ready": true,
       "aciklama": "K4 · KARANLIK YOL: son fenerler söner, sis, sonu görünmeyen sokak (A5 → B)",
       "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
