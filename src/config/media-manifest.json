@@ -62,7 +62,7 @@
     },
     "k5": {
       "path": "media/video/zikir_k5_neon_safak.mp4",
-      "ready": false,
+      "ready": true,
       "aciklama": "K5 · Neon ışıklar titreyip söner; durur, başını kaldırır, şafak (C → D)",
       "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
