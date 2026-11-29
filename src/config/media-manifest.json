@@ -48,7 +48,7 @@
     },
     "k3": {
       "path": "media/video/zikir_k3_nafile_dua_gece.mp4",
-      "ready": false,
+      "ready": true,
       "aciklama": "K3 · Yürürken 3 fener çifti söner: nafile, dua, gece secdeleri (A2 → A5)",
       "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
