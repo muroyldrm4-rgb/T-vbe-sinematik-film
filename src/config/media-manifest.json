@@ -76,15 +76,8 @@
     },
     "gE": {
       "path": "media/images/zikir_E.png",
-      "ready": false,
-      "aciklama": "Görsel E · Ferahlık: aydınlık sokak, genç gözleri kapalı derin nefes alıyor",
-      "teknik": "PNG/JPG · 9:16 (en az 1080x1920); prompt: docs/POLLO_AI_PROMPTLAR.md",
-      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
-    },
-    "gF": {
-      "path": "media/images/zikir_F.png",
-      "ready": false,
-      "aciklama": "Görsel F · Yüksek açı: güneşe açılan aydınlık sokak",
+      "ready": true,
+      "aciklama": "Görsel E · Ferahlık: son 5 sn (kamera geri çekilip yükselir)",
       "teknik": "PNG/JPG · 9:16 (en az 1080x1920); prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     },
@@ -108,6 +101,13 @@
       "aciklama": "İsteğe bağlı: kapanış kartında gösterilecek logo (şeffaf PNG)",
       "teknik": "PNG, şeffaf arka plan, en az 600 px genişlik",
       "gecici": "Yanan fener ikonu (ve varsa kanalAdi prop’u)"
+    },
+    "gB": {
+      "path": "media/images/zikir_B.png",
+      "ready": true,
+      "aciklama": "Görsel B · Karanlık yol: fenerler sönük, sis, genç kameraya dönük başı önde (K4 ikinci yarısı)",
+      "teknik": "PNG 9:16",
+      "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
     }
   }
 }

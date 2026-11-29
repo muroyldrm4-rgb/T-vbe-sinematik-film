@@ -30,6 +30,12 @@ export type ZikirScene = {
   to: number;
   /** Önizlemede gösterilen kısa sahne tarifi. */
   note: string;
+  /** Yalnızca "klip": klibin ilk bu kadar saniyesi kullanılır, sonra `sonGorselKey` görseline geçilir. */
+  kesSaniye?: number;
+  /** Yalnızca "klip": kesSaniye'den sonra geçilecek görsel (yavaş yaklaşma + sis). */
+  sonGorselKey?: string;
+  /** Klibe uygulanacak CSS renk filtresi (ör. karanlık yol için karartma). */
+  filtre?: string;
 };
 
 /** Pollo AI klip uzunluğu (sn). Toplam 6 klip × 5 sn = 30 sn. */
@@ -39,10 +45,20 @@ export const ZIKIR_SCENES: ZikirScene[] = [
   { id: "K1", kind: "klip", mediaKey: "k1", from: 0, to: 4.35, note: "Genç fenerli sokakta yürüyor · bütün fenerler yanıyor" },
   { id: "K2", kind: "klip", mediaKey: "k2", from: 4.35, to: 9.6, note: "Sabah zikirleri + Kur’an · 2 fener çifti söner" },
   { id: "K3", kind: "klip", mediaKey: "k3", from: 9.6, to: 15.0, note: "Nafile + dua + gece secdeleri · 3 fener çifti söner" },
-  { id: "K4", kind: "klip", mediaKey: "k4", from: 15.0, to: 19.6, note: "KARANLIK YOL · son fenerler söner, sis, sonu görünmeyen sokak" },
+  {
+    id: "K4",
+    kind: "klip",
+    mediaKey: "k4",
+    from: 15.0,
+    to: 19.6,
+    note: "KARANLIK YOL · klibin ilk 2,6 sn'si (karartılmış) → B görseli + sis",
+    kesSaniye: 2.6,
+    sonGorselKey: "gB",
+    filtre: "brightness(0.62) saturate(0.55) contrast(1.05) hue-rotate(-10deg)",
+  },
   { id: "K5", kind: "klip", mediaKey: "k5", from: 19.6, to: 26.1, note: "Neon ışıklar söner · duruyor, başını kaldırıyor, şafak" },
   { id: "K6", kind: "klip", mediaKey: "k6", from: 26.1, to: 31.1, note: "FERAHLIK · fenerler yanar, güneş doğar, kuşlar, kamera açılır" },
-  { id: "G1", kind: "gorsel", mediaKey: "gE", mediaKey2: "gF", from: 31.1, to: ZIKIR_VO_DURATION, note: "Görsel E → F · aydınlık sokak, kamera yükselir" },
+  { id: "G1", kind: "gorsel", mediaKey: "gE", from: 31.1, to: ZIKIR_VO_DURATION, note: "Görsel E · aydınlık sokak, kamera yavaşça geri çekilip yükselir" },
 ];
 
 /** Fener çiftleri (0 = kişiye en yakın). Sönme ve yeniden yanma anları (sn). */
@@ -85,4 +101,4 @@ export const ZIKIR_LINES: ZikirLine[] = [
 ];
 
 /** Sahneler arası yumuşak geçiş (kare). */
-export const ZIKIR_CROSSFADE = 8;
+export const ZIKIR_CROSSFADE = 12;
