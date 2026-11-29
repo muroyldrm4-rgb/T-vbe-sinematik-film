@@ -41,7 +41,7 @@
     },
     "k2": {
       "path": "media/video/zikir_k2_sabah_kuran.mp4",
-      "ready": false,
+      "ready": true,
       "aciklama": "K2 · Yürürken 2 fener çifti söner: sabah zikirleri + Kur’an (A → A2)",
       "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
