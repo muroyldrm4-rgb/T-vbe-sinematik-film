@@ -34,7 +34,7 @@
   "zikir": {
     "k1": {
       "path": "media/video/zikir_k1_giris.mp4",
-      "ready": false,
+      "ready": true,
       "aciklama": "K1 · Genç fenerli sokakta yürüyor; bütün fenerler yanıyor (A → A)",
       "teknik": "Pollo AI · 9:16 · 5 sn · ilk/son kare; prompt: docs/POLLO_AI_PROMPTLAR.md",
       "gecici": "Prosedürel fenerli sokak sahnesi (src/scenes/zikir/SokakSahnesi.tsx)"
