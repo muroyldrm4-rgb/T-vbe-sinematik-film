@@ -105,10 +105,14 @@ export const SabahNamaziReels: React.FC = () => {
 
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
-      {/* Ses: orijinal parça (-14 LUFS), sonda 8 vuruş vuruş-hizalı uzatma, duyuru girişinde whoosh + vuruş */}
+      {/* Ses: orijinal parça (-14 LUFS) baştan kesintisiz çalar, son 3 sn kısılır; duyuru girişinde whoosh + vuruş */}
       <Audio
-        src={staticFile("media/reels/kaynak_ses_kisa.wav")}
-        volume={(f) => interpolate(f, [0, 8, REELS_DURATION - 42, REELS_DURATION - 6], [0, 1, 1, 0], clamp)}
+        src={staticFile("media/reels/kaynak_ses.wav")}
+        volume={(f) =>
+          // Müzik kesintisiz; son 3 sn yumuşakça kısılır
+          interpolate(f, [0, 8], [0, 1], clamp) *
+          interpolate(f, [REELS_DURATION - 90, REELS_DURATION - 2], [1, 0], { ...clamp, easing: Easing.inOut(Easing.sin) })
+        }
       />
       <Sequence from={ANNOUNCE_START - 22} durationInFrames={30} layout="none">
         <Audio src={staticFile("media/reels/sfx_whoosh.wav")} volume={0.35} />

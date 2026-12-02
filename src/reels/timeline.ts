@@ -6,8 +6,8 @@
  *
  * 50 sn sürüm: aşağıdaki değerler kaynak videonun ORİJİNAL kare numaralarıyla yazılır,
  * `REMOVED` aralıkları (yazısız anlar, vuruşa denk gelen kesimler) çıkarılarak
- * `toNew()` ile yeni zamana eşlenir. Ses ve görüntü aynı aralıklarla kesilir
- * (scripts/reels-hazirla.sh → kaynak_9x16_kisa.mp4 / kaynak_ses_kisa.wav).
+ * `toNew()` ile yeni zamana eşlenir. Yalnızca GÖRÜNTÜ kesilir (kaynak_9x16_kisa.mp4);
+ * müzik kesintisiz çalar. Çıkarılan aralıklar tam vuruş sayısı olduğu için yazılar vuruşta kalır.
  */
 export const FPS = 30;
 export const s = (sec: number) => Math.round(sec * FPS);
