@@ -12,7 +12,7 @@ const TITLE = "RICÂLÜ’L-FECR";
 /**
  * Son 8 saniye: hareketli etkinlik duyurusu.
  * Arka plan: Şehitler Camii fotoğrafı (kullanıcıdan). Video bulanıklaşırken fotoğraf belirir,
- * süre boyunca yavaşça tabelaya doğru itilir. "ŞEHİTLER CAMİİ" tabelası (y ≈ 800–960)
+ * süre boyunca hafif bulanık (5 px) ve yavaşça tabelaya doğru itilir. "ŞEHİTLER CAMİİ" tabelası (y ≈ 800–960)
  * hiçbir öğeyle örtülmez. Öğeler vuruşlara göre sırayla gelir; alt bölüm
  * (≈ y 1460–1920) amblem için boş bırakılır.
  */
@@ -62,7 +62,7 @@ export const EventAnnouncement: React.FC = () => {
             objectFit: "cover",
             transformOrigin: "50% 47%",
             transform: `translateY(-80px) scale(${(push + settle) * 1.1})`,
-            filter: `saturate(1.05) contrast(1.04) blur(${settle * 40}px)`,
+            filter: `saturate(1.05) contrast(1.04) blur(${5 + settle * 40}px)`,
           }}
         />
       </AbsoluteFill>
