@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GOLD, GOLD_LIGHT } from "./AnimatedCaption";
 import { FONT_FAMILY } from "./fonts";
-import { CalendarIcon, PinIcon, SunriseIcon } from "./icons";
+import { CalendarIcon, PinIcon, SoupIcon, SunriseIcon } from "./icons";
 
 const B = 18; // bir vuruş ≈ 18 kare (~99 BPM)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -232,7 +232,7 @@ export const EventAnnouncement: React.FC = () => {
         </div>
 
         {/* Bilgi satırları */}
-        <div style={{ position: "absolute", top: 1010, display: "flex", flexDirection: "column", gap: 22, width: 860 }}>
+        <div style={{ position: "absolute", top: 1010, display: "flex", flexDirection: "column", gap: 16, width: 860 }}>
           {rows.map((r, i) => {
             const st = 6 * B + i * B; // davetin son satırından bir vuruş sonra
             const sp = spring({ frame: frame - st, fps, config: { damping: 16, stiffness: 120 } });
@@ -245,7 +245,7 @@ export const EventAnnouncement: React.FC = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: 30,
-                  padding: "18px 30px",
+                  padding: "14px 30px",
                   borderRadius: 30,
                   background: "linear-gradient(90deg, rgba(14,18,38,0.78), rgba(14,18,38,0.55))",
                   border: "1.5px solid rgba(255,214,140,0.35)",
@@ -257,8 +257,8 @@ export const EventAnnouncement: React.FC = () => {
               >
                 <div
                   style={{
-                    width: 92,
-                    height: 92,
+                    width: 84,
+                    height: 84,
                     flexShrink: 0,
                     borderRadius: 26,
                     display: "flex",
@@ -269,17 +269,63 @@ export const EventAnnouncement: React.FC = () => {
                     transform: `rotate(${(1 - iconP) * -20}deg)`,
                   }}
                 >
-                  <r.Icon size={52} progress={iconP} />
+                  <r.Icon size={48} progress={iconP} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: 5, color: GOLD }}>{r.label}</div>
-                  <div style={{ fontWeight: 800, fontSize: 48, lineHeight: 1.1 }}>{r.value}</div>
+                  <div style={{ fontWeight: 700, fontSize: 24, letterSpacing: 5, color: GOLD }}>{r.label}</div>
+                  <div style={{ fontWeight: 800, fontSize: 46, lineHeight: 1.1 }}>{r.value}</div>
                 </div>
               </div>
             );
           })}
         </div>
-        {/* Altta amblem için doğal boşluk (bilerek boş) */}
+        {/* Not şeridi: çorba ikramı — kartlardan bir vuruş sonra, ortadan açılır */}
+        {(() => {
+          const st = 9 * B;
+          const open = interpolate(frame, [st, st + 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          const txt = interpolate(frame, [st + 8, st + 20], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          const glow = 0.35 + 0.25 * Math.sin((frame - st) / 9);
+          return (
+            <div
+              style={{
+                position: "absolute",
+                top: 1408,
+                width: 900,
+                height: 84,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 18,
+                borderRadius: 999,
+                background: "linear-gradient(90deg, rgba(40,26,6,0.82), rgba(70,44,10,0.85), rgba(40,26,6,0.82))",
+                border: `2px solid ${GOLD}`,
+                boxShadow: `0 0 ${26 * open}px rgba(245,192,74,${glow * open}), 0 14px 34px rgba(0,0,0,0.45)`,
+                clipPath: `inset(0 ${50 * (1 - open)}% round 999px)`,
+                opacity: open > 0 ? 1 : 0,
+              }}
+            >
+              <div
+                style={{
+                  width: 60,
+                  height: 60,
+                  borderRadius: 999,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: `linear-gradient(145deg, ${GOLD_LIGHT}, ${GOLD} 55%, #E0901C)`,
+                  opacity: txt,
+                  transform: `scale(${0.6 + 0.4 * txt})`,
+                }}
+              >
+                <SoupIcon size={42} progress={txt} t={frame} />
+              </div>
+              <div style={{ fontWeight: 700, fontSize: 32, letterSpacing: 0.3, whiteSpace: "nowrap", opacity: txt, transform: `translateY(${(1 - txt) * 10}px)` }}>
+                Namaz sonrası <span style={{ color: GOLD, fontWeight: 800 }}>çorba ikramımız</span> olacaktır
+              </div>
+            </div>
+          );
+        })()}
+        {/* Altta amblem için doğal boşluk (bilerek boş, y ≈ 1480–1920) */}
       </AbsoluteFill>
     </AbsoluteFill>
   );

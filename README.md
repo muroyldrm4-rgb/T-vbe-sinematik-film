@@ -69,7 +69,7 @@ scripts/check-media.mjs, make-placeholders.mjs
 
 # Reels: RICÂLÜ’L-FECR — Sabah Namazı Daveti
 
-Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Gece meydanı sahnesinin (28,3–38,1 sn) yerine yerel yürüyüş videoları (`public/media/ek/`, şafak tonu renk ayarıyla) kullanılır. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 62,7 sn). Son 13 sn duyuru; arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
+Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Gece meydanı sahnesinin (28,3–38,1 sn) yerine yerel yürüyüş videoları (`public/media/ek/`, şafak tonu renk ayarıyla) kullanılır. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 50 sn). Montaj ≈ 37,6 sn (yazısız anlardan vuruş-hizalı 4 kesim, bkz. `REMOVED`), son ≈ 12,4 sn duyuru (çorba ikramı notu şeridiyle); arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
 
 **Hazır çıktı:** `onizleme/ricalul_fecr_reels.mp4`
 
@@ -77,7 +77,7 @@ Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels
 |---|---|---|
 | Analiz | FFmpeg | Sahne kesmeleri (scene-detect), ses ritmi (~99 BPM, vuruş ≈ 18 kare), ses seviyesi |
 | Hazırlık | `scripts/reels-hazirla.sh` (FFmpeg) | Gömülü Arapça başlık bandını kırpar, 1080×1920 lanczos ölçekler, renk/netlik, sesi -14 LUFS'a normalize eder, duyuru için sesi 8 vuruş (vuruş-hizalı) uzatır, whoosh/vuruş efektlerini sentezler |
-| Montaj | Remotion (`src/reels/`) | Kesmelerde zoom-through + sıcak flaş geçişler, Ken Burns, vuruşa oturan kelime kelime yazılar, son 13 sn duyuru (cami fotoğrafı üzerinde) |
+| Montaj | Remotion (`src/reels/`) | Kesmelerde zoom-through + sıcak flaş geçişler, Ken Burns, vuruşa oturan kelime kelime yazılar, son ≈ 12,4 sn duyuru (cami fotoğrafı üzerinde) |
 | Son | `scripts/reels-son.sh` (FFmpeg) | H.264 High / AAC 192k / faststart |
 
 ```bash

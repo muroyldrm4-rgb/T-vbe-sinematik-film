@@ -47,3 +47,21 @@ export const PinIcon: React.FC<P> = ({ size = 56, color = "#1a1206", progress = 
     <circle cx="24" cy="20" r="5" style={dash(progress, 32)} />
   </svg>
 );
+
+/** Çorba kâsesi; `t` (kare) buharın yükselme animasyonu için */
+export const SoupIcon: React.FC<P & { t?: number }> = ({ size = 56, color = "#1a1206", progress = 1, t = 0 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" stroke={color} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 26h38a19 15 0 0 1-38 0z" style={dash(progress, 110)} />
+    <path d="M17 42h14" style={dash(progress, 14)} />
+    {[14, 24, 34].map((x, i) => {
+      const ph = ((t / 40 + i * 0.33) % 1 + 1) % 1; // 0→1 döngü
+      return (
+        <path
+          key={x}
+          d={`M${x} ${20 - ph * 6}c-3-3 3-5 0-8`}
+          opacity={progress * Math.sin(ph * Math.PI)}
+        />
+      );
+    })}
+  </svg>
+);

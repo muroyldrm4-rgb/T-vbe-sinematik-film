@@ -53,3 +53,21 @@ if [ -f "$EK/yuruyus1.mp4" ] && [ -f "$EK/yuruyus2.mp4" ]; then
    -c:v libx264 -preset slow -crf 15 -g 15 -movflags +faststart "$OUT/kaynak_9x16_montaj.mp4"
   echo "Montaj arka planı hazır: $OUT/kaynak_9x16_montaj.mp4"
 fi
+
+# 50 sn sürüm: yazısız anlardan, vuruşa denk gelen 4 bölüm çıkarılır (kare, 30 fps; bitiş hariç).
+# Aynı aralıklar src/reels/timeline.ts içindeki REMOVED ile birebir aynı olmalıdır.
+REMOVED="331:385 548:657 1055:1146 1381:1490"
+if [ -f "$OUT/kaynak_9x16_montaj.mp4" ]; then
+  SEL="1"; for r in $REMOVED; do a=${r%:*}; b=${r#*:}; SEL="$SEL*not(between(n\,$a\,$((b-1))))"; done
+  ffmpeg -hide_banner -loglevel error -y -i "$OUT/kaynak_9x16_montaj.mp4" -vf "select='$SEL',setpts=N/30/TB" -an \
+    -c:v libx264 -preset slow -crf 15 -g 15 -movflags +faststart "$OUT/kaynak_9x16_kisa.mp4"
+  # Ses: aynı aralıklar saniyeye çevrilip çıkarılır; birleşimler 10 ms yumuşatılır
+  FC=""; IN=""; prev=0; k=0
+  for r in $REMOVED end; do
+    if [ "$r" = end ]; then st=$(echo "scale=6;$prev/30"|bc); FC="$FC[0]atrim=start=$st,asetpts=N/SR/TB,afade=t=in:d=0.01[s$k];"; IN="$IN[s$k]"; k=$((k+1)); break; fi
+    a=${r%:*}; b=${r#*:}; st=$(echo "scale=6;$prev/30"|bc); en=$(echo "scale=6;$a/30"|bc); len=$(echo "scale=6;$en-$st-0.01"|bc)
+    FC="$FC[0]atrim=$st:$en,asetpts=N/SR/TB,afade=t=in:d=0.01,afade=t=out:st=$len:d=0.01[s$k];"; IN="$IN[s$k]"; k=$((k+1)); prev=$b
+  done
+  ffmpeg -hide_banner -loglevel error -y -i "$OUT/kaynak_ses_uzun.wav" -filter_complex "${FC}${IN}concat=n=$k:v=0:a=1" -c:a pcm_s16le "$OUT/kaynak_ses_kisa.wav"
+  echo "50 sn sürüm kaynakları hazır."
+fi

@@ -70,7 +70,7 @@ export const SabahNamaziReels: React.FC = () => {
       >
         {/* Video yalnızca fotoğraf tamamen belirene kadar gerekir */}
         <Sequence durationInFrames={ANNOUNCE_START + 40} layout="none">
-          <OffthreadVideo src={staticFile("media/reels/kaynak_9x16_montaj.mp4")} muted style={{ width: "100%", height: "100%" }} />
+          <OffthreadVideo src={staticFile("media/reels/kaynak_9x16_kisa.mp4")} muted style={{ width: "100%", height: "100%" }} />
         </Sequence>
       </AbsoluteFill>
 
@@ -107,7 +107,7 @@ export const SabahNamaziReels: React.FC = () => {
 
       {/* Ses: orijinal parça (-14 LUFS), sonda 8 vuruş vuruş-hizalı uzatma, duyuru girişinde whoosh + vuruş */}
       <Audio
-        src={staticFile("media/reels/kaynak_ses_uzun.wav")}
+        src={staticFile("media/reels/kaynak_ses_kisa.wav")}
         volume={(f) => interpolate(f, [0, 8, REELS_DURATION - 42, REELS_DURATION - 6], [0, 1, 1, 0], clamp)}
       />
       <Sequence from={ANNOUNCE_START - 22} durationInFrames={30} layout="none">

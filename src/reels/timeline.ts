@@ -3,25 +3,55 @@
  * Tüm değerler kaynak videonun analizinden çıkarıldı (30 FPS kare cinsinden):
  *  - Sahne kesmeleri: ffmpeg scene-detect (eşik 0.25)
  *  - Yazı girişleri: sesteki güçlü vuruşlar (spectral-flux onset, ~99 BPM, vuruş ≈ 18 kare)
- * Orijinal ses kesintisiz kullanılır; görüntü kaynakla birebir senkron kalır.
+ *
+ * 50 sn sürüm: aşağıdaki değerler kaynak videonun ORİJİNAL kare numaralarıyla yazılır,
+ * `REMOVED` aralıkları (yazısız anlar, vuruşa denk gelen kesimler) çıkarılarak
+ * `toNew()` ile yeni zamana eşlenir. Ses ve görüntü aynı aralıklarla kesilir
+ * (scripts/reels-hazirla.sh → kaynak_9x16_kisa.mp4 / kaynak_ses_kisa.wav).
  */
 export const FPS = 30;
 export const s = (sec: number) => Math.round(sec * FPS);
 
-/** Kaynak video 57.67 sn (1730 kare) + duyuru için 5 sn uzatma = 1880 kare (62.67 sn) */
-export const SOURCE_VIDEO_FRAMES = 1730;
-export const REELS_DURATION = SOURCE_VIDEO_FRAMES + s(5);
+/** Çıkarılan aralıklar [başlangıç, bitiş) — orijinal kare. reels-hazirla.sh ile aynı olmalı. */
+export const REMOVED: [number, number][] = [
+  [331, 385], // camiye giriş (3 vuruş)
+  [548, 657], // yukarıdan saf görüntüsü (6 vuruş)
+  [1055, 1146], // yürüyüş videosunun sonu (5 vuruş)
+  [1381, 1490], // ışıklı sokak sonu + büyük cami girişi (6 vuruş)
+];
 
-/** Son 13 saniye: etkinlik duyurusu (49.67 sn'de başlar, vuruş 49.62 sn ile hizalı) */
-export const ANNOUNCE_DURATION = s(13);
-export const ANNOUNCE_START = REELS_DURATION - ANNOUNCE_DURATION;
+/** Orijinal kareyi kısaltılmış zaman çizelgesine eşler (çıkarılan aralığın içi → başına). */
+export const toNew = (f: number) => {
+  let out = f;
+  for (const [a, b] of REMOVED) {
+    if (f >= b) out -= b - a;
+    else if (f > a) out -= f - a;
+  }
+  return out;
+};
+const inRemoved = (f: number) => REMOVED.some(([a, b]) => f > a && f < b);
+
+/** Toplam 50 sn */
+export const REELS_DURATION = s(50);
+
+/** Duyuru: orijinal 1490. karede (49.67 sn, vuruşla hizalı) başlar → montaj ≈ 37.6 sn, duyuru ≈ 12.4 sn */
+export const ANNOUNCE_START = toNew(1490);
+export const ANNOUNCE_DURATION = REELS_DURATION - ANNOUNCE_START;
 
 /**
- * Sahne kesmeleri (kare). Kaynak videonun orijinal kesmeleri + 991:
- * gece meydanı sahnesi (849–1143) yerine ek yürüyüş videoları gelir
- * (849–991 yuruyus1, 991–1143 yuruyus2; bkz. scripts/reels-hazirla.sh).
+ * Sahne kesmeleri. Kaynak videonun orijinal kesmeleri + 991 (yuruyus1 → yuruyus2;
+ * gece meydanı 849–1143 yerine ek yürüyüş videoları gelir) + kesim birleşim noktaları.
+ * Duyuru başlangıcı ayrıca ele alınır.
  */
-export const CUTS = [292, 437, 526, 707, 849, 991, 1143, 1240, 1437];
+const ORIGINAL_CUTS = [292, 437, 526, 707, 849, 991, 1143, 1240, 1437];
+export const CUTS = Array.from(
+  new Set([
+    ...ORIGINAL_CUTS.filter((c) => !inRemoved(c)).map(toNew),
+    ...REMOVED.map(([a]) => toNew(a)),
+  ]),
+)
+  .filter((c) => c < ANNOUNCE_START)
+  .sort((x, y) => x - y);
 
 export type Caption = {
   /** Satırlar; her satır kelimelere bölünüp sırayla canlandırılır */
@@ -35,7 +65,7 @@ export type Caption = {
   size?: number;
 };
 
-export const CAPTIONS: Caption[] = [
+const ORIGINAL_CAPTIONS: Caption[] = [
   {
     // Gece sokakta yürüyen kalabalık
     lines: ["Dünyanın dört bir yanında", "bir nesil uyanıyor…"],
@@ -75,9 +105,10 @@ export const CAPTIONS: Caption[] = [
     lines: ["Haydi çocuklar!", "Haydi gençler!"],
     highlight: ["ÇOCUKLAR!", "GENÇLER!"],
     from: s(29.12),
-    to: s(35.6),
+    to: s(35.0),
     lineDelay: s(1.21),
     size: 100,
+    // çıkış, 1055. karedeki kesimden önce biter
   },
   {
     // Coşkulu çocuklar + ışıklı sokakta kalabalık
@@ -89,6 +120,9 @@ export const CAPTIONS: Caption[] = [
     size: 80,
   },
 ];
+
+/** Yazılar yeni zamana eşlenmiş hâlde */
+export const CAPTIONS: Caption[] = ORIGINAL_CAPTIONS.map((c) => ({ ...c, from: toNew(c.from), to: toNew(c.to) }));
 
 /** Türkçe kurallarına uygun büyük harf (i → İ, ı → I) */
 export const upperTR = (t: string) => t.toLocaleUpperCase("tr-TR");
