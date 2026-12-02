@@ -2,6 +2,8 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { ACILIS_DURATION, VIDEO } from "./config/video";
 import { AcilisSahnesi } from "./scenes/AcilisSahnesi";
+import { SabahNamaziReels } from "./reels/SabahNamaziReels";
+import { REELS_DURATION } from "./reels/timeline";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -9,6 +11,18 @@ import { AcilisSahnesi } from "./scenes/AcilisSahnesi";
  */
 export const RemotionRoot: React.FC = () => {
   return (
+    <>
+    <Folder name="Reels">
+      {/* Ricâlü'l-Fecr — sabah namazı daveti (orijinal görüntü + animasyonlu yazılar + duyuru) */}
+      <Composition
+        id="SabahNamaziReels"
+        component={SabahNamaziReels}
+        durationInFrames={REELS_DURATION}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+      />
+    </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}
       <Composition
@@ -31,5 +45,6 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ showPlaceholderInfo: false, showSubtitles: true }}
       />
     </Folder>
+    </>
   );
 };

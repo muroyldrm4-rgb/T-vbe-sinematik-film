@@ -1,0 +1,242 @@
+import React from "react";
+import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { GOLD, GOLD_LIGHT } from "./AnimatedCaption";
+import { FONT_FAMILY } from "./fonts";
+import { CalendarIcon, PinIcon, SunriseIcon } from "./icons";
+
+const B = 18; // bir vuruş ≈ 18 kare (~99 BPM)
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+const TITLE = "RICÂLÜ’L-FECR";
+
+/**
+ * Son 8 saniye: hareketli etkinlik duyurusu.
+ * Arkada orijinal cami görüntüsü (bulanık + karartılmış) akmaya devam eder.
+ * Öğeler vuruşlara göre sırayla gelir; alt bölüm (≈ y 1430–1920) amblem için boş bırakılır.
+ */
+export const EventAnnouncement: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Şafak ışığı: aşağıdan yükselen sıcak parıltı
+  const dawn = interpolate(frame, [0, 40], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const breathe = 1 + 0.04 * Math.sin(frame / 14);
+
+  // Üst güneş ikonu
+  const sunP = spring({ frame: frame - 4, fps, config: { damping: 16, stiffness: 90 } });
+  const rays = interpolate(frame, [10, 34], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+
+  // Başlık: harf harf maske içinden yükselir
+  const titleStart = B; // 1. vuruş
+  const shine = interpolate((frame - 60) % 75, [0, 30], [-40, 140], clamp);
+
+  // Alt başlık + yan çizgiler
+  const subP = interpolate(frame, [titleStart + B, titleStart + B + 16], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+
+  // Davet
+  const invStart = 3 * B;
+  const invSp = spring({ frame: frame - invStart, fps, config: { damping: 11, stiffness: 160, mass: 0.6 } });
+
+  const rows = [
+    { label: "TARİH", value: "5 Aralık Cumartesi", Icon: CalendarIcon },
+    { label: "VAKİT", value: "Sabah Namazında", Icon: SunriseIcon },
+    { label: "YER", value: "Şehitler Camii", Icon: PinIcon },
+  ];
+
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT_FAMILY, color: "#fff" }}>
+      {/* Renk katmanı: lacivert şafak tonu */}
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,10,28,0.88) 0%, rgba(10,16,40,0.62) 38%, rgba(12,14,30,0.70) 70%, rgba(5,6,14,0.92) 100%)",
+          opacity: dawn,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(ellipse 900px 520px at 50% ${640 - 60 * dawn}px, rgba(255,170,70,${0.42 * dawn}), rgba(255,120,40,${0.12 * dawn}) 45%, transparent 72%)`,
+          transform: `scale(${breathe})`,
+        }}
+      />
+
+      {/* Altın toz parçacıkları */}
+      {new Array(28).fill(0).map((_, i) => {
+        const x = random(`x${i}`) * 1080;
+        const speed = 0.6 + random(`s${i}`) * 1.4;
+        const y = 1500 - ((frame * speed * 2.2 + random(`y${i}`) * 1500) % 1500);
+        const r = 2 + random(`r${i}`) * 4;
+        const tw = 0.35 + 0.65 * Math.abs(Math.sin(frame / (10 + i) + i));
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x + Math.sin(frame / 25 + i) * 14,
+              top: y,
+              width: r,
+              height: r,
+              borderRadius: "50%",
+              background: GOLD_LIGHT,
+              boxShadow: `0 0 ${r * 3}px ${GOLD}`,
+              opacity: tw * dawn * 0.8,
+            }}
+          />
+        );
+      })}
+
+      {/* İçerik bloğu */}
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 290 }}>
+        {/* Güneş ikonu */}
+        <div style={{ transform: `translateY(${(1 - sunP) * 40}px) scale(${0.6 + 0.4 * sunP})`, opacity: sunP, marginBottom: 26 }}>
+          <svg width={150} height={92} viewBox="0 0 150 92">
+            <defs>
+              <linearGradient id="sunG" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor={GOLD_LIGHT} />
+                <stop offset="1" stopColor="#E8901E" />
+              </linearGradient>
+            </defs>
+            {new Array(9).fill(0).map((_, i) => {
+              const a = Math.PI + (i / 8) * Math.PI;
+              const r1 = 44;
+              const r2 = 44 + 22 * rays;
+              return (
+                <line
+                  key={i}
+                  x1={75 + Math.cos(a) * r1}
+                  y1={78 + Math.sin(a) * r1}
+                  x2={75 + Math.cos(a) * r2}
+                  y2={78 + Math.sin(a) * r2}
+                  stroke={GOLD}
+                  strokeWidth={5}
+                  strokeLinecap="round"
+                  opacity={rays}
+                />
+              );
+            })}
+            <path d="M40 78a35 35 0 0 1 70 0z" fill="url(#sunG)" />
+            <rect x="8" y="80" width={134 * rays} height="5" rx="2.5" fill={GOLD} transform={`translate(${67 * (1 - rays)} 0)`} />
+          </svg>
+        </div>
+
+        {/* Başlık */}
+        <div style={{ position: "relative", display: "flex", overflow: "hidden", padding: "16px 10px 6px" }}>
+          {TITLE.split("").map((ch, i) => {
+            const st = titleStart + i * 1.6;
+            const sp = spring({ frame: frame - st, fps, config: { damping: 15, stiffness: 170, mass: 0.6 } });
+            return (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  fontWeight: 900,
+                  fontSize: 110,
+                  lineHeight: 1.1,
+                  letterSpacing: 1,
+                  transform: `translateY(${(1 - sp) * 130}px) rotate(${(1 - sp) * 8}deg)`,
+                  opacity: Math.min(1, sp * 1.4),
+                  backgroundImage: `linear-gradient(105deg, #fff 0%, #fff ${shine - 12}%, ${GOLD_LIGHT} ${shine}%, #fff ${shine + 12}%, #fff 100%)`,
+                  backgroundSize: `${TITLE.length * 100}% 100%`,
+                  backgroundPosition: `${(i / (TITLE.length - 1)) * 100}% 0`,
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.6))",
+                }}
+              >
+                {ch}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Alt başlık */}
+        <div style={{ display: "flex", alignItems: "center", gap: 22, marginTop: 8, opacity: subP }}>
+          <div style={{ height: 3, width: 110 * subP, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+          <div
+            style={{
+              fontWeight: 700,
+              fontSize: 46,
+              letterSpacing: 4 + 8 * subP,
+              color: GOLD,
+              textShadow: "0 4px 16px rgba(0,0,0,0.6)",
+              transform: `translateY(${(1 - subP) * 20}px)`,
+            }}
+          >
+            FECRİN ADAMLARI
+          </div>
+          <div style={{ height: 3, width: 110 * subP, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
+        </div>
+
+        {/* Davet */}
+        <div
+          style={{
+            marginTop: 56,
+            padding: "20px 44px",
+            borderRadius: 999,
+            background: `linear-gradient(90deg, ${GOLD} 0%, #F0A63A 100%)`,
+            color: "#1a1206",
+            fontWeight: 800,
+            fontSize: 44,
+            letterSpacing: 0.5,
+            boxShadow: `0 12px 40px rgba(245,170,60,${0.45 * invSp}), 0 0 0 ${8 * Math.max(0, 1 - Math.abs(frame - invStart - 8) / 10)}px rgba(255,220,140,0.35)`,
+            transform: `scale(${0.4 + 0.6 * invSp})`,
+            opacity: Math.min(1, invSp * 1.5),
+            whiteSpace: "nowrap",
+          }}
+        >
+          Haydi Gençler, Haydi Çocuklar!
+        </div>
+
+        {/* Bilgi satırları */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 30, marginTop: 72, width: 860 }}>
+          {rows.map((r, i) => {
+            const st = 4 * B + i * B;
+            const sp = spring({ frame: frame - st, fps, config: { damping: 16, stiffness: 120 } });
+            const iconP = interpolate(frame, [st + 4, st + 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+            const dir = i % 2 === 0 ? -1 : 1;
+            return (
+              <div
+                key={r.label}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 30,
+                  padding: "24px 32px",
+                  borderRadius: 30,
+                  background: "linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05))",
+                  border: "1.5px solid rgba(255,214,140,0.35)",
+                  boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
+                  backdropFilter: "blur(10px)",
+                  transform: `translateX(${dir * (1 - sp) * 700}px)`,
+                  opacity: Math.min(1, sp * 1.3),
+                }}
+              >
+                <div
+                  style={{
+                    width: 104,
+                    height: 104,
+                    flexShrink: 0,
+                    borderRadius: 26,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: `linear-gradient(145deg, ${GOLD_LIGHT}, ${GOLD} 55%, #E0901C)`,
+                    boxShadow: `0 6px 22px rgba(245,180,70,0.45)`,
+                    transform: `rotate(${(1 - iconP) * -20}deg)`,
+                  }}
+                >
+                  <r.Icon size={56} progress={iconP} />
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: 5, color: GOLD }}>{r.label}</div>
+                  <div style={{ fontWeight: 800, fontSize: 52, lineHeight: 1.1 }}>{r.value}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {/* Altta amblem için doğal boşluk (bilerek boş) */}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};

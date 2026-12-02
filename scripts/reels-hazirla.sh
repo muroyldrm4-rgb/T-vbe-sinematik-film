@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Kaynak videoyu Remotion montajı için hazırlar (FFmpeg).
+#  - Üstteki gömülü Arapça başlık bandını (kaynak y≈140–300 px) kırparak çıkarır
+#  - 1080x1920 (9:16) lanczos ölçekleme, hafif netleştirme, sinematik renk
+#  - Sesi ayrı, Reels standardına (-14 LUFS) normalize eder
+# Kullanım: bash scripts/reels-hazirla.sh /yol/kaynak.mp4
+set -euo pipefail
+SRC="${1:?Kaynak video yolu gerekli}"
+OUT=public/media/reels
+mkdir -p "$OUT"
+
+# 720x1280 kaynak: x=88, y=306 noktasından 544x967 (9:16) kırp -> başlık bandı tamamen dışarıda kalır
+ffmpeg -hide_banner -y -i "$SRC" -an \
+  -vf "crop=544:967:88:306,scale=1080:1920:flags=lanczos,unsharp=5:5:0.55:5:5:0.0,eq=contrast=1.06:saturation=1.10:gamma=0.98,colorbalance=rs=0.02:bs=-0.02:rh=0.03:bh=-0.03,fps=30,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 15 -g 15 -movflags +faststart "$OUT/kaynak_9x16.mp4"
+
+# Ses: iki geçişli loudnorm yerine tek geçiş yeterli; baş/son yumuşatma Remotion tarafında
+ffmpeg -hide_banner -y -i "$SRC" -vn \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" -c:a pcm_s16le "$OUT/kaynak_ses.wav"
+
+echo "Hazır: $OUT/kaynak_9x16.mp4, $OUT/kaynak_ses.wav"
+
+# Geçiş efektleri (sentez, telifsiz): yumuşak whoosh + derin vuruş
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "anoisesrc=d=0.9:c=pink:a=0.6:r=48000" \
+  -af "highpass=f=300,lowpass=f=5000,afade=t=in:d=0.55:curve=exp,afade=t=out:st=0.55:d=0.35,volume=0.9" "$OUT/sfx_whoosh.wav"
+ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=f=55:d=1.6:r=48000" -f lavfi -i "anoisesrc=d=0.08:c=brown:a=0.5:r=48000" \
+  -filter_complex "[0]volume='exp(-3*t)':eval=frame,afade=t=in:d=0.005[s];[1]lowpass=f=900[n];[s][n]amix=inputs=2:normalize=0,volume=1.6" "$OUT/sfx_impact.wav"
+echo "Efektler hazır."

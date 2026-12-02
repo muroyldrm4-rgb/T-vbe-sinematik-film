@@ -4,3 +4,5 @@ out/
 *.log
 # Gerçek çekimler büyük olabilir; Git LFS kullanılmıyorsa repo dışında tutun:
 # public/media/video/*.mp4
+# Reels: FFmpeg ile üretilen ara dosyalar (scripts/reels-hazirla.sh yeniden üretir)
+public/media/reels/
