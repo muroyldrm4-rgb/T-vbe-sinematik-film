@@ -36,3 +36,20 @@ ffmpeg -hide_banner -loglevel error -y -i "$OUT/kaynak_ses.wav" -filter_complex 
   [0]atrim=start=$B,asetpts=N/SR/TB,afade=t=in:d=0.01[c];[a][b][c]concat=n=3:v=0:a=1" \
  -c:a pcm_s16le "$OUT/kaynak_ses_uzun.wav"
 echo "Uzatılmış ses hazır."
+
+# Ek görüntüler (yerel yürüyüş videoları): gece meydanı sahnesinin (kare 849–1143) yerine geçer.
+#   kare 849–991  : yuruyus1.mp4, 0.50 sn'den itibaren 142 kare
+#   kare 991–1143 : yuruyus2.mp4, 2.50 sn'den itibaren 152 kare (kesme 33.03 sn'deki vuruşta)
+# Gündüz çekimleri "şafak tonu"na çekilir (koyu, soğuk gölge, hafif sıcak ışık).
+EK=public/media/ek
+if [ -f "$EK/yuruyus1.mp4" ] && [ -f "$EK/yuruyus2.mp4" ]; then
+  G="fps=30,scale=1080:1944:flags=lanczos,crop=1080:1920:0:12,unsharp=5:5:0.7,eq=brightness=-0.08:contrast=1.08:saturation=0.8:gamma=0.86,colorbalance=rs=-0.06:gs=-0.01:bs=0.10:rm=-0.02:bm=0.05:rh=0.05:gh=0.02:bh=-0.03,vignette=PI/4.5,setsar=1,format=yuv420p"
+  ffmpeg -hide_banner -loglevel error -y -i "$OUT/kaynak_9x16.mp4" -ss 0.5 -i "$EK/yuruyus1.mp4" -ss 2.5 -i "$EK/yuruyus2.mp4" -filter_complex \
+   "[0]trim=start_frame=0:end_frame=849,setpts=PTS-STARTPTS,setsar=1[a];\
+    [1]$G,trim=end_frame=142,setpts=PTS-STARTPTS[b];\
+    [2]$G,trim=end_frame=152,setpts=PTS-STARTPTS[c];\
+    [0]trim=start_frame=1143,setpts=PTS-STARTPTS,setsar=1[d];\
+    [a][b][c][d]concat=n=4:v=1:a=0[v]" -map "[v]" -an \
+   -c:v libx264 -preset slow -crf 15 -g 15 -movflags +faststart "$OUT/kaynak_9x16_montaj.mp4"
+  echo "Montaj arka planı hazır: $OUT/kaynak_9x16_montaj.mp4"
+fi

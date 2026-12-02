@@ -70,7 +70,7 @@ export const SabahNamaziReels: React.FC = () => {
       >
         {/* Video yalnızca fotoğraf tamamen belirene kadar gerekir */}
         <Sequence durationInFrames={ANNOUNCE_START + 40} layout="none">
-          <OffthreadVideo src={staticFile("media/reels/kaynak_9x16.mp4")} muted style={{ width: "100%", height: "100%" }} />
+          <OffthreadVideo src={staticFile("media/reels/kaynak_9x16_montaj.mp4")} muted style={{ width: "100%", height: "100%" }} />
         </Sequence>
       </AbsoluteFill>
 

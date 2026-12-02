@@ -69,7 +69,7 @@ scripts/check-media.mjs, make-placeholders.mjs
 
 # Reels: RICÂLÜ’L-FECR — Sabah Namazı Daveti
 
-Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 62,7 sn). Son 13 sn duyuru; arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
+Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Gece meydanı sahnesinin (28,3–38,1 sn) yerine yerel yürüyüş videoları (`public/media/ek/`, şafak tonu renk ayarıyla) kullanılır. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 62,7 sn). Son 13 sn duyuru; arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
 
 **Hazır çıktı:** `onizleme/ricalul_fecr_reels.mp4`
 

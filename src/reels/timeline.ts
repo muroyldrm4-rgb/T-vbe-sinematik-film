@@ -16,8 +16,12 @@ export const REELS_DURATION = SOURCE_VIDEO_FRAMES + s(5);
 export const ANNOUNCE_DURATION = s(13);
 export const ANNOUNCE_START = REELS_DURATION - ANNOUNCE_DURATION;
 
-/** Kaynak videodaki orijinal sahne kesmeleri (kare) */
-export const CUTS = [292, 437, 526, 707, 849, 1143, 1240, 1437];
+/**
+ * Sahne kesmeleri (kare). Kaynak videonun orijinal kesmeleri + 991:
+ * gece meydanı sahnesi (849–1143) yerine ek yürüyüş videoları gelir
+ * (849–991 yuruyus1, 991–1143 yuruyus2; bkz. scripts/reels-hazirla.sh).
+ */
+export const CUTS = [292, 437, 526, 707, 849, 991, 1143, 1240, 1437];
 
 export type Caption = {
   /** Satırlar; her satır kelimelere bölünüp sırayla canlandırılır */
@@ -67,7 +71,7 @@ export const CAPTIONS: Caption[] = [
     size: 116,
   },
   {
-    // Meydanda koşan çocuklar
+    // Yerel yürüyüş videoları (ek görüntüler)
     lines: ["Haydi çocuklar!", "Haydi gençler!"],
     highlight: ["ÇOCUKLAR!", "GENÇLER!"],
     from: s(29.12),
