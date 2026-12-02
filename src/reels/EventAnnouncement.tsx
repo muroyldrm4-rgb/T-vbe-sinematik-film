@@ -44,6 +44,7 @@ export const EventAnnouncement: React.FC = () => {
   const invStart = 3 * B;
   const invSp = spring({ frame: frame - invStart, fps, config: { damping: 11, stiffness: 160, mass: 0.6 } });
   const line2 = interpolate(frame, [invStart + B, invStart + B + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const line3 = interpolate(frame, [invStart + 2 * B, invStart + 2 * B + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
   const rows = [
     { label: "TARİH", value: "5 Aralık Cumartesi", Icon: CalendarIcon },
@@ -109,7 +110,7 @@ export const EventAnnouncement: React.FC = () => {
       })}
 
       {/* İçerik bloğu */}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 220 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 196 }}>
         {/* Güneş ikonu */}
         <div style={{ transform: `translateY(${(1 - sunP) * 40}px) scale(${0.6 + 0.4 * sunP})`, opacity: sunP, marginBottom: 26 }}>
           <svg width={150} height={92} viewBox="0 0 150 92">
@@ -185,7 +186,7 @@ export const EventAnnouncement: React.FC = () => {
               transform: `translateY(${(1 - subP) * 20}px)`,
             }}
           >
-            FECRİN ADAMLARI
+            SABAHIN ADAMLARI
           </div>
           <div style={{ height: 3, width: 110 * subP, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
         </div>
@@ -193,8 +194,8 @@ export const EventAnnouncement: React.FC = () => {
         {/* Davet */}
         <div
           style={{
-            marginTop: 44,
-            padding: "16px 46px 18px",
+            marginTop: 36,
+            padding: "14px 46px 16px",
             borderRadius: 40,
             background: `linear-gradient(90deg, ${GOLD} 0%, #F0A63A 100%)`,
             color: "#1a1206",
@@ -209,25 +210,31 @@ export const EventAnnouncement: React.FC = () => {
           }}
         >
           <div style={{ fontWeight: 800, fontSize: 42, letterSpacing: 0.5, lineHeight: 1.15 }}>Haydi gençler, haydi çocuklar!</div>
-          {/* 2. satır bir vuruş sonra gelir */}
-          <div
-            style={{
-              fontWeight: 700,
-              fontSize: 38,
-              lineHeight: 1.15,
-              letterSpacing: 0.3,
-              opacity: line2,
-              transform: `translateY(${(1 - line2) * 14}px)`,
-            }}
-          >
-            Fecrin kahramanları siz olun!
-          </div>
+          {/* 2. ve 3. satır birer vuruş arayla gelir */}
+          {[
+            { text: "Sabah namazında buluşalım", p: line2 },
+            { text: "Fecrin kahramanları siz olun!", p: line3 },
+          ].map((l) => (
+            <div
+              key={l.text}
+              style={{
+                fontWeight: 700,
+                fontSize: 36,
+                lineHeight: 1.15,
+                letterSpacing: 0.3,
+                opacity: l.p,
+                transform: `translateY(${(1 - l.p) * 14}px)`,
+              }}
+            >
+              {l.text}
+            </div>
+          ))}
         </div>
 
         {/* Bilgi satırları */}
         <div style={{ position: "absolute", top: 1010, display: "flex", flexDirection: "column", gap: 22, width: 860 }}>
           {rows.map((r, i) => {
-            const st = 5 * B + i * B; // davetin 2. satırından bir vuruş sonra
+            const st = 6 * B + i * B; // davetin son satırından bir vuruş sonra
             const sp = spring({ frame: frame - st, fps, config: { damping: 16, stiffness: 120 } });
             const iconP = interpolate(frame, [st + 4, st + 22], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
             const dir = i % 2 === 0 ? -1 : 1;
