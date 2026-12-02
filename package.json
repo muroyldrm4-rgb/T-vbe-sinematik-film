@@ -12,7 +12,7 @@
     "render:acilis": "remotion render AcilisSahnesi out/acilis_sahnesi_onizleme.mp4",
     "still:acilis": "remotion still AcilisSahnesi out/acilis_kare.png --frame=120",
     "reels:hazirla": "bash scripts/reels-hazirla.sh",
-    "render:reels": "remotion render SabahNamaziReels out/ricalul_fecr_raw.mp4 --audio-codec=aac && bash scripts/reels-son.sh out/ricalul_fecr_raw.mp4 out/ricalul_fecr_reels.mp4"
+    "render:reels": "remotion render SabahNamaziReels out/ricalul_fecr_raw.mp4 --audio-codec=aac --audio-bitrate=320k --image-format=png --crf=12 && bash scripts/reels-son.sh out/ricalul_fecr_raw.mp4 out/ricalul_fecr_final.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",

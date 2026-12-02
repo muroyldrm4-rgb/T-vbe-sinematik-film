@@ -71,19 +71,22 @@ scripts/check-media.mjs, make-placeholders.mjs
 
 Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Gece meydanı sahnesinin (28,3–38,1 sn) yerine yerel yürüyüş videoları (`public/media/ek/`, şafak tonu renk ayarıyla) kullanılır. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 50 sn). Montaj ≈ 37,6 sn (yazısız anlardan vuruş-hizalı 4 kesim, bkz. `REMOVED`), son ≈ 12,4 sn duyuru (çorba ikramı notu şeridiyle); arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
 
-**Hazır çıktı:** `onizleme/ricalul_fecr_reels.mp4`
+**Hazır çıktı:** `onizleme/ricalul_fecr_reels.mp4` (kapak resmi gömülü) · **Kapak:** `onizleme/ricalul_fecr_kapak.jpg` (son bölüm, 1080×1920)
+
+Altta baştan sona kurum logoları (`public/media/logo/`: Davet ve Kardeşlik Vakfı Adana, Kalem Vakfı) zeminsiz olarak durur.
 
 | Adım | Araç | Ne yapar |
 |---|---|---|
 | Analiz | FFmpeg | Sahne kesmeleri (scene-detect), ses ritmi (~99 BPM, vuruş ≈ 18 kare), ses seviyesi |
 | Hazırlık | `scripts/reels-hazirla.sh` (FFmpeg) | Gömülü Arapça başlık bandını kırpar, 1080×1920 lanczos ölçekler, renk/netlik, sesi -14 LUFS'a normalize eder, duyuru için sesi 8 vuruş (vuruş-hizalı) uzatır, whoosh/vuruş efektlerini sentezler |
 | Montaj | Remotion (`src/reels/`) | Kesmelerde zoom-through + sıcak flaş geçişler, Ken Burns, vuruşa oturan kelime kelime yazılar, son ≈ 12,4 sn duyuru (cami fotoğrafı üzerinde) |
-| Son | `scripts/reels-son.sh` (FFmpeg) | H.264 High / AAC 192k / faststart |
+| Son | `scripts/reels-son.sh` (FFmpeg) | Remotion PNG kare + CRF 12 ara çıktı → H.264 High CRF 16 (≈10 Mbps), AAC 256k, faststart; kapak `attached_pic` olarak gömülür |
 
 ```bash
 npm install
 npm run reels:hazirla -- /yol/kaynak.mp4
 REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell npm run render:reels
+npx remotion still SabahNamaziReels out/kapak.png --frame=1499   # kapak
 ```
 
 Yazı zamanlamaları ve kesmeler: `src/reels/timeline.ts`. Font: Montserrat (OFL, Uni Sans tarzı geometrik sans; `public/fonts/`). Duyuru ekranının alt bölümü (y ≈ 1460–1920) amblem için boş bırakılmıştır.

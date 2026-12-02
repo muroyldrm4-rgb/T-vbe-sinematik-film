@@ -11,6 +11,7 @@ import {
 } from "remotion";
 import { AnimatedCaption } from "./AnimatedCaption";
 import { EventAnnouncement } from "./EventAnnouncement";
+import { LogoBar } from "./LogoBar";
 import { ensureFonts } from "./fonts";
 import { ANNOUNCE_START, CAPTIONS, CUTS, REELS_DURATION } from "./timeline";
 
@@ -102,6 +103,9 @@ export const SabahNamaziReels: React.FC = () => {
       <Sequence from={ANNOUNCE_START} layout="none">
         <EventAnnouncement />
       </Sequence>
+
+      {/* Kurum logoları: baştan sona altta */}
+      <LogoBar />
 
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
