@@ -8,11 +8,12 @@
 export const FPS = 30;
 export const s = (sec: number) => Math.round(sec * FPS);
 
-/** Kaynağın (hazırlanmış) uzunluğu: 57.67 sn = 1730 kare */
-export const REELS_DURATION = 1730;
+/** Kaynak video 57.67 sn (1730 kare) + duyuru için 5 sn uzatma = 1880 kare (62.67 sn) */
+export const SOURCE_VIDEO_FRAMES = 1730;
+export const REELS_DURATION = SOURCE_VIDEO_FRAMES + s(5);
 
-/** Son 8 saniye: etkinlik duyurusu (49.67 sn, vuruş 49.62 sn ile hizalı) */
-export const ANNOUNCE_DURATION = s(8);
+/** Son 13 saniye: etkinlik duyurusu (49.67 sn'de başlar, vuruş 49.62 sn ile hizalı) */
+export const ANNOUNCE_DURATION = s(13);
 export const ANNOUNCE_START = REELS_DURATION - ANNOUNCE_DURATION;
 
 /** Kaynak videodaki orijinal sahne kesmeleri (kare) */

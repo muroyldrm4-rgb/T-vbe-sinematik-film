@@ -68,7 +68,10 @@ export const SabahNamaziReels: React.FC = () => {
           filter: `blur(${blur + annBlur}px)`,
         }}
       >
-        <OffthreadVideo src={staticFile("media/reels/kaynak_9x16.mp4")} muted style={{ width: "100%", height: "100%" }} />
+        {/* Video yalnızca fotoğraf tamamen belirene kadar gerekir */}
+        <Sequence durationInFrames={ANNOUNCE_START + 40} layout="none">
+          <OffthreadVideo src={staticFile("media/reels/kaynak_9x16.mp4")} muted style={{ width: "100%", height: "100%" }} />
+        </Sequence>
       </AbsoluteFill>
 
       {/* Sinematik vinyet + yazı okunurluğu için alt degrade */}
@@ -102,10 +105,10 @@ export const SabahNamaziReels: React.FC = () => {
 
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
-      {/* Ses: orijinal parça kesintisiz (-14 LUFS), duyuru girişinde whoosh + vuruş */}
+      {/* Ses: orijinal parça (-14 LUFS), sonda 8 vuruş vuruş-hizalı uzatma, duyuru girişinde whoosh + vuruş */}
       <Audio
-        src={staticFile("media/reels/kaynak_ses.wav")}
-        volume={(f) => interpolate(f, [0, 8, REELS_DURATION - 36, REELS_DURATION], [0, 1, 1, 0], clamp)}
+        src={staticFile("media/reels/kaynak_ses_uzun.wav")}
+        volume={(f) => interpolate(f, [0, 8, REELS_DURATION - 42, REELS_DURATION - 6], [0, 1, 1, 0], clamp)}
       />
       <Sequence from={ANNOUNCE_START - 22} durationInFrames={30} layout="none">
         <Audio src={staticFile("media/reels/sfx_whoosh.wav")} volume={0.35} />

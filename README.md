@@ -69,15 +69,15 @@ scripts/check-media.mjs, make-placeholders.mjs
 
 # Reels: RICÂLÜ’L-FECR — Sabah Namazı Daveti
 
-Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 57,7 sn).
+Yüklenen orijinal videodan (yeni görüntü/hikâye yok) hazırlanan 9:16 Reels. Kompozisyon: `SabahNamaziReels` (1080×1920, 30 fps, 62,7 sn). Son 13 sn duyuru; arka planı Şehitler Camii fotoğrafı (`public/media/foto/`).
 
 **Hazır çıktı:** `onizleme/ricalul_fecr_reels.mp4`
 
 | Adım | Araç | Ne yapar |
 |---|---|---|
 | Analiz | FFmpeg | Sahne kesmeleri (scene-detect), ses ritmi (~99 BPM, vuruş ≈ 18 kare), ses seviyesi |
-| Hazırlık | `scripts/reels-hazirla.sh` (FFmpeg) | Gömülü Arapça başlık bandını kırpar, 1080×1920 lanczos ölçekler, renk/netlik, sesi -14 LUFS'a normalize eder, whoosh/vuruş efektlerini sentezler |
-| Montaj | Remotion (`src/reels/`) | Kesmelerde zoom-through + sıcak flaş geçişler, Ken Burns, vuruşa oturan kelime kelime yazılar, son 8 sn duyuru |
+| Hazırlık | `scripts/reels-hazirla.sh` (FFmpeg) | Gömülü Arapça başlık bandını kırpar, 1080×1920 lanczos ölçekler, renk/netlik, sesi -14 LUFS'a normalize eder, duyuru için sesi 8 vuruş (vuruş-hizalı) uzatır, whoosh/vuruş efektlerini sentezler |
+| Montaj | Remotion (`src/reels/`) | Kesmelerde zoom-through + sıcak flaş geçişler, Ken Burns, vuruşa oturan kelime kelime yazılar, son 13 sn duyuru (cami fotoğrafı üzerinde) |
 | Son | `scripts/reels-son.sh` (FFmpeg) | H.264 High / AAC 192k / faststart |
 
 ```bash
@@ -86,4 +86,4 @@ npm run reels:hazirla -- /yol/kaynak.mp4
 REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell npm run render:reels
 ```
 
-Yazı zamanlamaları ve kesmeler: `src/reels/timeline.ts`. Font: Montserrat (OFL, Uni Sans tarzı geometrik sans; `public/fonts/`). Duyuru ekranının alt bölümü (y ≈ 1450–1920) amblem için boş bırakılmıştır.
+Yazı zamanlamaları ve kesmeler: `src/reels/timeline.ts`. Font: Montserrat (OFL, Uni Sans tarzı geometrik sans; `public/fonts/`). Duyuru ekranının alt bölümü (y ≈ 1460–1920) amblem için boş bırakılmıştır.

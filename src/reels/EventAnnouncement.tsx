@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GOLD, GOLD_LIGHT } from "./AnimatedCaption";
 import { FONT_FAMILY } from "./fonts";
 import { CalendarIcon, PinIcon, SunriseIcon } from "./icons";
@@ -11,12 +11,19 @@ const TITLE = "RICÂLÜ’L-FECR";
 
 /**
  * Son 8 saniye: hareketli etkinlik duyurusu.
- * Arkada orijinal cami görüntüsü (bulanık + karartılmış) akmaya devam eder.
- * Öğeler vuruşlara göre sırayla gelir; alt bölüm (≈ y 1430–1920) amblem için boş bırakılır.
+ * Arka plan: Şehitler Camii fotoğrafı (kullanıcıdan). Video bulanıklaşırken fotoğraf belirir,
+ * süre boyunca yavaşça tabelaya doğru itilir. "ŞEHİTLER CAMİİ" tabelası (y ≈ 800–960)
+ * hiçbir öğeyle örtülmez. Öğeler vuruşlara göre sırayla gelir; alt bölüm
+ * (≈ y 1460–1920) amblem için boş bırakılır.
  */
 export const EventAnnouncement: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
+
+  // Fotoğraf: videonun üzerine çapraz geçiş + yerine oturma, sonra yavaş itme (tabela sabit kalır)
+  const photoIn = interpolate(frame, [4, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const settle = interpolate(frame, [4, 30], [0.08, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const push = interpolate(frame, [0, durationInFrames], [1.0, 1.08], clamp);
 
   // Şafak ışığı: aşağıdan yükselen sıcak parıltı
   const dawn = interpolate(frame, [0, 40], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -45,26 +52,41 @@ export const EventAnnouncement: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY, color: "#fff" }}>
-      {/* Renk katmanı: lacivert şafak tonu */}
+      {/* Arka plan fotoğrafı: Şehitler Camii */}
+      <AbsoluteFill style={{ opacity: photoIn, overflow: "hidden" }}>
+        <Img
+          src={staticFile("media/foto/sehitler_camii_9x16.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transformOrigin: "50% 47%",
+            transform: `translateY(-80px) scale(${(push + settle) * 1.1})`,
+            filter: `saturate(1.05) contrast(1.04) blur(${settle * 40}px)`,
+          }}
+        />
+      </AbsoluteFill>
+
+      {/* Renk katmanı: üstte lacivert şafak (başlık okunurluğu), ortada tabela açık, altta amblem alanı koyu */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,10,28,0.88) 0%, rgba(10,16,40,0.62) 38%, rgba(12,14,30,0.70) 70%, rgba(5,6,14,0.92) 100%)",
+            "linear-gradient(180deg, rgba(6,10,28,0.92) 0%, rgba(8,14,36,0.80) 24%, rgba(10,16,40,0.35) 38%, rgba(10,16,40,0.08) 44%, rgba(10,16,40,0.10) 50%, rgba(8,10,24,0.55) 56%, rgba(6,8,18,0.70) 74%, rgba(4,5,12,0.92) 100%)",
           opacity: dawn,
         }}
       />
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 900px 520px at 50% ${640 - 60 * dawn}px, rgba(255,170,70,${0.42 * dawn}), rgba(255,120,40,${0.12 * dawn}) 45%, transparent 72%)`,
+          background: `radial-gradient(ellipse 900px 460px at 50% ${560 - 60 * dawn}px, rgba(255,170,70,${0.30 * dawn}), rgba(255,120,40,${0.08 * dawn}) 45%, transparent 72%)`,
           transform: `scale(${breathe})`,
         }}
       />
 
       {/* Altın toz parçacıkları */}
-      {new Array(28).fill(0).map((_, i) => {
+      {new Array(18).fill(0).map((_, i) => {
         const x = random(`x${i}`) * 1080;
         const speed = 0.6 + random(`s${i}`) * 1.4;
-        const y = 1500 - ((frame * speed * 2.2 + random(`y${i}`) * 1500) % 1500);
+        const y = 760 - ((frame * speed * 1.6 + random(`y${i}`) * 700) % 700);
         const r = 2 + random(`r${i}`) * 4;
         const tw = 0.35 + 0.65 * Math.abs(Math.sin(frame / (10 + i) + i));
         return (
@@ -86,7 +108,7 @@ export const EventAnnouncement: React.FC = () => {
       })}
 
       {/* İçerik bloğu */}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 290 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 220 }}>
         {/* Güneş ikonu */}
         <div style={{ transform: `translateY(${(1 - sunP) * 40}px) scale(${0.6 + 0.4 * sunP})`, opacity: sunP, marginBottom: 26 }}>
           <svg width={150} height={92} viewBox="0 0 150 92">
@@ -188,7 +210,7 @@ export const EventAnnouncement: React.FC = () => {
         </div>
 
         {/* Bilgi satırları */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 30, marginTop: 72, width: 860 }}>
+        <div style={{ position: "absolute", top: 1010, display: "flex", flexDirection: "column", gap: 22, width: 860 }}>
           {rows.map((r, i) => {
             const st = 4 * B + i * B;
             const sp = spring({ frame: frame - st, fps, config: { damping: 16, stiffness: 120 } });
@@ -201,9 +223,9 @@ export const EventAnnouncement: React.FC = () => {
                   display: "flex",
                   alignItems: "center",
                   gap: 30,
-                  padding: "24px 32px",
+                  padding: "18px 30px",
                   borderRadius: 30,
-                  background: "linear-gradient(90deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05))",
+                  background: "linear-gradient(90deg, rgba(14,18,38,0.78), rgba(14,18,38,0.55))",
                   border: "1.5px solid rgba(255,214,140,0.35)",
                   boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
                   backdropFilter: "blur(10px)",
@@ -213,8 +235,8 @@ export const EventAnnouncement: React.FC = () => {
               >
                 <div
                   style={{
-                    width: 104,
-                    height: 104,
+                    width: 92,
+                    height: 92,
                     flexShrink: 0,
                     borderRadius: 26,
                     display: "flex",
@@ -225,11 +247,11 @@ export const EventAnnouncement: React.FC = () => {
                     transform: `rotate(${(1 - iconP) * -20}deg)`,
                   }}
                 >
-                  <r.Icon size={56} progress={iconP} />
+                  <r.Icon size={52} progress={iconP} />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                   <div style={{ fontWeight: 700, fontSize: 26, letterSpacing: 5, color: GOLD }}>{r.label}</div>
-                  <div style={{ fontWeight: 800, fontSize: 52, lineHeight: 1.1 }}>{r.value}</div>
+                  <div style={{ fontWeight: 800, fontSize: 48, lineHeight: 1.1 }}>{r.value}</div>
                 </div>
               </div>
             );

@@ -26,3 +26,13 @@ ffmpeg -hide_banner -loglevel error -y -f lavfi -i "anoisesrc=d=0.9:c=pink:a=0.6
 ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=f=55:d=1.6:r=48000" -f lavfi -i "anoisesrc=d=0.08:c=brown:a=0.5:r=48000" \
   -filter_complex "[0]volume='exp(-3*t)':eval=frame,afade=t=in:d=0.005[s];[1]lowpass=f=900[n];[s][n]amix=inputs=2:normalize=0,volume=1.6" "$OUT/sfx_impact.wav"
 echo "Efektler hazır."
+
+# Duyuru 5 sn uzatıldı: sona yakın 8 vuruşluk bölüm (47.832–52.656 sn) vuruş-hizalı olarak
+# 52.656 sn'ye yeniden eklenir; birleşimler 10 ms yumuşatmalı. Ses yine doğal sonuyla biter.
+A=47.832; B=52.656
+ffmpeg -hide_banner -loglevel error -y -i "$OUT/kaynak_ses.wav" -filter_complex \
+ "[0]atrim=0:$B,asetpts=N/SR/TB,afade=t=out:st=$(echo "$B-0.01"|bc):d=0.01[a];\
+  [0]atrim=$A:$B,asetpts=N/SR/TB,afade=t=in:d=0.01,afade=t=out:st=$(echo "$B-$A-0.01"|bc):d=0.01[b];\
+  [0]atrim=start=$B,asetpts=N/SR/TB,afade=t=in:d=0.01[c];[a][b][c]concat=n=3:v=0:a=1" \
+ -c:a pcm_s16le "$OUT/kaynak_ses_uzun.wav"
+echo "Uzatılmış ses hazır."
