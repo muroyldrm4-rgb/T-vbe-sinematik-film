@@ -8,20 +8,16 @@ OUT=public/media/etkinlik/hazir
 mkdir -p "$OUT"
 
 # ad kaynak başlangıç(sn) süre(sn) ton(gece|ic)
+# Her kaynak video yalnızca BİR kez kullanılır (çocuk/genç ağırlıklı anlar)
 CLIPS=(
-  "c01 v01 0.3 5.2 ic"
-  "c02 v01 7.8 3.3 ic"
-  "c03 v01 15.5 2.7 ic"
-  "c04 v15 1.5 3.3 ic"
-  "c05 v14 11.5 3.3 ic"
-  "c06 v15 4.6 2.1 ic"
-  "c07 v05 1.0 2.7 gece"
-  "c08 v08 0.0 2.1 gece"
-  "c09 v08 5.8 2.7 gece"
-  "c10 v10 15.8 3.3 gece"
-  "c11 v02 17.0 2.7 gece"
-  "c12 v13 0.0 3.3 ic"
-  "c13 v13 3.1 1.5 ic"
+  "k01 v01 0.0 7.4 ic"
+  "k02 v15 1.3 5.4 ic"
+  "k03 v14 10.5 3.6 ic"
+  "k04 v05 1.0 2.5 gece"
+  "k05 v08 5.6 3.0 gece"
+  "k06 v10 15.7 3.3 gece"
+  "k07 v02 17.0 1.9 gece"
+  "k08 v13 0.0 3.0 ic"
 )
 COVER="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1"
 for row in "${CLIPS[@]}"; do
@@ -50,7 +46,7 @@ def grade(im, gamma=1.15):
     im = ImageEnhance.Contrast(im).enhance(1.06)
     im = ImageEnhance.Color(im).enhance(1.1)
     return im
-for n in ("5690", "5686", "5689", "5691", "5684", "5692"):
+for n in ("5690", "5686", "5689", "5691", "5684", "5692", "5680"):
     im = ImageOps.exif_transpose(Image.open(f"{src}/IMG_{n}.jpg")).convert("RGB")
     # Ken Burns payı için biraz büyük kaydet
     grade(cover(im, 1296, 2304)).save(f"{out}/f{n}.jpg", quality=94)

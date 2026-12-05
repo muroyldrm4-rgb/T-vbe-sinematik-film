@@ -7,9 +7,9 @@ import { BEAT_FRAMES as BT } from "./timeline";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const r = Math.round;
 
-const LINES = ["Bu sabah biz buradaydık,", "safları çocuklarımız ve", "gençlerimiz doldurdu."];
-const CTA = ["Şimdi sıra sende!"];
-const BOLD = ["Bir sonraki sabah namazında", "seni de bekliyoruz!"];
+const LINES = ["Gün, secdeyle", "başlayınca güzel."];
+const HAYDI = "Haydi,";
+const CTA = "Sabah namazında buluşalım!";
 
 /**
  * Kapanış: toplu fotoğraf önce tam ekran gelir, 1 ölçü sonra üstte çerçeveye küçülür;
@@ -37,10 +37,10 @@ export const Closing: React.FC = () => {
 
   // Metin girişleri (vuruşlarda)
   const at = (beat: number) => r(beat * BT);
-  const lineStarts = [at(7), at(8), at(9)];
+  const lineStarts = [at(7), at(8)];
+  const haydiStart = at(10);
   const ctaStart = at(11);
-  const boldStart = at(13);
-  const sigStart = at(16);
+  const sigStart = at(14);
 
   const word = (text: string, start: number, i: number, style: React.CSSProperties, key: string) => {
     const st = start + i * 2.5;
@@ -126,46 +126,31 @@ export const Closing: React.FC = () => {
       </div>
 
       {/* Davet metni */}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: cardTop + 750 + 54 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: cardTop + 750 + 70 }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
           {LINES.map((t, i) =>
-            line(t, lineStarts[i], { fontSize: 50, fontWeight: 600, lineHeight: 1.22, textShadow: "0 4px 14px rgba(0,0,0,0.9)" }, `l${i}`),
+            line(t.toLocaleUpperCase("tr-TR"), lineStarts[i], { fontSize: 64, fontWeight: 900, lineHeight: 1.12, textShadow: "0 4px 14px rgba(0,0,0,0.9)" }, `l${i}`),
           )}
+          <div style={{ marginTop: 26 }}>
+            {line(HAYDI.toLocaleUpperCase("tr-TR"), haydiStart, { fontSize: 46, fontWeight: 700, letterSpacing: 4, color: GOLD_LIGHT, textShadow: "0 4px 14px rgba(0,0,0,0.9)" }, "h")}
+          </div>
           <div
             style={{
-              marginTop: 22,
+              marginTop: 14,
               opacity: Math.min(1, ctaSp * 1.5),
               transform: `scale(${(0.6 + 0.4 * ctaSp) * beatPulse(ctaStart)})`,
-              padding: "8px 34px 10px",
+              padding: "10px 36px 12px",
               borderRadius: 60,
               background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD} 60%, #E09A20)`,
               boxShadow: `0 10px 30px rgba(0,0,0,0.6), 0 0 30px rgba(245,192,74,0.5)`,
               color: "#1a1206",
-              fontSize: 54,
+              fontSize: 50,
               fontWeight: 900,
               letterSpacing: 1,
+              whiteSpace: "nowrap",
             }}
           >
-            {CTA[0].toLocaleUpperCase("tr-TR")}
-          </div>
-          <div style={{ marginTop: 22, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-            {BOLD.map((t, i) =>
-              line(
-                t.toLocaleUpperCase("tr-TR"),
-                boldStart + i * r(BT),
-                {
-                  fontSize: 50,
-                  fontWeight: 900,
-                  lineHeight: 1.12,
-                  color: i === 1 ? GOLD : "#fff",
-                  backgroundImage: i === 1 ? `linear-gradient(180deg, ${GOLD_LIGHT} 0%, ${GOLD} 55%, #E09A20 100%)` : undefined,
-                  WebkitBackgroundClip: i === 1 ? "text" : undefined,
-                  WebkitTextFillColor: i === 1 ? "transparent" : undefined,
-                  textShadow: i === 1 ? undefined : "0 4px 14px rgba(0,0,0,0.9)",
-                },
-                `b${i}`,
-              ),
-            )}
+            {CTA.toLocaleUpperCase("tr-TR")}
           </div>
           <div style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 16, opacity: sigP, transform: `translateY(${(1 - sigP) * 14}px)` }}>
             <div style={{ height: 3, width: 60 * sigP, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
