@@ -6,3 +6,5 @@ out/
 # public/media/video/*.mp4
 # Reels: FFmpeg ile üretilen ara dosyalar (scripts/reels-hazirla.sh yeniden üretir)
 public/media/reels/
+# Etkinlik ham videoları (büyük dosyalar; repoya eklenmez)
+public/media/etkinlik/
