@@ -9,7 +9,7 @@ const r = Math.round;
 
 const LINES = ["Gün, secdeyle", "başlayınca güzel."];
 const HAYDI = "Haydi,";
-const CTA = "Sabah namazında buluşalım!";
+const CTA = ["Her Cumartesi günü", "sabah namazında buluşalım!"];
 
 /**
  * Kapanış: toplu fotoğraf önce tam ekran gelir, 1 ölçü sonra üstte çerçeveye küçülür;
@@ -139,18 +139,22 @@ export const Closing: React.FC = () => {
               marginTop: 14,
               opacity: Math.min(1, ctaSp * 1.5),
               transform: `scale(${(0.6 + 0.4 * ctaSp) * beatPulse(ctaStart)})`,
-              padding: "10px 36px 12px",
-              borderRadius: 60,
+              padding: "12px 40px 14px",
               background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD} 60%, #E09A20)`,
               boxShadow: `0 10px 30px rgba(0,0,0,0.6), 0 0 30px rgba(245,192,74,0.5)`,
               color: "#1a1206",
-              fontSize: 50,
+              fontSize: 46,
               fontWeight: 900,
               letterSpacing: 1,
+              lineHeight: 1.15,
+              textAlign: "center",
               whiteSpace: "nowrap",
+              borderRadius: 40,
             }}
           >
-            {CTA.toLocaleUpperCase("tr-TR")}
+            {CTA.map((c, i) => (
+              <div key={i}>{c.toLocaleUpperCase("tr-TR")}</div>
+            ))}
           </div>
           <div style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 16, opacity: sigP, transform: `translateY(${(1 - sigP) * 14}px)` }}>
             <div style={{ height: 3, width: 60 * sigP, background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
