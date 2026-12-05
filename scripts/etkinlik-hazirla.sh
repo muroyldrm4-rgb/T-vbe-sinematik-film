@@ -50,7 +50,7 @@ def grade(im, gamma=1.15):
     im = ImageEnhance.Contrast(im).enhance(1.06)
     im = ImageEnhance.Color(im).enhance(1.1)
     return im
-for n in ("5690", "5686", "5689", "5691"):
+for n in ("5690", "5686", "5689", "5691", "5684", "5692"):
     im = ImageOps.exif_transpose(Image.open(f"{src}/IMG_{n}.jpg")).convert("RGB")
     # Ken Burns payı için biraz büyük kaydet
     grade(cover(im, 1296, 2304)).save(f"{out}/f{n}.jpg", quality=94)
