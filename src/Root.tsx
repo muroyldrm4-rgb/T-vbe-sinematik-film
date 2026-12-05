@@ -4,6 +4,8 @@ import { ACILIS_DURATION, VIDEO } from "./config/video";
 import { AcilisSahnesi } from "./scenes/AcilisSahnesi";
 import { SabahNamaziReels } from "./reels/SabahNamaziReels";
 import { REELS_DURATION } from "./reels/timeline";
+import { EtkinlikReels } from "./etkinlik/EtkinlikReels";
+import { DURATION as ETKINLIK_DURATION } from "./etkinlik/timeline";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -18,6 +20,15 @@ export const RemotionRoot: React.FC = () => {
         id="SabahNamaziReels"
         component={SabahNamaziReels}
         durationInFrames={REELS_DURATION}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+      />
+      {/* Ricâlü'l-Fecr — etkinlik özeti "Sabahın Yiğitleri" (müzik temposuna göre montaj + davet) */}
+      <Composition
+        id="EtkinlikReels"
+        component={EtkinlikReels}
+        durationInFrames={ETKINLIK_DURATION}
         fps={VIDEO.fps}
         width={VIDEO.width}
         height={VIDEO.height}

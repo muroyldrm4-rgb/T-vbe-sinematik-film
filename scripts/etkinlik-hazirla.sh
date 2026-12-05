@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC=public/media/etkinlik
 OUT=public/media/etkinlik/hazir
+# Müzik: kullanıcının verdiği videonun sesi → $SRC/muzik/ham.wav (ffmpeg -i video -vn -ac 2 -ar 48000)
 mkdir -p "$OUT"
 
 # ad kaynak başlangıç(sn) süre(sn) ton(gece|ic)
@@ -49,7 +50,7 @@ def grade(im, gamma=1.15):
     im = ImageEnhance.Contrast(im).enhance(1.06)
     im = ImageEnhance.Color(im).enhance(1.1)
     return im
-for n in ("5690", "5686", "5689"):
+for n in ("5690", "5686", "5689", "5691"):
     im = ImageOps.exif_transpose(Image.open(f"{src}/IMG_{n}.jpg")).convert("RGB")
     # Ken Burns payı için biraz büyük kaydet
     grade(cover(im, 1296, 2304)).save(f"{out}/f{n}.jpg", quality=94)
@@ -60,3 +61,4 @@ bg = cover(g, 540, 960).filter(ImageFilter.GaussianBlur(18))
 ImageEnhance.Brightness(bg).enhance(0.55).resize((1080, 1920), Image.LANCZOS).save(f"{out}/grup_bg.jpg", quality=90)
 print("fotoğraflar hazır")
 PY
+ffmpeg -y -v error -i "$SRC/muzik/ham.wav" -af loudnorm=I=-14:TP=-1:LRA=11 -ar 48000 "$SRC/muzik/muzik.wav"
