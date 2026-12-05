@@ -86,7 +86,7 @@ const Icon: React.FC<{ name: TextBlock["icon"]; p: number; t: number }> = ({ nam
 };
 
 /**
- * Geçiş yazısı: geçiş vuruşunda girer; satırlar vuruşlara göre gelir (kelime kelime, bulanıktan netliğe),
+ * Geçiş yazısı (üstte, y ≈ 210–700: çocukların yüzleri kapanmaz): geçiş vuruşunda girer; satırlar vuruşlara göre gelir (kelime kelime, bulanıktan netliğe),
  * altın satırlar vuruşta nabız atar. Üstte çizilen animasyonlu ikon, arkada okunurluk için yumuşak koyu hale.
  * Sequence içinde yerel kare.
  */
@@ -101,18 +101,18 @@ export const TransitionText: React.FC<{ block: TextBlock }> = ({ block }) => {
   const size = block.size;
 
   return (
-    <AbsoluteFill style={{ fontFamily: FONT_FAMILY, justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}>
+    <AbsoluteFill style={{ fontFamily: FONT_FAMILY, justifyContent: "flex-start", alignItems: "center", paddingTop: 210 }}>
       {/* okunurluk halesi */}
       <AbsoluteFill
         style={{
-          background: "radial-gradient(ellipse 760px 420px at 50% 1260px, rgba(0,0,0,0.62), rgba(0,0,0,0.3) 55%, transparent 80%)",
+          background: "radial-gradient(ellipse 820px 460px at 50% 420px, rgba(0,0,0,0.62), rgba(0,0,0,0.3) 55%, transparent 80%)",
           opacity: inP * (1 - exitP),
         }}
       />
       {/* parıltı tozu */}
       {new Array(10).fill(0).map((_, i) => {
         const x = 140 + random(`tx${i}${block.from}`) * 800;
-        const y = 1450 - ((frame * (1 + random(`ts${i}`)) * 1.4 + random(`ty${i}${block.from}`) * 420) % 420);
+        const y = 680 - ((frame * (1 + random(`ts${i}`)) * 1.4 + random(`ty${i}${block.from}`) * 420) % 420);
         const s = 2 + random(`tr${i}`) * 4;
         return (
           <div
@@ -137,7 +137,7 @@ export const TransitionText: React.FC<{ block: TextBlock }> = ({ block }) => {
           flexDirection: "column",
           alignItems: "center",
           gap: size * 0.1,
-          transform: `translateY(${-50 * exitP}px)`,
+          transform: `translateY(${-40 * exitP}px)`,
           opacity: 1 - exitP,
           filter: `blur(${10 * exitP}px)`,
         }}
