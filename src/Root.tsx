@@ -33,6 +33,16 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO.width}
         height={VIDEO.height}
       />
+      {/* Aynı video: müziksiz, yazısız, amblemsiz */}
+      <Composition
+        id="EtkinlikReels-Temiz"
+        component={EtkinlikReels}
+        durationInFrames={ETKINLIK_DURATION}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        defaultProps={{ clean: true }}
+      />
     </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}

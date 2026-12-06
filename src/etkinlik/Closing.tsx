@@ -16,7 +16,7 @@ const CTA = ["Her Cumartesi günü", "sabah namazında buluşalım!"];
  * davet metni vuruşlarla satır satır akar, en sonda imza. Sequence içinde yerel kare.
  * Logolar (LogoBar) en altta, y ≈ 1530–1710; metin bloğu onun üstünde biter.
  */
-export const Closing: React.FC = () => {
+export const Closing: React.FC<{ clean?: boolean }> = ({ clean = false }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -26,7 +26,7 @@ export const Closing: React.FC = () => {
   const cardW = 1000;
   const w = fullW + (cardW - fullW) * shrink;
   const h = w * 0.75;
-  const cardTop = 200;
+  const cardTop = clean ? (1920 - 750) / 2 : 200;
   const top = (1920 - h) / 2 + (cardTop - (1920 - cardW * 0.75) / 2) * shrink;
   const zoomIn = interpolate(frame, [0, r(4 * BT)], [1.06, 1.0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const slow = interpolate(frame, [r(6 * BT), durationInFrames], [1.0, 1.05], clamp);
@@ -126,7 +126,7 @@ export const Closing: React.FC = () => {
       </div>
 
       {/* Davet metni */}
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: cardTop + 750 + 70 }}>
+      {!clean && <AbsoluteFill style={{ alignItems: "center", paddingTop: cardTop + 750 + 70 }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
           {LINES.map((t, i) =>
             line(t.toLocaleUpperCase("tr-TR"), lineStarts[i], { fontSize: 64, fontWeight: 900, lineHeight: 1.12, textShadow: "0 4px 14px rgba(0,0,0,0.9)" }, `l${i}`),
@@ -164,7 +164,7 @@ export const Closing: React.FC = () => {
             <div style={{ height: 3, width: 60 * sigP, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
           </div>
         </div>
-      </AbsoluteFill>
+      </AbsoluteFill>}
 
       <AbsoluteFill style={{ backgroundColor: "#fff4e0", opacity: flash, mixBlendMode: "screen" }} />
     </AbsoluteFill>

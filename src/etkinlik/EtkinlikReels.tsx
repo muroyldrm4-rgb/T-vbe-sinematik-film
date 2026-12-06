@@ -195,7 +195,8 @@ const Stars: React.FC = () => {
   );
 };
 
-export const EtkinlikReels: React.FC = () => {
+/** clean: müziksiz, yazısız, amblemsiz sürüm (yalnızca görüntü + geçiş efektleri) */
+export const EtkinlikReels: React.FC<{ clean?: boolean }> = ({ clean = false }) => {
   const frame = useCurrentFrame();
   const { scale, blur, flash, whipX, whipBlur, leak } = cutFx(frame);
   const bump = beatBump(frame);
@@ -262,25 +263,28 @@ export const EtkinlikReels: React.FC = () => {
 
       <Stars />
 
-      {TEXTS.map((t, i) => (
+      {!clean && TEXTS.map((t, i) => (
         <Sequence key={i} from={t.from} durationInFrames={t.to - t.from} layout="none">
           <TransitionText block={t} />
         </Sequence>
       ))}
 
-      <Sequence from={TITLE_FROM} durationInFrames={TITLE_TO - TITLE_FROM} layout="none">
-        <IntroTitle />
-      </Sequence>
+      {!clean && (
+        <Sequence from={TITLE_FROM} durationInFrames={TITLE_TO - TITLE_FROM} layout="none">
+          <IntroTitle />
+        </Sequence>
+      )}
 
       <Sequence from={CLOSING_START} layout="none">
-        <Closing />
+        <Closing clean={clean} />
       </Sequence>
 
-      <LogoBar />
+      {!clean && <LogoBar />}
 
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
       {/* Kullanıcının verdiği müzik (-14 LUFS): baştan kesintisiz, son 3 sn yumuşakça kısılır */}
+      {!clean && (
       <Audio
         src={staticFile("media/etkinlik/muzik/muzik.wav")}
         volume={(f) =>
@@ -288,6 +292,7 @@ export const EtkinlikReels: React.FC = () => {
           interpolate(f, [DURATION - 90, DURATION - 2], [1, 0], { ...clamp, easing: Easing.inOut(Easing.sin) })
         }
       />
+      )}
     </AbsoluteFill>
   );
 };
