@@ -6,6 +6,7 @@ import { SabahNamaziReels } from "./reels/SabahNamaziReels";
 import { REELS_DURATION } from "./reels/timeline";
 import { EtkinlikReels } from "./etkinlik/EtkinlikReels";
 import { DURATION as ETKINLIK_DURATION } from "./etkinlik/timeline";
+import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -42,6 +43,15 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO.width}
         height={VIDEO.height}
         defaultProps={{ clean: true }}
+      />
+      {/* 2. sabah namazı daveti (12 Aralık) — geçen haftanın görüntüleri, 25 sn */}
+      <Composition
+        id="DavetReels2"
+        component={DavetReels2}
+        durationInFrames={DAVET2_DURATION}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
       />
     </Folder>
     <Folder name="Tovbe">

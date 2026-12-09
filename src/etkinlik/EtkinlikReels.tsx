@@ -60,7 +60,7 @@ const beatBump = (frame: number) => {
 };
 
 /** Fotoğraf: önce beyaz çerçeveli "polaroid" olarak eğik düşer, sonra tam ekrana açılır; ardından Ken Burns */
-const PhotoView: React.FC<{ src: string; dir: 1 | -1; len: number }> = ({ src, dir, len }) => {
+export const PhotoView: React.FC<{ src: string; dir: 1 | -1; len: number }> = ({ src, dir, len }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const drop = spring({ frame, fps, config: { damping: 13, stiffness: 160, mass: 0.7 } });

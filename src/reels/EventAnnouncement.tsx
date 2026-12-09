@@ -4,7 +4,6 @@ import { GOLD, GOLD_LIGHT } from "./AnimatedCaption";
 import { FONT_FAMILY } from "./fonts";
 import { CalendarIcon, PinIcon, SoupIcon, SunriseIcon } from "./icons";
 
-const B = 18; // bir vuruş ≈ 18 kare (~99 BPM)
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const TITLE = "RICÂLÜ’L-FECR";
@@ -16,14 +15,40 @@ const TITLE = "RICÂLÜ’L-FECR";
  * hiçbir öğeyle örtülmez. Öğeler vuruşlara göre sırayla gelir; alt bölüm
  * (≈ y 1460–1920) amblem için boş bırakılır.
  */
-export const EventAnnouncement: React.FC = () => {
-  const frame = useCurrentFrame();
+type Props = {
+  /** Bir vuruşun kare sayısı (müziğe göre) */
+  beat?: number;
+  /** Arka plan görseli (public/ altına göre) */
+  bg?: string;
+  subtitle?: string;
+  /** Altın şerit satırları: ilki büyük, sonrakiler vuruş arayla */
+  slogan?: string[];
+  date?: string;
+  /** Öğeler bu kadar kare sonra başlar (öncesinde arka plan net görünür) */
+  delay?: number;
+  /** true: arka plan baştan tam görünür ve netten bulanığa geçer (çapraz geçiş yok) */
+  blurIn?: boolean;
+};
+
+export const EventAnnouncement: React.FC<Props> = ({
+  beat = 18,
+  bg = "media/foto/sehitler_camii_9x16.jpg",
+  subtitle = "SABAHIN ADAMLARI",
+  slogan = ["Haydi gençler, haydi çocuklar!", "Sabah namazında buluşalım", "Fecrin kahramanları siz olun!"],
+  date = "5 Aralık Cumartesi",
+  delay = 0,
+  blurIn = false,
+}) => {
+  const B = beat;
+  const frame0 = useCurrentFrame();
+  const frame = frame0 - delay;
   const { fps, durationInFrames } = useVideoConfig();
 
   // Fotoğraf: videonun üzerine çapraz geçiş + yerine oturma, sonra yavaş itme (tabela sabit kalır)
-  const photoIn = interpolate(frame, [4, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  const settle = interpolate(frame, [4, 30], [0.08, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const push = interpolate(frame, [0, durationInFrames], [1.0, 1.08], clamp);
+  const photoIn = blurIn ? 1 : interpolate(frame, [4, 22], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const settle = blurIn ? 0 : interpolate(frame, [4, 30], [0.08, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const push = interpolate(frame0, [0, durationInFrames], [1.0, 1.08], clamp);
+  const bgBlur = blurIn ? interpolate(frame, [0, 24], [0, 9], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 5 + settle * 40;
 
   // Şafak ışığı: aşağıdan yükselen sıcak parıltı
   const dawn = interpolate(frame, [0, 40], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -47,7 +72,7 @@ export const EventAnnouncement: React.FC = () => {
   const line3 = interpolate(frame, [invStart + 2 * B, invStart + 2 * B + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
   const rows = [
-    { label: "TARİH", value: "5 Aralık Cumartesi", Icon: CalendarIcon },
+    { label: "TARİH", value: date, Icon: CalendarIcon },
     { label: "VAKİT", value: "Sabah Namazında", Icon: SunriseIcon },
     { label: "YER", value: "Şehitler Camii", Icon: PinIcon },
   ];
@@ -57,14 +82,14 @@ export const EventAnnouncement: React.FC = () => {
       {/* Arka plan fotoğrafı: Şehitler Camii */}
       <AbsoluteFill style={{ opacity: photoIn, overflow: "hidden" }}>
         <Img
-          src={staticFile("media/foto/sehitler_camii_9x16.jpg")}
+          src={staticFile(bg)}
           style={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
             transformOrigin: "50% 47%",
             transform: `translateY(-80px) scale(${(push + settle) * 1.1})`,
-            filter: `saturate(1.05) contrast(1.04) blur(${5 + settle * 40}px)`,
+            filter: `saturate(1.05) contrast(1.04) blur(${bgBlur}px)`,
           }}
         />
       </AbsoluteFill>
@@ -186,7 +211,7 @@ export const EventAnnouncement: React.FC = () => {
               transform: `translateY(${(1 - subP) * 20}px)`,
             }}
           >
-            SABAHIN ADAMLARI
+            {subtitle}
           </div>
           <div style={{ height: 3, width: 110 * subP, background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
         </div>
@@ -209,12 +234,9 @@ export const EventAnnouncement: React.FC = () => {
             whiteSpace: "nowrap",
           }}
         >
-          <div style={{ fontWeight: 800, fontSize: 42, letterSpacing: 0.5, lineHeight: 1.15 }}>Haydi gençler, haydi çocuklar!</div>
+          <div style={{ fontWeight: 800, fontSize: 42, letterSpacing: 0.5, lineHeight: 1.15 }}>{slogan[0]}</div>
           {/* 2. ve 3. satır birer vuruş arayla gelir */}
-          {[
-            { text: "Sabah namazında buluşalım", p: line2 },
-            { text: "Fecrin kahramanları siz olun!", p: line3 },
-          ].map((l) => (
+          {slogan.slice(1).map((text, i) => ({ text, p: i === 0 ? line2 : line3 })).map((l) => (
             <div
               key={l.text}
               style={{
