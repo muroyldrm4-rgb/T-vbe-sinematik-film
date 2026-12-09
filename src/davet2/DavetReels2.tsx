@@ -155,11 +155,13 @@ export const DavetReels2: React.FC = () => {
       <LogoBar />
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
-      {/* Kullanıcının verdiği müzik (-14 LUFS): baştan kesintisiz, son 2.5 sn yumuşakça kısılır */}
+      {/* Önce çalar saat sesi (girişte saat çalarken), müzik altından yavaş yavaş yükselir:
+          ~0.7 sn'de başlar, saat uçup montaj başladığında (INTRO_END) tam sese ulaşır; son 2.5 sn kısılır */}
+      <Audio src={staticFile("media/davet2/alarm.wav")} volume={0.8} />
       <Audio
         src={staticFile("media/davet2/muzik.wav")}
         volume={(f) =>
-          interpolate(f, [0, 6], [0, 1], clamp) *
+          interpolate(f, [20, INTRO_END], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) }) *
           interpolate(f, [DAVET2_DURATION - 75, DAVET2_DURATION - 2], [1, 0], { ...clamp, easing: Easing.inOut(Easing.sin) })
         }
       />

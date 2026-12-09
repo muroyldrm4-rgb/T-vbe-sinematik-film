@@ -50,3 +50,4 @@ grade(cover(g, 1080, 1920), 1.06).save(f"{out}/grup_9x16.jpg", quality=95)
 print("fotoğraflar hazır")
 PY
 [ -f "$OUT/muzik.wav" ] || ffmpeg -y -v error -i "$OUT/ham.wav" -af loudnorm=I=-14:TP=-1:LRA=11 -ar 48000 "$OUT/muzik.wav"
+# Çalar saat sesi: numpy ile sentezlenir (bkz. sohbet) → public/media/davet2/alarm.wav
