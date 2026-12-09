@@ -1,9 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { PhotoView } from "../etkinlik/EtkinlikReels";
 import { EventAnnouncement } from "../reels/EventAnnouncement";
 import { LogoBar } from "../reels/LogoBar";
 import { ensureFonts } from "../reels/fonts";
+import { AlarmIntro, AlarmRowIcon } from "./Alarm";
 
 ensureFonts();
 
@@ -11,6 +11,7 @@ ensureFonts();
  * 2. sabah namazı daveti (12 Aralık) — 25 sn.
  * Müzik (kullanıcıdan) analizi: 75 BPM, vuruş = 0.8 sn = 24 kare, ilk vuruş 0.1 sn (3. kare);
  * güçlü vurgular 2.5 + 3.2k sn (75, 171, 267, 363, ... kare).
+ * Giriş (0–5.7 sn): çalar saat (06:00) "CUMARTESİ SABAHI…" → "ALARMINI KUR!".
  * Montaj yazısız; yalnızca geçen haftanın etkinlik görüntüleri (özet videoda kullanılmayan anlar).
  * 363. karede (güçlü vurgu) cami önündeki toplu fotoğraf net gelir, 2 vuruş sonra bulanıklaşır ve davet bilgileri vuruşlarla belirir.
  */
@@ -21,19 +22,17 @@ export const POSTER_AT = b(15); // 363
 const POSTER_DELAY = 2 * BEAT; // 2 vuruş toplu fotoğraf net
 
 type Transition = "punch" | "whip" | "leak";
-type Shot = { src: string; from: number; to: number; photo?: boolean; dir?: 1 | -1; t?: Transition };
+type Shot = { src: string; from: number; to: number; t?: Transition };
 const D = "media/davet2/";
+export const INTRO_END = b(7); // 171: güçlü vurgu — çalar saat uçar, montaj başlar
 const SHOTS: Shot[] = [
-  { src: `${D}d01.mp4`, from: 0, to: b(3) }, // ışık huzmeleri içinde yürüyen çocuklar
-  { src: `${D}d02.mp4`, from: b(3), to: b(5) }, // mihrap önünde çocuk safı
-  { src: `${D}d03.mp4`, from: b(5), to: b(7), t: "whip" }, // kapüşonlu çocuklar çorba masasında
-  { src: `${D}d04.mp4`, from: b(7), to: b(8.5) }, // mavi montlu çocuk çorbasını alıyor
-  { src: `${D}d05.mp4`, from: b(8.5), to: b(10.5), t: "whip" }, // beyaz yelekli genç
-  { src: `${D}f5681.jpg`, from: b(10.5), to: b(12), photo: true, dir: 1 }, // gözlüklü çocuk, ekmek
-  { src: `${D}d07.mp4`, from: b(12), to: b(13.5) }, // "23" formalı çocuk
+  { src: `${D}d01.mp4`, from: INTRO_END, to: b(9) }, // ışık huzmeleri içinde yürüyen çocuklar
+  { src: `${D}d02.mp4`, from: b(9), to: b(10.5) }, // mihrap önünde çocuk safı
+  { src: `${D}d03.mp4`, from: b(10.5), to: b(12), t: "whip" }, // kapüşonlu çocuklar çorba masasında
+  { src: `${D}d04.mp4`, from: b(12), to: b(13.5), t: "whip" }, // mavi montlu çocuk çorbasını alıyor
   { src: `${D}d08.mp4`, from: b(13.5), to: POSTER_AT, t: "leak" }, // yeşil montlu çocuk kaşıkla
 ];
-const CUTS = SHOTS.slice(1).map((s) => ({ at: s.from, t: s.t ?? "punch" }));
+const CUTS = SHOTS.map((s) => ({ at: s.from, t: s.t ?? "punch" }));
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -77,7 +76,6 @@ const cutFx = (frame: number) => {
 const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const len = shot.to - shot.from;
-  if (shot.photo) return <PhotoView src={shot.src} dir={shot.dir ?? 1} len={len} />;
   const kb = interpolate(frame, [0, len], [1.0, 1.05], clamp);
   return (
     <AbsoluteFill style={{ transform: `scale(${kb})` }}>
@@ -120,6 +118,11 @@ export const DavetReels2: React.FC = () => {
             "radial-gradient(ellipse 120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%), linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 16%, transparent 70%, rgba(0,0,0,0.35) 100%)",
         }}
       />
+      {/* Giriş: çalar saat */}
+      <Sequence durationInFrames={INTRO_END + 2} layout="none">
+        <AlarmIntro beat={BEAT} phase={3} switchAt={b(3)} outAt={INTRO_END} />
+      </Sequence>
+
       <AbsoluteFill
         style={{
           background: `linear-gradient(${100 + leak * 40}deg, transparent ${10 + 60 * (1 - leak)}%, rgba(255,150,60,0.85) ${40 + 30 * (1 - leak)}%, rgba(255,220,160,0.9) ${55 + 20 * (1 - leak)}%, transparent 95%)`,
@@ -138,6 +141,7 @@ export const DavetReels2: React.FC = () => {
           date="12 Aralık Cumartesi"
           delay={POSTER_DELAY}
           blurIn
+          vakitIcon={AlarmRowIcon}
         />
       </Sequence>
 

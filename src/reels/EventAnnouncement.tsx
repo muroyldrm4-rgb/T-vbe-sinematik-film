@@ -28,6 +28,8 @@ type Props = {
   delay?: number;
   /** true: arka plan baştan tam görünür ve netten bulanığa geçer (çapraz geçiş yok) */
   blurIn?: boolean;
+  /** VAKİT satırının ikonu (varsayılan: doğan güneş) */
+  vakitIcon?: React.FC<{ size?: number; progress?: number }>;
 };
 
 export const EventAnnouncement: React.FC<Props> = ({
@@ -38,6 +40,7 @@ export const EventAnnouncement: React.FC<Props> = ({
   date = "5 Aralık Cumartesi",
   delay = 0,
   blurIn = false,
+  vakitIcon,
 }) => {
   const B = beat;
   const frame0 = useCurrentFrame();
@@ -73,7 +76,7 @@ export const EventAnnouncement: React.FC<Props> = ({
 
   const rows = [
     { label: "TARİH", value: date, Icon: CalendarIcon },
-    { label: "VAKİT", value: "Sabah Namazında", Icon: SunriseIcon },
+    { label: "VAKİT", value: "Sabah Namazında", Icon: vakitIcon ?? SunriseIcon },
     { label: "YER", value: "Şehitler Camii", Icon: PinIcon },
   ];
 
