@@ -8,6 +8,8 @@ import { MontageText } from "./MontageText";
 
 ensureFonts();
 
+const MUSIC_VOL = 0.6;
+
 /**
  * 2. sabah namazı daveti (12 Aralık) — 25 sn.
  * Müzik (kullanıcıdan) analizi: 75 BPM, vuruş = 0.8 sn = 24 kare, ilk vuruş 0.1 sn (3. kare);
@@ -155,14 +157,14 @@ export const DavetReels2: React.FC = () => {
       <LogoBar />
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: fadeIn }} />
 
-      {/* Önce çalar saat sesi (girişte saat çalarken), müzik altından yavaş yavaş yükselir:
-          ~0.7 sn'de başlar, saat uçup montaj başladığında (INTRO_END) tam sese ulaşır; son 2.5 sn kısılır */}
-      <Audio src={staticFile("media/davet2/alarm.wav")} volume={0.8} />
+      {/* Çalar saat sesi girişte müziğin üstünde (kısık) */}
+      <Audio src={staticFile("media/davet2/alarm.wav")} volume={0.45} />
+      {/* Müzik (Sadık Ol enstrümantal, 2.85 sn'den kesildi → güçlü ölçü 75. kareye oturur) ilk kareden kesintisiz; sonda 1.5 sn yumuşak kapanış */}
       <Audio
-        src={staticFile("media/davet2/muzik.wav")}
+        src={staticFile("media/davet2/muzik2.wav")}
         volume={(f) =>
-          interpolate(f, [20, INTRO_END], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) }) *
-          interpolate(f, [DAVET2_DURATION - 75, DAVET2_DURATION - 2], [1, 0], { ...clamp, easing: Easing.inOut(Easing.sin) })
+          MUSIC_VOL * interpolate(f, [0, 6], [0, 1], clamp) *
+          interpolate(f, [DAVET2_DURATION - 45, DAVET2_DURATION - 1], [1, 0], { ...clamp, easing: Easing.out(Easing.quad) })
         }
       />
     </AbsoluteFill>

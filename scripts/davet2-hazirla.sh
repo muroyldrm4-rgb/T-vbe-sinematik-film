@@ -51,3 +51,8 @@ print("fotoğraflar hazır")
 PY
 [ -f "$OUT/muzik.wav" ] || ffmpeg -y -v error -i "$OUT/ham.wav" -af loudnorm=I=-14:TP=-1:LRA=11 -ar 48000 "$OUT/muzik.wav"
 # Çalar saat sesi: numpy ile sentezlenir (bkz. sohbet) → public/media/davet2/alarm.wav
+
+# Müzik v2: kullanıcının verdiği "Sadık Ol" enstrümantal ekran kaydından (ham2.wav).
+# 75 BPM; güçlü ölçü 2.15 sn'de → 2.85 sn'den kesilince videonun 75. karesine oturur.
+# ffmpeg -i <kayit.mov> -vn -ac 2 -ar 48000 "$D/ham2.wav"
+ffmpeg -v error -y -ss 2.85 -t 26 -i "$D/ham2.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 "$D/muzik2.wav"
