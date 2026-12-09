@@ -1,9 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { EventAnnouncement } from "../reels/EventAnnouncement";
 import { LogoBar } from "../reels/LogoBar";
 import { ensureFonts } from "../reels/fonts";
-import { AlarmIntro, AlarmRowIcon } from "./Alarm";
+import { AlarmIntro } from "./Alarm";
+import { EnvelopeFinale } from "./EnvelopeFinale";
+import { MontageText } from "./MontageText";
 
 ensureFonts();
 
@@ -19,7 +20,6 @@ export const DAVET2_DURATION = 25 * 30;
 const BEAT = 24;
 const b = (k: number) => 3 + BEAT * k; // vuruş karesi
 export const POSTER_AT = b(15); // 363
-const POSTER_DELAY = 2 * BEAT; // 2 vuruş toplu fotoğraf net
 
 type Transition = "punch" | "whip" | "leak";
 type Shot = { src: string; from: number; to: number; t?: Transition };
@@ -131,18 +131,17 @@ export const DavetReels2: React.FC = () => {
         }}
       />
 
-      {/* Toplu fotoğraf (net) → bulanıklaşır → davet bilgileri vuruşlarla */}
+      {/* Montaj yazıları (görüntülerle birlikte, üstte) */}
+      <Sequence from={b(10)} durationInFrames={b(12) - b(10)} layout="none">
+        <MontageText text="Fecrin yiğitleri" gold />
+      </Sequence>
+      <Sequence from={b(12)} durationInFrames={POSTER_AT - b(12) - 2} layout="none">
+        <MontageText text="Sabah namazında buluşuyor!" />
+      </Sequence>
+
+      {/* Son bölüm: toplu fotoğraf → zarf açılır, davetiye kartı çıkar, bilgiler yazılır */}
       <Sequence from={POSTER_AT} layout="none">
-        <EventAnnouncement
-          beat={BEAT}
-          bg="media/davet2/grup_9x16.jpg"
-          subtitle="SABAHIN YİĞİTLERİ"
-          slogan={["Fecrin yiğitleri", "bu Cumartesi de saflarda!", "Sen de gel!"]}
-          date="12 Aralık Cumartesi"
-          delay={POSTER_DELAY}
-          blurIn
-          vakitIcon={AlarmRowIcon}
-        />
+        <EnvelopeFinale beat={BEAT} bg="media/davet2/grup_9x16.jpg" />
       </Sequence>
 
       <AbsoluteFill
