@@ -7,6 +7,7 @@ import { REELS_DURATION } from "./reels/timeline";
 import { EtkinlikReels } from "./etkinlik/EtkinlikReels";
 import { DURATION as ETKINLIK_DURATION } from "./etkinlik/timeline";
 import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
+import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -49,6 +50,15 @@ export const RemotionRoot: React.FC = () => {
         id="DavetReels2"
         component={DavetReels2}
         durationInFrames={DAVET2_DURATION}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+      />
+      {/* 12 Aralık etkinliği hatırası — toplu fotoğrafla açılış/kapanış, yazısız, 50 sn */}
+      <Composition
+        id="HatiraReels"
+        component={HatiraReels}
+        durationInFrames={HATIRA_DURATION}
         fps={VIDEO.fps}
         width={VIDEO.width}
         height={VIDEO.height}
