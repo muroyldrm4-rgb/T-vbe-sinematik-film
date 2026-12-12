@@ -13,7 +13,11 @@ ensureFonts();
  */
 export const HATIRA_DURATION = 1500; // 50 sn
 const BT = (30 * 60) / 105;
-const b = (k: number) => Math.round(k * BT);
+/** Müzik kaydın en başından başlar; ilk vuruş 0.365 sn'de (≈11. kare) */
+const PH = 0.365 * 30;
+const b = (k: number) => Math.round(PH + k * BT);
+/** Sequence içi (yerel) vuruş */
+const lb = (k: number) => Math.round(k * BT);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const M = "media/etkinlik3/hazir/";
 
@@ -63,7 +67,7 @@ const cutFx = (frame: number) => {
       }
       continue;
     }
-    const strong = Math.round(c.at / BT) % 4 === 0;
+    const strong = Math.round((c.at - PH) / BT) % 4 === 3;
     if (d >= -6 && d < 0) {
       const p = interpolate(d, [-6, 0], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
       scale += 0.05 * p;
@@ -188,7 +192,7 @@ const Closing: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 13, stiffness: 120, mass: 0.8 } });
   const slow = interpolate(frame, [0, durationInFrames], [1.0, 1.07], clamp);
-  const lineW = interpolate(frame, [b(1.5), b(2.5)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const lineW = interpolate(frame, [lb(1.5), lb(2.5)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const words: { t: string; line: 0 | 1 | 2 }[] = [
     { t: "Her", line: 0 },
     { t: "Cumartesi", line: 0 },
@@ -197,7 +201,7 @@ const Closing: React.FC = () => {
     { t: "buluşalım!", line: 2 },
   ];
   const word = (w: { t: string; line: 0 | 1 | 2 }, i: number) => {
-    const st = b(2) + b(0.5) * i;
+    const st = lb(2) + lb(0.5) * i;
     const sp = spring({ frame: frame - st, fps, config: { damping: 14, stiffness: 140, mass: 0.7 } });
     const op = interpolate(frame - st, [0, 7], [0, 1], clamp);
     const last = i === words.length - 1;
@@ -230,7 +234,7 @@ const Closing: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 85% 40% at 50% 30%, rgba(255,190,110,0.25), transparent 70%)" }} />
       <GroupCard
         src={M + "grup6003.jpg"}
-        top={250}
+        top={330}
         inner={slow}
         style={{ transform: `scale(${1.35 - 0.35 * enter}) rotate(${(1 - enter) * 3}deg)`, opacity: Math.min(1, enter * 1.5) }}
       />
@@ -238,17 +242,64 @@ const Closing: React.FC = () => {
         style={{
           position: "absolute",
           left: 540 - 260 * lineW,
-          top: 1060,
+          top: 1140,
           width: 520 * lineW,
           height: 4,
           background: `linear-gradient(90deg, transparent, ${GOLD_LIGHT}, ${GOLD}, transparent)`,
           boxShadow: `0 0 14px ${GOLD}`,
         }}
       />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1100 }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1180 }}>
         {lineOf(0, 62)}
         {lineOf(1, 74)}
         {lineOf(2, 92)}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Baştan sona üstte duran başlık: FECRİN YİĞİTLERİ / Sabah Namazı Buluşmaları */
+const SeriesTitle: React.FC = () => {
+  const frame = useCurrentFrame();
+  const T = "FECRİN YİĞİTLERİ";
+  const st = 14;
+  const subOp = interpolate(frame, [st + 22, st + 36], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const lineW = interpolate(frame, [st + 18, st + 34], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // her 4 ölçüde bir altın parıltı geçer
+  const cyc = (frame - st - 40) % b(16);
+  const shine = frame > st + 40 ? interpolate(cyc, [0, 30], [-30, 130], clamp) : -30;
+  const halo = "0 0 18px rgba(0,0,0,0.85), 0 3px 8px rgba(0,0,0,0.9)";
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", fontFamily: FONT_FAMILY }}>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.22) 12%, transparent 20%)", opacity: interpolate(frame, [st, st + 20], [0, 1], clamp) }} />
+      <div style={{ position: "absolute", top: 118, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ position: "relative", fontSize: 60, fontWeight: 900, letterSpacing: 7, lineHeight: 1, whiteSpace: "nowrap" }}>
+          {T.split("").map((ch, i) => {
+            const o = interpolate(frame, [st + i * 1.3, st + i * 1.3 + 6], [0, 1], clamp);
+            return (
+              <span key={i} style={{ display: "inline-block", opacity: o, transform: `translateY(${(1 - o) * 14}px)`, color: GOLD, textShadow: halo, minWidth: ch === " " ? 18 : undefined }}>
+                {ch}
+              </span>
+            );
+          })}
+          <span
+            style={{
+              position: "absolute",
+              inset: 0,
+              color: "transparent",
+              backgroundImage: `linear-gradient(100deg, transparent ${shine - 12}%, rgba(255,250,230,0.95) ${shine}%, transparent ${shine + 12}%)`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              letterSpacing: 7,
+            }}
+          >
+            {T}
+          </span>
+        </div>
+        <div style={{ marginTop: 12, width: 420 * lineW, height: 3, background: `linear-gradient(90deg, transparent, ${GOLD_LIGHT}, transparent)` }} />
+        <div style={{ marginTop: 10, fontSize: 34, fontWeight: 600, letterSpacing: 3, color: "#fff", opacity: subOp, textShadow: halo, whiteSpace: "nowrap" }}>
+          Sabah Namazı Buluşmaları
+        </div>
       </div>
     </AbsoluteFill>
   );
@@ -318,6 +369,7 @@ export const HatiraReels: React.FC = () => {
         }}
       />
 
+      <SeriesTitle />
       <LogoBar />
 
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: Math.max(fadeIn, fadeOut) }} />

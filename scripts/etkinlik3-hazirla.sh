@@ -59,8 +59,8 @@ for n in ("6002", "6003"):
 print("fotoğraflar hazır")
 PY
 
-# Müzik: Ömer Karaoğlu "Lâ İlâhe İllallah" kaydı. 105 BPM, güçlü vuruş 2.079 sn → videonun 0. karesi
-ffmpeg -y -v error -ss 2.079 -t 52 -i public/media/etkinlik3/ham.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 public/media/etkinlik3/muzik.wav
+# Müzik: Ömer Karaoğlu "Lâ İlâhe İllallah" kaydı, en baştan. 105 BPM, ilk vuruş 0.365 sn
+ffmpeg -y -v error -t 52 -i public/media/etkinlik3/ham.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 public/media/etkinlik3/muzik.wav
 # Çocuğun sesi (v01): gürültü azaltma + konuşma bandı + seviye
 ffmpeg -y -v error -t 3.6 -i "$SRC/v01.mov" -vn -af "highpass=f=110,lowpass=f=9000,afftdn=nf=-30,loudnorm=I=-15:TP=-1.5:LRA=7" -ar 48000 -ac 2 public/media/etkinlik3/ses.wav
 echo bitti
