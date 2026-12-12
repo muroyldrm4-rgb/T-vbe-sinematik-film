@@ -8,6 +8,7 @@ import { EtkinlikReels } from "./etkinlik/EtkinlikReels";
 import { DURATION as ETKINLIK_DURATION } from "./etkinlik/timeline";
 import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
 import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
+import { HatiraKapak } from "./etkinlik3/HatiraKapak";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -63,6 +64,8 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO.width}
         height={VIDEO.height}
       />
+      {/* Hatıra Reels kapağı (tek kare) */}
+      <Composition id="HatiraKapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}
