@@ -9,6 +9,7 @@ import { DURATION as ETKINLIK_DURATION } from "./etkinlik/timeline";
 import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
 import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
 import { HatiraKapak } from "./etkinlik3/HatiraKapak";
+import { AfisCumartesi } from "./afis/AfisCumartesi";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -66,6 +67,18 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* Hatıra Reels kapağı (tek kare) */}
       <Composition id="HatiraKapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+    </Folder>
+    <Folder name="Afis">
+      {/* Sabah namazı afişi — Instagram gönderisi 1080x1350 */}
+      <Composition
+        id="Afis-19Aralik"
+        component={AfisCumartesi}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={1080}
+        height={1350}
+        defaultProps={{ gun: "19", ay: "ARALIK", haftaGunu: "CUMARTESİ", saat: "06.00", cami: "ŞEHİTLER CAMİİ", ikram: "ÇORBA İKRAMI" }}
+      />
     </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}
