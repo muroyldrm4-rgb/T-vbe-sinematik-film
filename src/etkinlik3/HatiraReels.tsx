@@ -259,7 +259,7 @@ const Closing: React.FC = () => {
 };
 
 /** Baştan sona üstte duran başlık: FECRİN YİĞİTLERİ / Sabah Namazı Buluşmaları */
-const SeriesTitle: React.FC = () => {
+export const SeriesTitle: React.FC = () => {
   const frame = useCurrentFrame();
   const T = "FECRİN YİĞİTLERİ";
   const st = 14;

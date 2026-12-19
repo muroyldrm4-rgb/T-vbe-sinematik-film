@@ -10,6 +10,7 @@ import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
 import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
 import { HatiraKapak } from "./etkinlik3/HatiraKapak";
 import { AfisCumartesi } from "./afis/AfisCumartesi";
+import { HATIRA19_DURATION, Hatira19 } from "./etkinlik4/Hatira19";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -65,6 +66,8 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO.width}
         height={VIDEO.height}
       />
+      {/* 19 Aralık hatırası — ağır çekim, gencin sesi, 40 sn */}
+      <Composition id="Hatira19" component={Hatira19} durationInFrames={HATIRA19_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       {/* Hatıra Reels kapağı (tek kare) */}
       <Composition id="HatiraKapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     </Folder>
