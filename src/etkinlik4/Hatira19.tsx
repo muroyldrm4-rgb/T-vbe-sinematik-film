@@ -1,16 +1,15 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { GOLD, GOLD_LIGHT } from "../reels/AnimatedCaption";
+import { GOLD } from "../reels/AnimatedCaption";
 import { LogoBar } from "../reels/LogoBar";
 import { FONT_FAMILY, ensureFonts } from "../reels/fonts";
 import { SeriesTitle } from "../etkinlik3/HatiraReels";
-import { SES_SEVIYE } from "./sesSeviye";
 
 ensureFonts();
 
 /**
  * 4. Reels — 19 Aralık hatırası, 40 sn. Az görüntü → ağır çekim.
- * Şafak → saf → çorba → çıkış → gencin sesi → toplu fotoğraf + "Her Cumartesi sabah namazında buluşalım!"
+ * Şafak → saf → çorba → çıkış → gencin konuşması (efektsiz, tam ses) → toplu fotoğraf + "Her Cumartesi sabah namazında buluşalım!"
  * Müzik: "İbrahim Gibi" — 107 BPM (vuruş 16.82 kare), güçlü vuruş videonun 14.7. karesinde.
  */
 export const HATIRA19_DURATION = 1200;
@@ -24,14 +23,15 @@ const M = "media/etkinlik4/hazir/";
 type Cut = "fade" | "punch" | "whip" | "leak";
 const SHOTS: { from: number; to: number; src: string; cut: Cut }[] = [
   { from: 0, to: b(9), src: M + "c1.mp4", cut: "fade" }, // şafak, tabela
-  { from: b(9), to: b(18), src: M + "c2.mp4", cut: "leak" }, // saf
-  { from: b(18), to: b(27), src: M + "c3.mp4", cut: "whip" },
-  { from: b(27), to: b(37), src: M + "c4.mp4", cut: "punch" }, // çorba (müzik burada açılır)
-  { from: b(37), to: b(49), src: M + "c5.mp4", cut: "whip" }, // çıkış
+  { from: b(9), to: b(15), src: M + "c2.mp4", cut: "leak" }, // saf
+  { from: b(15), to: b(21), src: M + "c3.mp4", cut: "whip" },
+  { from: b(21), to: b(28), src: M + "c4.mp4", cut: "punch" }, // çorba
+  { from: b(28), to: b(37), src: M + "c5.mp4", cut: "whip" }, // çıkış
 ];
-const VOICE_AT = b(49);
-const CLOSE_AT = b(59);
-const CUTS: { at: number; type: Cut }[] = [...SHOTS.slice(1).map((s) => ({ at: s.from, type: s.cut })), { at: VOICE_AT, type: "leak" }, { at: CLOSE_AT, type: "punch" }];
+/** Gencin konuşması: efektsiz, tam ekran, sesin tamamı (11.8 sn) */
+const VOICE_AT = b(37);
+const CLOSE_AT = b(58);
+const CUTS: { at: number; type: Cut }[] = [...SHOTS.slice(1).map((s) => ({ at: s.from, type: s.cut })), { at: CLOSE_AT, type: "punch" }];
 
 const cutFx = (frame: number) => {
   let scale = 0, blur = 0, flash = 0, whipX = 0, whipBlur = 0, leak = 0;
@@ -71,51 +71,6 @@ const Clip: React.FC<{ src: string; len: number; zoom?: [number, number] }> = ({
   return (
     <AbsoluteFill style={{ transform: `scale(${kb})` }}>
       <OffthreadVideo src={staticFile(src)} muted style={{ width: "100%", height: "100%" }} />
-    </AbsoluteFill>
-  );
-};
-
-/** Gencin sesi: bulanık arka plan üzerinde altın çerçeveli kart + sesine göre oynayan dalga çubukları */
-const VoiceCard: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const enter = spring({ frame, fps, config: { damping: 14, stiffness: 110, mass: 0.8 } });
-  const exit = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 1.04], clamp);
-  const W = 780, H = 1160, top = 290;
-  const slow = interpolate(frame, [0, durationInFrames], [1.02, 1.1], clamp);
-  const lvl = (f: number) => SES_SEVIYE[Math.max(0, Math.min(SES_SEVIYE.length - 1, f))] ?? 0;
-  const ring = 0.5 + 0.5 * lvl(frame);
-  const video = <OffthreadVideo src={staticFile(M + "c6.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />;
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#05060c" }}>
-      <AbsoluteFill style={{ filter: "blur(36px) brightness(0.45) saturate(1.2)", transform: "scale(1.2)" }}>{video}</AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 45% at 50% 48%, rgba(255,180,90,0.28), transparent 70%)" }} />
-      <div
-        style={{
-          position: "absolute",
-          left: (1080 - W) / 2,
-          top,
-          width: W,
-          height: H,
-          borderRadius: 34,
-          overflow: "hidden",
-          transform: `scale(${(0.82 + 0.18 * enter) * exit}) rotate(${(1 - enter) * -4}deg)`,
-          opacity: Math.min(1, enter * 1.6),
-          boxShadow: `0 0 0 4px ${GOLD}, 0 0 ${30 + 40 * ring}px rgba(245,192,74,${0.25 + 0.35 * ring}), 0 40px 90px rgba(0,0,0,0.8)`,
-        }}
-      >
-        <AbsoluteFill style={{ transform: `scale(${slow})` }}>{video}</AbsoluteFill>
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.65) 100%)" }} />
-        {/* ses dalgası */}
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 40, display: "flex", justifyContent: "center", alignItems: "center", gap: 9, height: 110 }}>
-          {new Array(23).fill(0).map((_, i) => {
-            const c = Math.abs(i - 11);
-            const v = lvl(frame - c);
-            const h = 10 + 96 * v * (1 - c / 15) * (0.75 + 0.25 * Math.sin(frame / 2.3 + i * 1.7));
-            return <div key={i} style={{ width: 10, height: Math.max(8, h), borderRadius: 6, background: `linear-gradient(180deg, ${GOLD_LIGHT}, ${GOLD})`, boxShadow: `0 0 12px rgba(245,192,74,0.6)`, opacity: enter }} />;
-          })}
-        </div>
-      </div>
     </AbsoluteFill>
   );
 };
@@ -179,7 +134,7 @@ export const Hatira19: React.FC = () => {
   const { scale, blur, flash, whipX, whipBlur, leak } = cutFx(frame);
   const fadeIn = interpolate(frame, [0, 24], [1, 0], { ...clamp, easing: Easing.out(Easing.quad) });
   const fadeOut = interpolate(frame, [HATIRA19_DURATION - 20, HATIRA19_DURATION - 1], [0, 1], clamp);
-  const ambient = frame < CLOSE_AT ? 0.1 + 0.07 * Math.sin(frame / 40) : 0;
+  const ambient = frame < VOICE_AT ? 0.1 + 0.07 * Math.sin(frame / 40) : 0;
   const ambX = 50 + 40 * Math.sin(frame / 70);
 
   return (
@@ -201,7 +156,9 @@ export const Hatira19: React.FC = () => {
           </Sequence>
         ))}
         <Sequence from={VOICE_AT} durationInFrames={CLOSE_AT - VOICE_AT} layout="none">
-          <VoiceCard />
+          <AbsoluteFill>
+            <OffthreadVideo src={staticFile(M + "c6.mp4")} muted style={{ width: "100%", height: "100%" }} />
+          </AbsoluteFill>
         </Sequence>
         <Sequence from={CLOSE_AT} layout="none">
           <Closing />

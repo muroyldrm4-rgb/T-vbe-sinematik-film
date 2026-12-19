@@ -16,7 +16,7 @@ CLIPS=(
   "c3 v6184.mov 5.2 4.6 0.9 ic 0"
   "c4 v6187.mp4 0.0 4.4 0.75 dis 0"
   "c5 v6195.mp4 0.3 5.5 0.8 dis 1"
-  "c6 v6188.mp4 0.0 5.6 1 ic 0"
+  "c6 v6188.mp4 0.0 11.87 1 ic 0"
 )
 for row in "${CLIPS[@]}"; do
   read -r name src ss dur spd tone interp <<<"$row"
@@ -49,6 +49,6 @@ PY
 
 # Müzik: "İbrahim Gibi" kaydı, en baştan (ilk 0.35 sn sessizlik atlanır). 107 BPM, güçlü vuruş 0.841 sn
 ffmpeg -y -v error -ss 0.35 -t 42 -i public/media/etkinlik4/ham.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 public/media/etkinlik4/muzik.wav
-# Gencin sesi (0–5.35 sn: soru + "İyi buluyorum dostum… Memnun hocam")
-ffmpeg -y -v error -t 5.6 -i "$SRC/v6188.mp4" -vn -af "highpass=f=100,lowpass=f=9000,afftdn=nf=-28,loudnorm=I=-15:TP=-1.5:LRA=7,afade=t=out:st=5.0:d=0.35" -ar 48000 -ac 2 public/media/etkinlik4/ses.wav
+# Gencin sesi: konuşmanın tamamı (0–11.87 sn)
+ffmpeg -y -v error -t 11.87 -i "$SRC/v6188.mp4" -vn -af "highpass=f=100,lowpass=f=9000,afftdn=nf=-28,loudnorm=I=-15:TP=-1.5:LRA=7,afade=t=out:st=11.45:d=0.4" -ar 48000 -ac 2 public/media/etkinlik4/ses.wav
 echo bitti
