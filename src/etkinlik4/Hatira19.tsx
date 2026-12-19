@@ -8,11 +8,11 @@ import { SeriesTitle } from "../etkinlik3/HatiraReels";
 ensureFonts();
 
 /**
- * 4. Reels — 19 Aralık hatırası, 40 sn. Az görüntü → ağır çekim.
- * Şafak → saf → çorba → çıkış → gencin konuşması (efektsiz, tam ses) → toplu fotoğraf + "Her Cumartesi sabah namazında buluşalım!"
+ * 4. Reels — 19 Aralık hatırası, 45 sn. Az görüntü → ağır çekim + cami fotoğrafları.
+ * Şafak → giriş → bekleyiş → saf → çorba → çıkış → gencin konuşması (efektsiz, tam ses) → toplu fotoğraf + "Her Cumartesi sabah namazında buluşalım!"
  * Müzik: "İbrahim Gibi" — 107 BPM (vuruş 16.82 kare), güçlü vuruş videonun 14.7. karesinde.
  */
-export const HATIRA19_DURATION = 1200;
+export const HATIRA19_DURATION = 1350; // 45 sn
 const BT = (30 * 60) / 107;
 const PH = 0.491 * 30;
 const b = (k: number) => Math.round(PH + k * BT);
@@ -21,16 +21,20 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const M = "media/etkinlik4/hazir/";
 
 type Cut = "fade" | "punch" | "whip" | "leak";
-const SHOTS: { from: number; to: number; src: string; cut: Cut }[] = [
+type Pan = { kind: "photo"; src: string; x0: number; x1: number } | { kind: "photo9"; src: string };
+const SHOTS: { from: number; to: number; src: string; cut: Cut; photo?: Pan }[] = [
   { from: 0, to: b(9), src: M + "c1.mp4", cut: "fade" }, // şafak, tabela
-  { from: b(9), to: b(15), src: M + "c2.mp4", cut: "leak" }, // saf
-  { from: b(15), to: b(21), src: M + "c3.mp4", cut: "whip" },
-  { from: b(21), to: b(28), src: M + "c4.mp4", cut: "punch" }, // çorba
-  { from: b(28), to: b(37), src: M + "c5.mp4", cut: "whip" }, // çıkış
+  { from: b(9), to: b(12), src: "", cut: "leak", photo: { kind: "photo9", src: M + "f6217.jpg" } }, // camiye giriş
+  { from: b(12), to: b(15), src: "", cut: "punch", photo: { kind: "photo", src: M + "f6215.jpg", x0: 560, x1: 1020 } }, // bekleyiş, mihrap
+  { from: b(15), to: b(21), src: M + "c2.mp4", cut: "whip" }, // saf
+  { from: b(21), to: b(24), src: "", cut: "punch", photo: { kind: "photo", src: M + "f6216.jpg", x0: 1500, x1: 1000 } }, // saf fotoğrafı
+  { from: b(24), to: b(30), src: M + "c3.mp4", cut: "whip" },
+  { from: b(30), to: b(37), src: M + "c4.mp4", cut: "punch" }, // çorba
+  { from: b(37), to: b(46), src: M + "c5.mp4", cut: "whip" }, // çıkış
 ];
 /** Gencin konuşması: efektsiz, tam ekran, sesin tamamı (11.8 sn) */
-const VOICE_AT = b(37);
-const CLOSE_AT = b(58);
+const VOICE_AT = b(46);
+const CLOSE_AT = b(67);
 const CUTS: { at: number; type: Cut }[] = [...SHOTS.slice(1).map((s) => ({ at: s.from, type: s.cut })), { at: CLOSE_AT, type: "punch" }];
 
 const cutFx = (frame: number) => {
@@ -71,6 +75,25 @@ const Clip: React.FC<{ src: string; len: number; zoom?: [number, number] }> = ({
   return (
     <AbsoluteFill style={{ transform: `scale(${kb})` }}>
       <OffthreadVideo src={staticFile(src)} muted style={{ width: "100%", height: "100%" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Fotoğraf: yatay olan yükseklik 1920'de yatay kaydırılır, dikey olan yavaşça yaklaşır */
+const PhotoShot: React.FC<{ p: Pan; len: number }> = ({ p, len }) => {
+  const frame = useCurrentFrame();
+  const t = interpolate(frame, [0, len], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  if (p.kind === "photo9") {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Img src={staticFile(p.src)} style={{ position: "absolute", left: -108, top: -192, width: 1296, height: 2304, transform: `scale(${1.0 + 0.08 * t})` }} />
+      </AbsoluteFill>
+    );
+  }
+  const x = p.x0 + (p.x1 - p.x0) * t;
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Img src={staticFile(p.src)} style={{ position: "absolute", left: -x, top: 0, width: 3413, height: 1920, transform: `scale(${1.02 + 0.03 * t})` }} />
     </AbsoluteFill>
   );
 };
@@ -152,7 +175,7 @@ export const Hatira19: React.FC = () => {
       >
         {SHOTS.map((s, i) => (
           <Sequence key={i} from={s.from} durationInFrames={s.to - s.from} layout="none">
-            <Clip src={s.src} len={s.to - s.from} zoom={i === 0 ? [1.12, 1.0] : [1.0, 1.06]} />
+            {s.photo ? <PhotoShot p={s.photo} len={s.to - s.from} /> : <Clip src={s.src} len={s.to - s.from} zoom={i === 0 ? [1.12, 1.0] : [1.0, 1.06]} />}
           </Sequence>
         ))}
         <Sequence from={VOICE_AT} durationInFrames={CLOSE_AT - VOICE_AT} layout="none">
