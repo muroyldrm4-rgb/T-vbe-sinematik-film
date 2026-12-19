@@ -49,6 +49,6 @@ PY
 
 # Müzik: "İbrahim Gibi" kaydı, en baştan (ilk 0.35 sn sessizlik atlanır). 107 BPM, güçlü vuruş 0.841 sn
 ffmpeg -y -v error -ss 0.35 -t 42 -i public/media/etkinlik4/ham.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 public/media/etkinlik4/muzik.wav
-# Gencin sesi: konuşmanın tamamı (0–11.87 sn)
-ffmpeg -y -v error -t 11.87 -i "$SRC/v6188.mp4" -vn -af "highpass=f=100,lowpass=f=9000,afftdn=nf=-28,loudnorm=I=-15:TP=-1.5:LRA=7,afade=t=out:st=11.45:d=0.4" -ar 48000 -ac 2 public/media/etkinlik4/ses.wav
+# Gencin sesi: konuşmanın tamamı (0–11.87 sn), hiçbir işlem yapılmadan (ham ses)
+ffmpeg -y -v error -t 11.87 -i "$SRC/v6188.mp4" -vn -c:a pcm_s16le -ar 48000 public/media/etkinlik4/ses.wav
 echo bitti
