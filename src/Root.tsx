@@ -68,6 +68,8 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* 19 Aralık hatırası — ağır çekim, gencin sesi, 40 sn */}
       <Composition id="Hatira19" component={Hatira19} durationInFrames={HATIRA19_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      {/* 19 Aralık kapağı */}
+      <Composition id="Hatira19Kapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{ bg: "media/etkinlik4/hazir/kapak_bg.jpg", grup: "media/etkinlik4/hazir/kapak_grup.jpg" }} />
       {/* Hatıra Reels kapağı (tek kare) */}
       <Composition id="HatiraKapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     </Folder>

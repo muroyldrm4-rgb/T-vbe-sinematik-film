@@ -10,12 +10,12 @@ const M = "media/etkinlik3/hazir/";
  * Hatıra Reels kapağı (1080x1920). Önemli öğeler Instagram profil ızgarasının
  * gösterdiği orta 3:4 alanda (y ≈ 240–1680) tutulur.
  */
-export const HatiraKapak: React.FC = () => {
+export const HatiraKapak: React.FC<{ bg?: string; grup?: string }> = ({ bg = M + "f6016.jpg", grup = M + "grup6003.jpg" }) => {
   const halo = "0 0 30px rgba(0,0,0,0.9), 0 4px 12px rgba(0,0,0,0.9)";
   return (
     <AbsoluteFill style={{ backgroundColor: "#05060c", fontFamily: FONT_FAMILY }}>
       {/* Arka plan: caminin içi (mihrap ve avize) */}
-      <Img src={staticFile(M + "f6016.jpg")} style={{ position: "absolute", left: -108, top: -192, width: 1296, height: 2304, filter: "blur(3px) brightness(0.55) saturate(1.1)" }} />
+      <Img src={staticFile(bg)} style={{ position: "absolute", left: -108, top: -192, width: 1296, height: 2304, filter: "blur(3px) brightness(0.55) saturate(1.1)" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,14,0.75) 0%, rgba(5,6,14,0.35) 30%, rgba(5,6,14,0.35) 60%, rgba(5,6,14,0.9) 100%)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 35% at 50% 52%, rgba(255,180,90,0.3), transparent 70%)" }} />
 
@@ -57,7 +57,7 @@ export const HatiraKapak: React.FC = () => {
           boxShadow: `0 0 0 8px #fff, 0 0 0 11px ${GOLD}, 0 40px 90px rgba(0,0,0,0.8)`,
         }}
       >
-        <Img src={staticFile(M + "grup6003.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Img src={staticFile(grup)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </div>
 
       {/* Alt bilgi */}
