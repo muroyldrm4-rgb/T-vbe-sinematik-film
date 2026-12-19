@@ -11,6 +11,7 @@ import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
 import { HatiraKapak } from "./etkinlik3/HatiraKapak";
 import { AfisCumartesi } from "./afis/AfisCumartesi";
 import { HATIRA19_DURATION, Hatira19 } from "./etkinlik4/Hatira19";
+import { SafakKapak } from "./etkinlik4/SafakKapak";
 
 /**
  * Tövbe – Dönmek İçin Geç Değil
@@ -68,6 +69,8 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* 19 Aralık hatırası — ağır çekim, gencin sesi, 40 sn */}
       <Composition id="Hatira19" component={Hatira19} durationInFrames={HATIRA19_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      {/* 19 Aralık kapağı (şafak, tam ekran) */}
+      <Composition id="Hatira19SafakKapak" component={SafakKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       {/* 19 Aralık kapağı */}
       <Composition id="Hatira19Kapak" component={HatiraKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} defaultProps={{ bg: "media/etkinlik4/hazir/kapak_bg.jpg", grup: "media/etkinlik4/hazir/kapak_grup.jpg" }} />
       {/* Hatıra Reels kapağı (tek kare) */}
