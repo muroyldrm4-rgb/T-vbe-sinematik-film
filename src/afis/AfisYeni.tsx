@@ -23,9 +23,9 @@ export type YeniAfisProps = {
   anim?: boolean;
 };
 
-const SHADOW = "0 4px 18px rgba(4,10,28,0.6)";
+export const SHADOW = "0 4px 18px rgba(4,10,28,0.6)";
 
-const Baslik: React.FC<{ top?: number }> = ({ top = 56 }) => (
+export const Baslik: React.FC<{ top?: number }> = ({ top = 56 }) => (
   <div style={{ position: "absolute", left: 64, top, display: "flex", alignItems: "flex-end", gap: 14 }}>
     <Minare h={92} />
     <div>
@@ -36,7 +36,7 @@ const Baslik: React.FC<{ top?: number }> = ({ top = 56 }) => (
   </div>
 );
 
-const LogoRozet: React.FC<{ koyu?: boolean; top?: number }> = ({ koyu, top = 52 }) => (
+export const LogoRozet: React.FC<{ koyu?: boolean; top?: number }> = ({ koyu, top = 52 }) => (
   <div
     style={{
       position: "absolute",
@@ -89,7 +89,7 @@ const IkramRozet: React.FC<{ ikram: string }> = ({ ikram }) => (
   </div>
 );
 
-const Foto: React.FC<{ src: string; pos?: string; style?: React.CSSProperties }> = ({ src, pos = "center", style }) => (
+export const Foto: React.FC<{ src: string; pos?: string; style?: React.CSSProperties }> = ({ src, pos = "center", style }) => (
   <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, display: "block", ...style }} />
 );
 
@@ -410,14 +410,14 @@ export const AfisBilet: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, c
 };
 
 /* ─────────────────────────── F) TELEFON BİLDİRİMİ ─────────────────────────── */
-const AlarmIkon: React.FC = () => (
+export const AlarmIkon: React.FC = () => (
   <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round">
     <circle cx="12" cy="13" r="7.5" />
     <path d="M12 9v4l2.6 2" />
     <path d="M4 5.5L6.8 3M20 5.5L17.2 3" />
   </svg>
 );
-const KisilerIkon: React.FC = () => (
+export const KisilerIkon: React.FC = () => (
   <svg width={36} height={36} viewBox="0 0 24 24" fill="#fff">
     <circle cx="9" cy="8" r="3.4" />
     <path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" />
