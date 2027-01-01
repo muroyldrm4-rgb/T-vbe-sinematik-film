@@ -87,6 +87,23 @@ export const RemotionRoot: React.FC = () => {
         height={1350}
         defaultProps={{ gun: "19", ay: "ARALIK", haftaGunu: "CUMARTESİ", saat: "06.00", cami: "ŞEHİTLER CAMİİ", ikram: "ÇORBA İKRAMI" }}
       />
+      <Composition
+        id="Afis-2Ocak"
+        component={AfisCumartesi}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={1080}
+        height={1350}
+        defaultProps={{
+          gun: "2",
+          ay: "OCAK",
+          haftaGunu: "CUMARTESİ",
+          saat: "06.00",
+          cami: "ŞEHİTLER CAMİİ",
+          ikram: "ÇORBA İKRAMI",
+          kolaj: ["media/afis/k_mihrap.jpg", "media/afis/k_grup.jpg", "media/afis/k_oturan.jpg"],
+        }}
+      />
     </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}

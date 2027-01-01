@@ -36,7 +36,38 @@ const NAVY_DEEP = "#0A1A3C";
 const BLUE = "#1E4A99";
 const RED = "#E41E24";
 
-export type AfisProps = { gun: string; ay: string; haftaGunu: string; saat: string; cami: string; ikram: string };
+export type AfisProps = {
+  gun: string;
+  ay: string;
+  haftaGunu: string;
+  saat: string;
+  cami: string;
+  ikram: string;
+  /** Verilirse tek foto yerine kolaj: [solda büyük, sağ üst, sağ alt] */
+  kolaj?: [string, string, string];
+};
+
+/** Kolaj: solda büyük dikey foto, sağda üst üste iki yatay foto; ince altın çizgilerle ayrılır. */
+const Kolaj: React.FC<{ fotolar: [string, string, string] }> = ({ fotolar }) => {
+  const TOP = 488;
+  const H = 572;
+  const LW = 560;
+  const G = 6;
+  const tile = (src: string, st: React.CSSProperties) => (
+    <div style={{ position: "absolute", overflow: "hidden", ...st }}>
+      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </div>
+  );
+  return (
+    <div style={{ position: "absolute", left: 0, top: TOP, width: 1080, height: H, background: GOLD }}>
+      {tile(fotolar[0], { left: 0, top: 0, width: LW, height: H })}
+      {tile(fotolar[1], { left: LW + G, top: 0, right: 0, height: (H - G) / 2 })}
+      {tile(fotolar[2], { left: LW + G, bottom: 0, right: 0, height: (H - G) / 2 })}
+      <div style={{ position: "absolute", left: 0, right: 0, top: -2, height: 3, background: `linear-gradient(90deg, transparent, ${GOLD} 20%, ${GOLD} 80%, transparent)` }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(10,26,60,0.35) 0%, rgba(10,26,60,0) 18%, rgba(10,26,60,0) 78%, rgba(10,26,60,0.55) 100%)` }} />
+    </div>
+  );
+};
 
 const Minare: React.FC<{ h: number }> = ({ h }) => (
   <svg width={h * 0.32} height={h} viewBox="0 0 16 50" fill={GOLD}>
@@ -50,10 +81,14 @@ const Minare: React.FC<{ h: number }> = ({ h }) => (
   </svg>
 );
 
-export const AfisCumartesi: React.FC<AfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram }) => {
+export const AfisCumartesi: React.FC<AfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, kolaj }) => {
   const shadow = "0 4px 18px rgba(4,10,28,0.55)";
   return (
     <AbsoluteFill style={{ fontFamily: UNI, background: `linear-gradient(180deg, ${NAVY} 0%, ${NAVY_DEEP} 100%)`, color: "#fff" }}>
+      {kolaj ? (
+        <Kolaj fotolar={kolaj} />
+      ) : (
+        <>
       {/* Fotoğraf: mihraplı geniş cami */}
       <div style={{ position: "absolute", left: 0, top: 420, width: 1080, height: 720 }}>
         <Img src={staticFile("media/afis/cami.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -65,6 +100,8 @@ export const AfisCumartesi: React.FC<AfisProps> = ({ gun, ay, haftaGunu, saat, c
           }}
         />
       </div>
+        </>
+      )}
       {/* hafif doku: üstte mavi ışıma */}
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 30% at 85% 0%, rgba(30,74,153,0.55), transparent 70%)` }} />
 
