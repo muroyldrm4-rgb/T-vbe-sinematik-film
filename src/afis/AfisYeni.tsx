@@ -425,8 +425,8 @@ const KisilerIkon: React.FC = () => (
 );
 
 export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, fotolar, alarm = "06:00" }) => {
-  const PX = 470;
-  const PY = 318;
+  const PX = 250;
+  const PY = 292;
   const PW = 580;
   const PH = 968;
   const gunAdi = haftaGunu.charAt(0) + haftaGunu.slice(1).toLocaleLowerCase("tr");
@@ -463,6 +463,14 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
     </div>
   );
 
+  const yaylar = (sag: boolean) => (
+    <svg width={200} height={300} viewBox="0 0 200 300" style={{ position: "absolute", top: PY + 300, left: sag ? PX + PW + 14 : PX - 214, transform: sag ? undefined : "scaleX(-1)" }}>
+      {[40, 80, 120].map((r, k) => (
+        <path key={r} d={`M20 ${150 - r} A ${r} ${r} 0 0 1 20 ${150 + r}`} fill="none" stroke={GOLD} strokeWidth={7 - k * 1.5} strokeLinecap="round" opacity={0.9 - k * 0.25} />
+      ))}
+    </svg>
+  );
+
   return (
     <AbsoluteFill
       style={{
@@ -481,32 +489,8 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
       </div>
 
 
-      {/* sol sütun: bilgiler */}
-      <div style={{ position: "absolute", left: 64, top: 392, width: 440 }}>
-        <div style={{ fontWeight: 600, fontSize: 24, letterSpacing: 8, color: GOLD }}>TARİH</div>
-        <div style={{ display: "flex", alignItems: "center", marginTop: 10 }}>
-          <div style={{ fontWeight: 900, fontSize: 150, lineHeight: 0.8, color: GOLD }}>{gun}</div>
-          <div style={{ marginLeft: 20 }}>
-            <div style={{ fontWeight: 900, fontSize: 62, lineHeight: 1 }}>{ay}</div>
-            <div style={{ fontWeight: 600, fontSize: 28, letterSpacing: 5, marginTop: 6 }}>{haftaGunu}</div>
-          </div>
-        </div>
-        <div style={{ height: 3, width: 300, margin: "46px 0", background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
-        <div style={{ fontWeight: 600, fontSize: 24, letterSpacing: 8, color: GOLD }}>SABAH NAMAZI</div>
-        <div style={{ fontWeight: 900, fontSize: 128, lineHeight: 0.95, marginTop: 8 }}>{saat}</div>
-        <div style={{ height: 3, width: 300, margin: "46px 0", background: `linear-gradient(90deg, ${GOLD}, transparent)` }} />
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <Konum size={44} />
-          <div style={{ fontWeight: 900, fontSize: 56, lineHeight: 1 }}>
-            {cami.split(" ").map((w, i) => (
-              <div key={i}>{w}</div>
-            ))}
-          </div>
-        </div>
-        <div style={{ marginTop: 40, display: "inline-flex" }}>
-          <IkramRozet ikram={ikram} />
-        </div>
-      </div>
+      {yaylar(false)}
+      {yaylar(true)}
 
       {/* telefon */}
       <div
@@ -520,8 +504,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
           background: "linear-gradient(145deg, #3A4152, #12151D 40%, #2A2F3B)",
           padding: 14,
           boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.12)",
-          transform: "scale(0.9) rotate(3deg)",
-          transformOrigin: "50% 0%",
+          transform: "rotate(-3deg)",
         }}
       >
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 72, overflow: "hidden", background: "#000" }}>
@@ -543,7 +526,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
           </div>
 
           {/* bildirimler */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 336 }}>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 54 }}>
             {bildirim(<AlarmIkon />, "#F2994A", "ALARM", "şimdi", "Sabah namazı vakti!", <>Kalk yiğidim, namaz {saat}'da.</>)}
             {bildirim(
               <Minare h={46} />,
@@ -552,7 +535,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
               "1 dk önce",
               `${camiAdi}'nde buluşuyoruz`,
               <>
-                Sabah namazında seni bekliyoruz.
+                {gun} {ayAdi} {gunAdi} · {saat} sabah namazı.
                 <br />
                 <span style={{ color: RED, fontWeight: 700 }}>{ikramMetni} var!</span>
               </>,
@@ -564,14 +547,6 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
               "2 dk önce",
               "Seni bekliyoruz!",
               <>Arkadaşını da getir.</>,
-              <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                <div style={{ flex: 1, height: 104, borderRadius: 14, overflow: "hidden" }}>
-                  <Foto src={fotolar[1]} pos="50% 75%" />
-                </div>
-                <div style={{ flex: 1, height: 104, borderRadius: 14, overflow: "hidden" }}>
-                  <Foto src={fotolar[2]} pos="50% 42%" />
-                </div>
-              </div>,
             )}
           </div>
 
