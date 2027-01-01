@@ -167,7 +167,7 @@ export const RemotionRoot: React.FC = () => {
           gun: "2",
           ay: "OCAK",
           haftaGunu: "CUMARTESİ",
-          saat: "06.00",
+          saat: "06.19",
           cami: "ŞEHİTLER CAMİİ",
           ikram: "ÇORBA İKRAMI",
           fotolar: ["media/afis/o_mihrap.jpg", "media/afis/o_grup.jpg", "media/afis/o_oturan.jpg"] as [string, string, string],
