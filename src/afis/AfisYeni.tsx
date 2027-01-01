@@ -518,11 +518,11 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
           <div style={{ position: "absolute", left: "50%", top: 20, width: 160, height: 44, marginLeft: -80, borderRadius: 24, background: "#000" }} />
 
           {/* tarih + saat */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 96, textAlign: "center", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 82, textAlign: "center", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
             <div style={{ fontWeight: 600, fontSize: 30, letterSpacing: 1 }}>
               {gunAdi}, {gun} {ayAdi}
             </div>
-            <div style={{ fontWeight: 700, fontSize: 168, lineHeight: 1, letterSpacing: -2, marginTop: 2 }}>{alarm}</div>
+            <div style={{ fontWeight: 700, fontSize: 150, lineHeight: 1, letterSpacing: -2, marginTop: 2 }}>{alarm}</div>
           </div>
 
           {/* bildirimler */}
@@ -547,6 +547,9 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
               "2 dk önce",
               "Seni bekliyoruz!",
               <>Arkadaşını da getir.</>,
+              <div style={{ height: 138, borderRadius: 14, overflow: "hidden", marginTop: 10 }}>
+                <Foto src={fotolar[0]} pos="50% 58%" />
+              </div>,
             )}
           </div>
 
