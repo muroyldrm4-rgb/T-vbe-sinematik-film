@@ -6,7 +6,7 @@ import { AbsoluteFill, Img, continueRender, delayRender, staticFile } from "remo
  * Font: Uni Sans (kullanıcının verdiği). Renkler iki amblemden:
  * altın #C6A660 (Davet ve Kardeşlik Vakfı), lacivert/mavi #1E4A99 ve kırmızı #E41E24 (Kalem Vakfı), beyaz.
  */
-const UNI = "UniSans";
+export const UNI = "UniSans";
 let started = false;
 const ensureUniSans = () => {
   if (started || typeof document === "undefined") return;
@@ -29,12 +29,12 @@ const ensureUniSans = () => {
 };
 ensureUniSans();
 
-const GOLD = "#C6A660";
-const GOLD_HI = "#E3CB8E";
-const NAVY = "#0F2550";
-const NAVY_DEEP = "#0A1A3C";
-const BLUE = "#1E4A99";
-const RED = "#E41E24";
+export const GOLD = "#C6A660";
+export const GOLD_HI = "#E3CB8E";
+export const NAVY = "#0F2550";
+export const NAVY_DEEP = "#0A1A3C";
+export const BLUE = "#1E4A99";
+export const RED = "#E41E24";
 
 export type AfisProps = {
   gun: string;
@@ -69,7 +69,7 @@ const Kolaj: React.FC<{ fotolar: [string, string, string] }> = ({ fotolar }) => 
   );
 };
 
-const Minare: React.FC<{ h: number }> = ({ h }) => (
+export const Minare: React.FC<{ h: number }> = ({ h }) => (
   <svg width={h * 0.32} height={h} viewBox="0 0 16 50" fill={GOLD}>
     <path d="M8 0c1.6 1.2 2.2 2.6 1.4 4.2A2.6 2.6 0 0 1 8 2.4a2.6 2.6 0 0 1-1.4 1.8C5.8 2.6 6.4 1.2 8 0z" />
     <path d="M7.4 6h1.2v3H7.4z" />
