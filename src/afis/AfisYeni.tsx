@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BLUE, GOLD, GOLD_HI, Minare, NAVY, NAVY_DEEP, RED, UNI } from "./AfisCumartesi";
 
 /**
@@ -19,6 +19,8 @@ export type YeniAfisProps = {
   fotolar: [string, string, string];
   /** Telefon kilit ekranındaki alarm saati (yalnız F) */
   alarm?: string;
+  /** F: animasyonlu sürüm (15 sn, alarm + bildirim sesleri) */
+  anim?: boolean;
 };
 
 const SHADOW = "0 4px 18px rgba(4,10,28,0.6)";
@@ -424,8 +426,24 @@ const KisilerIkon: React.FC = () => (
   </svg>
 );
 
-export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, fotolar, alarm = "06:00" }) => {
-  const { height } = useVideoConfig();
+export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, fotolar, alarm = "06:00", anim = false }) => {
+  const { height, fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  // Zamanlama (kare, 30 fps) — ses dosyasıyla aynı: alarm 3,0 sn; bildirimler 5,5 / 8,0 sn; kapanış 10 sn
+  const T = { telefon: 0, baslik: 10, uyan: 40, saat: 75, alarm: 90, alarmBitis: 228, fecrin: 165, kardes: 240, kapanis: 300 };
+  const sp = (at: number, damping = 14) => (anim ? spring({ frame: frame - at, fps, config: { damping, mass: 0.8 } }) : 1);
+  const lin = (at: number, dur: number) => (anim ? interpolate(frame, [at, at + dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 1);
+  const alarmAktif = anim && frame >= T.alarm && frame < T.alarmBitis;
+  const sallan = alarmAktif ? Math.sin((frame - T.alarm) * 2.4) * 1.3 * (Math.floor((frame - T.alarm) / 11) % 2 === 0 ? 1 : 0.25) : 0;
+  const yayOp = anim ? (alarmAktif ? 0.55 + 0.45 * Math.sin((frame - T.alarm) * 0.5) : 0) : 1;
+  const saatMetni = anim && frame < T.saat ? "05:59" : alarm;
+  const telefonY = (1 - sp(T.telefon, 16)) * 1500;
+  const ekranKarartma = 1 - lin(T.uyan, 18);
+  const zoom = anim ? interpolate(frame, [0, 450], [1.0, 1.08]) : 1;
+  const giris = (at: number) => {
+    const v = sp(at, 13);
+    return { opacity: Math.min(1, v * 1.4), transform: `translateY(${(1 - v) * -60}px) scale(${0.92 + 0.08 * v})` };
+  };
   const story = height > 1500; // 1080x1920 Story
   const SC = story ? 1.14 : 1;
   const UST = story ? 150 : 0;
@@ -483,18 +501,23 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
         background: `radial-gradient(ellipse 70% 55% at 50% 58%, #1E4A99 0%, ${NAVY} 55%, ${NAVY_DEEP} 100%)`,
       }}
     >
-      <Baslik top={56 + UST} />
-      <LogoRozet top={52 + UST} />
+      {anim && <Audio src={staticFile("media/afis/bildirim_ses.wav")} />}
+      <div style={{ opacity: lin(T.baslik, 20) }}>
+        <Baslik top={56 + UST} />
+        <LogoRozet top={52 + UST} />
+      </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 372 : 192, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 372 : 192, textAlign: "center", opacity: lin(T.baslik + 8, 20), transform: `translateY(${(1 - lin(T.baslik + 8, 20)) * 30}px)` }}>
         <div style={{ fontWeight: 900, fontSize: 74, lineHeight: 1, textShadow: SHADOW }}>
           <span style={{ color: GOLD }}>HAYDİ, </span>SABAH NAMAZINA!
         </div>
       </div>
 
 
-      {yaylar(false)}
-      {yaylar(true)}
+      <div style={{ opacity: yayOp }}>
+        {yaylar(false)}
+        {yaylar(true)}
+      </div>
 
       {/* telefon */}
       <div
@@ -508,32 +531,35 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
           background: "linear-gradient(145deg, #3A4152, #12151D 40%, #2A2F3B)",
           padding: 14,
           boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.12)",
-          transform: `scale(${SC}) rotate(-3deg)`,
+          transform: `translateY(${telefonY}px) scale(${SC}) rotate(${-3 + sallan}deg)`,
           transformOrigin: "50% 0%",
         }}
       >
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 72, overflow: "hidden", background: "#000" }}>
           {/* duvar kâğıdı */}
-          <AbsoluteFill>
+          <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
             <Foto src={fotolar[0]} pos="50% 40%" />
           </AbsoluteFill>
           <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,16,40,0.55) 0%, rgba(8,16,40,0.25) 30%, rgba(8,16,40,0.55) 60%, rgba(8,16,40,0.85) 100%)" }} />
+
+          {/* ekran uyanmadan önce karanlık */}
+          <AbsoluteFill style={{ background: "#000", opacity: ekranKarartma }} />
 
           {/* dinamik ada */}
           <div style={{ position: "absolute", left: "50%", top: 20, width: 160, height: 44, marginLeft: -80, borderRadius: 24, background: "#000" }} />
 
           {/* tarih + saat */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 82, textAlign: "center", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 82, textAlign: "center", opacity: 1 - ekranKarartma, textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
             <div style={{ fontWeight: 600, fontSize: 30, letterSpacing: 1 }}>
               {gunAdi}, {gun} {ayAdi}
             </div>
-            <div style={{ fontWeight: 700, fontSize: 150, lineHeight: 1, letterSpacing: -2, marginTop: 2 }}>{alarm}</div>
+            <div style={{ fontWeight: 700, fontSize: 150, lineHeight: 1, letterSpacing: -2, marginTop: 2 }}>{saatMetni}</div>
           </div>
 
           {/* bildirimler */}
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 54 }}>
-            {bildirim(<AlarmIkon />, "#F2994A", "ALARM", "şimdi", "Sabah namazı vakti!", <>Kalk yiğidim, namaz {saat}'da.</>)}
-            {bildirim(
+            <div style={giris(T.alarm)}>{bildirim(<AlarmIkon />, "#F2994A", "ALARM", "şimdi", "Sabah namazı vakti!", <>Kalk yiğidim, namaz {saat}'da.</>)}</div>
+            <div style={giris(T.fecrin)}>{bildirim(
               <Minare h={46} />,
               NAVY,
               "FECRİN YİĞİTLERİ",
@@ -544,8 +570,8 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
                 <br />
                 <span style={{ color: RED, fontWeight: 700 }}>{ikramMetni} var!</span>
               </>,
-            )}
-            {bildirim(
+            )}</div>
+            <div style={giris(T.kardes)}>{bildirim(
               <KisilerIkon />,
               BLUE,
               "KARDEŞLERİN",
@@ -555,7 +581,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
               <div style={{ height: 138, borderRadius: 14, overflow: "hidden", marginTop: 10 }}>
                 <Foto src={fotolar[0]} pos="50% 58%" />
               </div>,
-            )}
+            )}</div>
           </div>
 
           {/* alt çubuk */}
@@ -563,7 +589,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 1640 : 1276, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 1640 : 1276, textAlign: "center", opacity: lin(T.kapanis, 18), transform: `translateY(${(1 - sp(T.kapanis, 12)) * 40}px)` }}>
         <div style={{ fontWeight: 700, fontSize: 40, textShadow: SHADOW }}>
           Alarmını kur, <span style={{ color: GOLD }}>kardeşini de uyandır!</span>
         </div>

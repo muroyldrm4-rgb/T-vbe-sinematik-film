@@ -190,6 +190,24 @@ export const RemotionRoot: React.FC = () => {
           fotolar: ["media/afis/o_mihrap.jpg", "media/afis/o_grup.jpg", "media/afis/o_oturan.jpg"] as [string, string, string],
         }}
       />
+      <Composition
+        id="Afis-2Ocak-F-Animasyon"
+        component={AfisBildirim}
+        durationInFrames={450}
+        fps={VIDEO.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          gun: "2",
+          ay: "OCAK",
+          haftaGunu: "CUMARTESİ",
+          saat: "06.19",
+          cami: "ŞEHİTLER CAMİİ",
+          ikram: "ÇORBA İKRAMI",
+          fotolar: ["media/afis/o_mihrap.jpg", "media/afis/o_grup.jpg", "media/afis/o_oturan.jpg"] as [string, string, string],
+          anim: true,
+        }}
+      />
     </Folder>
     <Folder name="Tovbe">
       {/* Önizleme: eksik medya uyarısı kadrajda görünür */}
