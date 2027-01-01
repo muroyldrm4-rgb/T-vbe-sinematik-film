@@ -10,7 +10,7 @@ import { DAVET2_DURATION, DavetReels2 } from "./davet2/DavetReels2";
 import { HATIRA_DURATION, HatiraReels } from "./etkinlik3/HatiraReels";
 import { HatiraKapak } from "./etkinlik3/HatiraKapak";
 import { AfisCumartesi } from "./afis/AfisCumartesi";
-import { AfisBilet, AfisSafak, AfisTamFoto } from "./afis/AfisYeni";
+import { AfisBildirim, AfisBilet, AfisSafak, AfisTamFoto } from "./afis/AfisYeni";
 import { HATIRA19_DURATION, Hatira19 } from "./etkinlik4/Hatira19";
 import { SafakKapak } from "./etkinlik4/SafakKapak";
 
@@ -142,6 +142,23 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Afis-2Ocak-C-Bilet"
         component={AfisBilet}
+        durationInFrames={1}
+        fps={VIDEO.fps}
+        width={1080}
+        height={1350}
+        defaultProps={{
+          gun: "2",
+          ay: "OCAK",
+          haftaGunu: "CUMARTESİ",
+          saat: "06.00",
+          cami: "ŞEHİTLER CAMİİ",
+          ikram: "ÇORBA İKRAMI",
+          fotolar: ["media/afis/o_mihrap.jpg", "media/afis/o_grup.jpg", "media/afis/o_oturan.jpg"] as [string, string, string],
+        }}
+      />
+      <Composition
+        id="Afis-2Ocak-F-Bildirim"
+        component={AfisBildirim}
         durationInFrames={1}
         fps={VIDEO.fps}
         width={1080}

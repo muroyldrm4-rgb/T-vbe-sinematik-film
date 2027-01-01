@@ -404,3 +404,168 @@ export const AfisBilet: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, c
     </AbsoluteFill>
   );
 };
+
+/* ─────────────────────────── F) TELEFON BİLDİRİMİ ─────────────────────────── */
+const AlarmIkon: React.FC = () => (
+  <svg width={34} height={34} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round">
+    <circle cx="12" cy="13" r="7.5" />
+    <path d="M12 9v4l2.6 2" />
+    <path d="M4 5.5L6.8 3M20 5.5L17.2 3" />
+  </svg>
+);
+const KisilerIkon: React.FC = () => (
+  <svg width={36} height={36} viewBox="0 0 24 24" fill="#fff">
+    <circle cx="9" cy="8" r="3.4" />
+    <path d="M2.5 19c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" />
+    <circle cx="16.8" cy="9" r="2.7" opacity={0.8} />
+    <path d="M16.2 13.2c3.2 0 5.3 2.1 5.3 5.8h-4.6c0-2.3-.3-4.1-.7-5.8z" opacity={0.8} />
+  </svg>
+);
+
+export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, fotolar }) => {
+  const PX = 250;
+  const PY = 292;
+  const PW = 580;
+  const PH = 968;
+  const gunAdi = haftaGunu.charAt(0) + haftaGunu.slice(1).toLocaleLowerCase("tr");
+  const ayAdi = ay.charAt(0) + ay.slice(1).toLocaleLowerCase("tr");
+  const camiAdi = cami
+    .split(" ")
+    .map((w) => w.charAt(0) + w.slice(1).toLocaleLowerCase("tr"))
+    .join(" ");
+  const ikramMetni = ikram.charAt(0) + ikram.slice(1).toLocaleLowerCase("tr");
+
+  const bildirim = (ikon: React.ReactNode, ikonBg: string, uygulama: string, zaman: string, baslik: string, govde: React.ReactNode, ek?: React.ReactNode) => (
+    <div
+      style={{
+        margin: "0 18px 14px",
+        padding: "18px 20px",
+        borderRadius: 30,
+        background: "rgba(245,245,250,0.82)",
+        color: "#121826",
+        boxShadow: "0 6px 20px rgba(0,0,0,0.25)",
+        display: "flex",
+        gap: 16,
+      }}
+    >
+      <div style={{ width: 60, height: 60, flexShrink: 0, borderRadius: 15, background: ikonBg, display: "flex", alignItems: "center", justifyContent: "center" }}>{ikon}</div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, fontSize: 19, letterSpacing: 1.5, color: "#5B6273" }}>
+          <span>{uygulama}</span>
+          <span style={{ letterSpacing: 0 }}>{zaman}</span>
+        </div>
+        <div style={{ fontWeight: 900, fontSize: 27, lineHeight: 1.15, marginTop: 4 }}>{baslik}</div>
+        <div style={{ fontWeight: 600, fontSize: 22, lineHeight: 1.3, marginTop: 4, color: "#2A3142" }}>{govde}</div>
+        {ek}
+      </div>
+    </div>
+  );
+
+  // titreşim yayları
+  const yaylar = (sag: boolean) => (
+    <svg width={200} height={300} viewBox="0 0 200 300" style={{ position: "absolute", top: PY + 330, left: sag ? PX + PW + 14 : PX - 214, transform: sag ? undefined : "scaleX(-1)" }}>
+      {[40, 80, 120].map((r, i) => (
+        <path key={r} d={`M${20} ${150 - r} A ${r} ${r} 0 0 1 ${20} ${150 + r}`} fill="none" stroke={GOLD} strokeWidth={7 - i * 1.5} strokeLinecap="round" opacity={0.9 - i * 0.25} />
+      ))}
+    </svg>
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        fontFamily: UNI,
+        color: "#fff",
+        background: `radial-gradient(ellipse 70% 55% at 50% 58%, #1E4A99 0%, ${NAVY} 55%, ${NAVY_DEEP} 100%)`,
+      }}
+    >
+      <Baslik />
+      <LogoRozet />
+
+      <div style={{ position: "absolute", left: 0, right: 0, top: 192, textAlign: "center" }}>
+        <div style={{ fontWeight: 900, fontSize: 74, lineHeight: 1, textShadow: SHADOW }}>
+          <span style={{ color: GOLD }}>HAYDİ, </span>SABAH NAMAZINA!
+        </div>
+      </div>
+
+      {yaylar(false)}
+      {yaylar(true)}
+
+      {/* telefon */}
+      <div
+        style={{
+          position: "absolute",
+          left: PX,
+          top: PY,
+          width: PW,
+          height: PH,
+          borderRadius: 86,
+          background: "linear-gradient(145deg, #3A4152, #12151D 40%, #2A2F3B)",
+          padding: 14,
+          boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.12)",
+          transform: "rotate(-3deg)",
+        }}
+      >
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 72, overflow: "hidden", background: "#000" }}>
+          {/* duvar kâğıdı */}
+          <AbsoluteFill>
+            <Foto src={fotolar[0]} pos="50% 40%" />
+          </AbsoluteFill>
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,16,40,0.55) 0%, rgba(8,16,40,0.25) 30%, rgba(8,16,40,0.55) 60%, rgba(8,16,40,0.85) 100%)" }} />
+
+          {/* dinamik ada */}
+          <div style={{ position: "absolute", left: "50%", top: 20, width: 160, height: 44, marginLeft: -80, borderRadius: 24, background: "#000" }} />
+
+          {/* tarih + saat */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 96, textAlign: "center", textShadow: "0 2px 14px rgba(0,0,0,0.5)" }}>
+            <div style={{ fontWeight: 600, fontSize: 30, letterSpacing: 1 }}>
+              {gunAdi}, {gun} {ayAdi}
+            </div>
+            <div style={{ fontWeight: 700, fontSize: 168, lineHeight: 1, letterSpacing: -2, marginTop: 2 }}>05:30</div>
+          </div>
+
+          {/* bildirimler */}
+          <div style={{ position: "absolute", left: 0, right: 0, top: 336 }}>
+            {bildirim(<AlarmIkon />, "#F2994A", "ALARM", "şimdi", "Sabah namazı vakti!", <>Kalk yiğidim, namaz {saat}'da.</>)}
+            {bildirim(
+              <Minare h={46} />,
+              NAVY,
+              "FECRİN YİĞİTLERİ",
+              "1 dk önce",
+              `${camiAdi}'nde buluşuyoruz`,
+              <>
+                {gun} {ayAdi} {gunAdi} · {saat} sabah namazı.{" "}
+                <span style={{ color: RED, fontWeight: 700 }}>{ikramMetni} var!</span>
+              </>,
+            )}
+            {bildirim(
+              <KisilerIkon />,
+              BLUE,
+              "KARDEŞLERİN",
+              "2 dk önce",
+              "Seni bekliyoruz!",
+              <>Arkadaşını da getir.</>,
+              <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+                <div style={{ flex: 1, height: 104, borderRadius: 14, overflow: "hidden" }}>
+                  <Foto src={fotolar[1]} pos="50% 75%" />
+                </div>
+                <div style={{ flex: 1, height: 104, borderRadius: 14, overflow: "hidden" }}>
+                  <Foto src={fotolar[2]} pos="50% 42%" />
+                </div>
+              </div>,
+            )}
+          </div>
+
+          {/* alt çubuk */}
+          <div style={{ position: "absolute", left: "50%", bottom: 18, width: 180, height: 8, marginLeft: -90, borderRadius: 4, background: "#fff", opacity: 0.9 }} />
+        </div>
+      </div>
+
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1276, textAlign: "center" }}>
+        <div style={{ fontWeight: 700, fontSize: 40, textShadow: SHADOW }}>
+          Alarmını kur, <span style={{ color: GOLD }}>kardeşini de uyandır!</span>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 8, background: `linear-gradient(90deg, ${BLUE}, ${GOLD}, ${BLUE})` }} />
+    </AbsoluteFill>
+  );
+};
