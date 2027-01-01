@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, staticFile, useVideoConfig } from "remotion";
 import { BLUE, GOLD, GOLD_HI, Minare, NAVY, NAVY_DEEP, RED, UNI } from "./AfisCumartesi";
 
 /**
@@ -23,8 +23,8 @@ export type YeniAfisProps = {
 
 const SHADOW = "0 4px 18px rgba(4,10,28,0.6)";
 
-const Baslik: React.FC = () => (
-  <div style={{ position: "absolute", left: 64, top: 56, display: "flex", alignItems: "flex-end", gap: 14 }}>
+const Baslik: React.FC<{ top?: number }> = ({ top = 56 }) => (
+  <div style={{ position: "absolute", left: 64, top, display: "flex", alignItems: "flex-end", gap: 14 }}>
     <Minare h={92} />
     <div>
       <div style={{ fontWeight: 900, fontSize: 50, lineHeight: 0.95, letterSpacing: 1, color: "#fff" }}>FECRİN</div>
@@ -34,12 +34,12 @@ const Baslik: React.FC = () => (
   </div>
 );
 
-const LogoRozet: React.FC<{ koyu?: boolean }> = ({ koyu }) => (
+const LogoRozet: React.FC<{ koyu?: boolean; top?: number }> = ({ koyu, top = 52 }) => (
   <div
     style={{
       position: "absolute",
       right: 56,
-      top: 52,
+      top,
       height: 104,
       padding: "0 26px",
       display: "flex",
@@ -425,8 +425,12 @@ const KisilerIkon: React.FC = () => (
 );
 
 export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat, cami, ikram, fotolar, alarm = "06:00" }) => {
+  const { height } = useVideoConfig();
+  const story = height > 1500; // 1080x1920 Story
+  const SC = story ? 1.14 : 1;
+  const UST = story ? 150 : 0;
   const PX = 250;
-  const PY = 292;
+  const PY = story ? 500 : 292;
   const PW = 580;
   const PH = 968;
   const gunAdi = haftaGunu.charAt(0) + haftaGunu.slice(1).toLocaleLowerCase("tr");
@@ -464,7 +468,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
   );
 
   const yaylar = (sag: boolean) => (
-    <svg width={200} height={300} viewBox="0 0 200 300" style={{ position: "absolute", top: PY + 300, left: sag ? PX + PW + 14 : PX - 214, transform: sag ? undefined : "scaleX(-1)" }}>
+    <svg width={200} height={300} viewBox="0 0 200 300" style={{ position: "absolute", top: PY + 300 * SC, left: sag ? PX + PW + ((SC - 1) * PW) / 2 + 14 : PX - ((SC - 1) * PW) / 2 - 214, transform: sag ? undefined : "scaleX(-1)" }}>
       {[40, 80, 120].map((r, k) => (
         <path key={r} d={`M20 ${150 - r} A ${r} ${r} 0 0 1 20 ${150 + r}`} fill="none" stroke={GOLD} strokeWidth={7 - k * 1.5} strokeLinecap="round" opacity={0.9 - k * 0.25} />
       ))}
@@ -479,10 +483,10 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
         background: `radial-gradient(ellipse 70% 55% at 50% 58%, #1E4A99 0%, ${NAVY} 55%, ${NAVY_DEEP} 100%)`,
       }}
     >
-      <Baslik />
-      <LogoRozet />
+      <Baslik top={56 + UST} />
+      <LogoRozet top={52 + UST} />
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 192, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 372 : 192, textAlign: "center" }}>
         <div style={{ fontWeight: 900, fontSize: 74, lineHeight: 1, textShadow: SHADOW }}>
           <span style={{ color: GOLD }}>HAYDİ, </span>SABAH NAMAZINA!
         </div>
@@ -504,7 +508,8 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
           background: "linear-gradient(145deg, #3A4152, #12151D 40%, #2A2F3B)",
           padding: 14,
           boxShadow: "0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.12)",
-          transform: "rotate(-3deg)",
+          transform: `scale(${SC}) rotate(-3deg)`,
+          transformOrigin: "50% 0%",
         }}
       >
         <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 72, overflow: "hidden", background: "#000" }}>
@@ -558,7 +563,7 @@ export const AfisBildirim: React.FC<YeniAfisProps> = ({ gun, ay, haftaGunu, saat
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1276, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: story ? 1640 : 1276, textAlign: "center" }}>
         <div style={{ fontWeight: 700, fontSize: 40, textShadow: SHADOW }}>
           Alarmını kur, <span style={{ color: GOLD }}>kardeşini de uyandır!</span>
         </div>
