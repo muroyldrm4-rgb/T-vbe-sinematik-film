@@ -6,11 +6,11 @@ import { FONT_FAMILY, ensureFonts } from "../reels/fonts";
 ensureFonts();
 
 /** 19 Aralık kapağı: şafakta Şehitler Camii tabelası tam ekran, yazılar üzerinde (orta 3:4 alanda) */
-export const SafakKapak: React.FC = () => {
+export const SafakKapak: React.FC<{ bg?: string }> = ({ bg = "media/etkinlik4/hazir/kapak_safak.jpg" }) => {
   const halo = "0 0 30px rgba(0,0,0,0.9), 0 4px 12px rgba(0,0,0,0.9)";
   return (
     <AbsoluteFill style={{ backgroundColor: "#05060c", fontFamily: FONT_FAMILY }}>
-      <Img src={staticFile("media/etkinlik4/hazir/kapak_safak.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <Img src={staticFile(bg)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,8,22,0.55) 0%, rgba(4,8,22,0.15) 34%, transparent 50%, rgba(4,6,14,0.35) 68%, rgba(4,6,14,0.88) 88%, rgba(4,6,14,0.95) 100%)" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 30% at 50% 22%, rgba(255,190,110,0.18), transparent 70%)" }} />
       <div style={{ position: "absolute", top: 280, left: 0, right: 0, textAlign: "center" }}>
