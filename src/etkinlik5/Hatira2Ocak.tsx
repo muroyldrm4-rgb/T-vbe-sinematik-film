@@ -10,7 +10,7 @@ ensureFonts();
 /**
  * 5. Reels — 2 Ocak hatırası, 23.5 sn.
  * Karanlıkta camiye yürüyüş → saflar (ağır çekim) → imam arkası siluetler → çocukların safı → koridor → giriş fotoğrafı
- * → kapanış: geniş saf (ağır çekim) üzerinde "Her Cumartesi sabah namazında buluşalım!"
+ * → kapanış: toplu fotoğraf ve altında "Her Cumartesi sabah namazında buluşalım!"
  * Müzik: kullanıcının gönderdiği kayıt — 79.1 BPM (vuruş 22.76 kare), güçlü vuruş 1.617 sn (48.5. kare), her 4 vuruşta bir.
  */
 export const HATIRA2OCAK_DURATION = 705; // 23.5 sn
@@ -95,7 +95,7 @@ const PhotoShot: React.FC<{ p: Pan; len: number }> = ({ p, len }) => {
   );
 };
 
-/** Kapanış: geniş saf (ağır çekim) üzerinde tek cümle */
+/** Kapanış: yatay toplu fotoğraf tam genişlikte, altında tek cümle */
 const Closing: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -135,10 +135,13 @@ const Closing: React.FC = () => {
   );
   return (
     <AbsoluteFill style={{ backgroundColor: "#05060c", fontFamily: FONT_FAMILY }}>
-      <AbsoluteFill style={{ transform: `scale(${slow})` }}>
-        <OffthreadVideo src={staticFile(M + "c6.mp4")} muted style={{ width: "100%", height: "100%" }} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,12,0.35) 0%, transparent 20%, transparent 48%, rgba(5,6,12,0.6) 66%, rgba(5,6,12,0.85) 100%)", opacity: enter }} />
+      <Img src={staticFile(M + "grup_bg.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {/* yatay toplu fotoğraf: tam genişlik, altın ince çizgiler */}
+      <div style={{ position: "absolute", left: 0, top: 470, width: 1080, height: 617, overflow: "hidden", transform: `scale(${1.15 - 0.15 * enter})`, opacity: enter, boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
+        <Img src={staticFile(M + "grup.jpg")} style={{ width: "100%", height: "100%", transform: `scale(${slow})`, transformOrigin: "50% 45%" }} />
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 466, height: 3, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`, opacity: enter }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1088, height: 3, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)`, opacity: enter }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1210 }}>
         {lineOf(0, 62)}
         {lineOf(1, 74)}

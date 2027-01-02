@@ -44,3 +44,16 @@ PY
 # Müzik: ekran kaydından yalnız ses, en baştan. 79.1 BPM, güçlü vuruş 1.617 sn
 ffmpeg -y -v error -t 24.2 -i public/media/etkinlik5/ham.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 public/media/etkinlik5/muzik.wav
 echo bitti
+
+# Toplu fotoğraf (yatay): kapanışta tam genişlikte; arka planı bulanık kopyası
+python3 - <<'PY'
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
+src="public/media/etkinlik5/src/grup.jpg"; out="public/media/etkinlik5/hazir/"
+g=ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+g=g.point(lambda v:255*(v/255)**(1/1.05)); g=ImageEnhance.Color(ImageEnhance.Contrast(g).enhance(1.05)).enhance(1.06)
+g.resize((2160, round(2160*g.height/g.width)), Image.LANCZOS).save(out+"grup.jpg",quality=94)
+r=max(540/g.width,960/g.height); bg=g.resize((round(g.width*r),round(g.height*r)))
+l,t=(bg.width-540)//2,(bg.height-960)//2
+bg=bg.crop((l,t,l+540,t+960)).filter(ImageFilter.GaussianBlur(22))
+ImageEnhance.Brightness(bg).enhance(0.45).resize((1080,1920),Image.LANCZOS).save(out+"grup_bg.jpg",quality=90)
+PY
