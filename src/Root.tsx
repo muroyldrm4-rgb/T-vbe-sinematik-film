@@ -13,6 +13,7 @@ import { AfisCumartesi } from "./afis/AfisCumartesi";
 import { AnimKaydir, KAYDIR_DURATION } from "./afis/AnimKaydir";
 import { AfisBildirim, AfisBilet, AfisSafak, AfisTamFoto } from "./afis/AfisYeni";
 import { HATIRA19_DURATION, Hatira19 } from "./etkinlik4/Hatira19";
+import { HATIRA2OCAK_DURATION, Hatira2Ocak } from "./etkinlik5/Hatira2Ocak";
 import { SafakKapak } from "./etkinlik4/SafakKapak";
 
 /**
@@ -71,6 +72,7 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* 19 Aralık hatırası — ağır çekim, gencin sesi, 40 sn */}
       <Composition id="Hatira19" component={Hatira19} durationInFrames={HATIRA19_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+      <Composition id="Hatira2Ocak" component={Hatira2Ocak} durationInFrames={HATIRA2OCAK_DURATION} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       {/* 19 Aralık kapağı (şafak, tam ekran) */}
       <Composition id="Hatira19SafakKapak" component={SafakKapak} durationInFrames={1} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
       {/* 19 Aralık kapağı */}
